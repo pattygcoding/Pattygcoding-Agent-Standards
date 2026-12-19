@@ -19,13 +19,24 @@ Visual and interaction standards for websites and apps in this account. The goal
 - Sentence case; comfortable weights; don't use ALL CAPS for long text.
 - Avoid faux bold/italic and more than 2 weights per family.
 
-## Colour and theming
+## Colour, gradients, and theming
 
 - Use the existing CSS custom properties/tokens for colour, spacing, and radius. If a new token is needed, add it to the theme definition — not a hardcoded hex in a component.
 - Define both light and dark themes when the app has a theme switcher; test both. Every surface: background, card, border, text, muted text, accent, focus ring, state colours.
-- Accent colour used sparingly for primary actions, links, focus, and key highlights — not for body text.
+- Accent colour used sparingly for primary actions, links, focus, and key highlights — not for body text. One accent per project plus semantic status colours.
 - Meet contrast requirements (see `accessibility/`): text 4.5:1, large text/icons/UI boundaries 3:1.
 - Background imagery gets a scrim/gradient so text stays readable on the brightest and darkest areas.
+- **No default AI gradients.** The blue/purple/indigo/cyan "tech startup" gradient — on backgrounds, buttons, text, borders, or as blurred blobs — is banned. No gradient text (`background-clip: text`), no glassmorphism, no neon glow, no gradient card overlays. Flat surfaces, 1px hairline borders, solid accent fills. A gradient is allowed only as a same-hue tonal step or flat photo scrim, documented in a comment and verified in both themes. See [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md#the-gradient-trap-no-default-ai-gradients).
+
+## Typography and font choices
+
+- **Two families max:** one UI/body sans, optionally a matching display cut, and one monospace for code, labels/eyebrows, and tabular data.
+- **Use the project's font tokens.** Never introduce a random Google Font in a component; adding a family is a design-system change and needs a reason.
+- Acceptable sans: Geist Sans, Satoshi (if licensed), IBM Plex Sans, Public Sans, Source Sans 3, Manrope, or the platform UI stack. Acceptable mono: Geist Mono, JetBrains Mono, IBM Plex Mono, or `ui-monospace`. Avoid script/handwriting, decorative serifs in body copy, condensed fonts for long text.
+- **Two weights** (400 body, 500/600 emphasis). No weight 300 for body, no faux bold/italic, uppercase only for short labels with letter-spacing.
+- **Type scale:** 4–6 token sizes, body ≥ 16px, line-height 1.5–1.7 body / 1.15–1.35 headings.
+- **Measure:** long copy capped at 45–75 characters (65ch). **Tabular numbers** for prices, metrics, timestamps, and tables.
+- Web fonts: `font-display: swap`, preload the primary file, define metric-compatible fallbacks. Long words wrap (`overflow-wrap: anywhere`); no fixed-height text containers.
 
 ## Components and states
 
@@ -49,6 +60,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 ## Iconography and imagery
 
 - One icon family per project (e.g. Feather `react-icons/fi` plus brand `fa` icons). Decorative icons `aria-hidden="true"`; icon-only buttons get accessible names.
+- **No emojis anywhere in the interface** — copy, headings, buttons, labels, toasts, errors, alt text, empty states, docs, commit messages. Use the icon set, not pictographs. (See [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md#no-emojis-in-the-interface).)
 - Use SVG for logos/icons where possible; `alt` text is meaningful or empty for decorative images. Compress photos; use modern formats; set dimensions to avoid layout shift.
 - Consistent icon size and stroke relative to text.
 
@@ -72,10 +84,13 @@ Visual and interaction standards for websites and apps in this account. The goal
 ## Checklist for a UI change
 
 - [ ] Uses design tokens and existing components; no new hardcoded colours/spacing.
+- [ ] No blue/purple/violet/cyan AI gradients, gradient text, glassmorphism, or glow effects.
+- [ ] No emojis in copy, headings, buttons, labels, errors, alt text, or docs.
+- [ ] Fonts come from the project's font tokens (max two families, two weights); no random web font added.
 - [ ] Responsive at 320/768/1024/1440; no overflow; touch targets ≥ 44px.
 - [ ] Light and dark themes verified.
 - [ ] Loading, empty, error, and success states designed.
 - [ ] Hover/focus/active/disabled states present.
 - [ ] Motion respects reduced-motion preference.
-- [ ] Copy goes through i18n keys; matches voice.
+- [ ] Copy goes through i18n keys; matches voice and contains no banned buzzwords.
 - [ ] Contrast checked (text 4.5:1, UI/icons 3:1).
