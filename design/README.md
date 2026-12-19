@@ -1,0 +1,79 @@
+# UI Design
+
+Visual and interaction standards for websites and apps in this account. The goal is interfaces that look deliberate, feel fast, and work for everyone.
+
+## Layout and hierarchy
+
+- Mobile-first; design for 320px first, then 768px, 1024px, 1440px+. Nothing should overflow or require horizontal scrolling at 320px.
+- Generous whitespace; align to a consistent spacing scale (4/8px steps or the repo's existing tokens). Don't invent one-off margins.
+- Clear visual hierarchy per view: one primary action, one `<h1>`, secondary actions visually subordinate.
+- Use a consistent page shell for content pages (eyebrow/kicker → h1 → description → content), matching the portfolio's existing pattern.
+- Grid/flex for layout, never floats or absolute positioning for structure.
+
+## Typography
+
+- Limit to 2 font families (a sans for UI/body, monospace for code/eyebrows/labels where the design uses it).
+- Body text at least 16px, line-height ~1.5–1.7; measure (line length) 50–75 characters.
+- Sentence case; comfortable weights; don't use ALL CAPS for long text.
+- Avoid faux bold/italic and more than 2 weights per family.
+
+## Colour and theming
+
+- Use the existing CSS custom properties/tokens for colour, spacing, and radius. If a new token is needed, add it to the theme definition — not a hardcoded hex in a component.
+- Define both light and dark themes when the app has a theme switcher; test both. Every surface: background, card, border, text, muted text, accent, focus ring, state colours.
+- Accent colour used sparingly for primary actions, links, focus, and key highlights — not for body text.
+- Meet contrast requirements (see `accessibility/`): text 4.5:1, large text/icons/UI boundaries 3:1.
+- Background imagery gets a scrim/gradient so text stays readable on the brightest and darkest areas.
+
+## Components and states
+
+- Reuse existing primitives (buttons, links, inputs, cards, tabs, modals). Don't restyle a button per page.
+- Buttons: clear labels (verb + object), one primary style per view, visible hover/active/disabled/focus states. Min height 44px on touch targets.
+- Inputs: visible labels, consistent heights and radii, error text under the field, helper text where format matters.
+- Cards: consistent padding, radius, and border/shadow token; whole-card links only when there is one destination.
+- Loading: skeletons for content-shaped areas, inline spinners for actions; never a full-page spinner for a partial update. Use `role="status"` for announcements.
+- Empty states: explain what would appear and give a next action.
+- Errors: human-readable message plus retry; never raw error codes.
+- Success/feedback: toast or inline confirmation that does not steal focus and is announced to assistive tech.
+- Modals/drawers: clear title, close button, Escape to close, focus trapped, backdrop click closes unless destructive.
+
+## Motion
+
+- Motion is functional: show cause/effect (expand, load, transition), not decoration for its own sake.
+- 150–300ms for micro-interactions with ease-out; avoid bounce/flashy effects in product UI.
+- Always respect `prefers-reduced-motion` (disable or shorten). No autoplaying video with sound; no scroll-jacking.
+- Animate `transform`/`opacity` rather than layout properties where possible.
+
+## Iconography and imagery
+
+- One icon family per project (e.g. Feather `react-icons/fi` plus brand `fa` icons). Decorative icons `aria-hidden="true"`; icon-only buttons get accessible names.
+- Use SVG for logos/icons where possible; `alt` text is meaningful or empty for decorative images. Compress photos; use modern formats; set dimensions to avoid layout shift.
+- Consistent icon size and stroke relative to text.
+
+## Content design
+
+- Direct, concrete copy: verbs on buttons, no filler, no exclamation marketing tone (see `i18n/` for voice).
+- Numbers formatted per locale (`Intl.NumberFormat`), dates relative or localised.
+- Error copy explains what happened and what to do next, in plain language, no blame.
+- Truncate with ellipsis only where the full value is available (tooltip/title or detail view).
+
+## Accessibility baked in
+
+- Keyboard reachable, visible focus, semantics, labels, contrast, reduced motion — see `accessibility/README.md`. Design reviews include keyboard and zoom checks.
+
+## Performance perception
+
+- Fast first paint: preload hero image/font, keep above-the-fold JS small.
+- Reserve space for images/embeds (aspect-ratio, width/height) to avoid CLS.
+- Instant feedback on interaction (pressed state, optimistic update) within 100ms.
+
+## Checklist for a UI change
+
+- [ ] Uses design tokens and existing components; no new hardcoded colours/spacing.
+- [ ] Responsive at 320/768/1024/1440; no overflow; touch targets ≥ 44px.
+- [ ] Light and dark themes verified.
+- [ ] Loading, empty, error, and success states designed.
+- [ ] Hover/focus/active/disabled states present.
+- [ ] Motion respects reduced-motion preference.
+- [ ] Copy goes through i18n keys; matches voice.
+- [ ] Contrast checked (text 4.5:1, UI/icons 3:1).
