@@ -28,6 +28,7 @@ These are the defaults an agent should follow unless a repository's own README o
 ## Deeper guides
 
 - [`design/avoiding-ai-ui-slop.md`](design/avoiding-ai-ui-slop.md) — anti-slop UI guidance: restrained visual design, the five UI states, writing copy without buzzwords, and a pre-ship checklist.
+- [`security/csrf.md`](security/csrf.md) — CSRF protections in depth: threat model, synchronizer vs double-submit tokens, framework notes, Express example, webhooks, tests, checklist.
 
 ## The ten rules that matter most
 

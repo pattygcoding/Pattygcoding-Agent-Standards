@@ -29,6 +29,8 @@ Applies to every web app, API, and bot in the account. When a framework offers a
 
 ## CSRF
 
+> Full guide with threat model, framework notes, a working Express example, tests, and checklist: [`csrf.md`](csrf.md).
+
 - For cookie-based sessions, protect state-changing requests (POST/PUT/PATCH/DELETE) with an anti-CSRF token (synchronizer token, double-submit cookie, or a framework's built-in CSRF middleware) and verify `Origin`/`Referer`.
 - Set session cookies `SameSite=Lax` or `Strict`; `SameSite=None` requires `Secure` and a deliberate reason.
 - Token-authenticated APIs (`Authorization: Bearer`) are not CSRF-vulnerable as long as the token is not stored in a cookie and not auto-attached by the browser.
