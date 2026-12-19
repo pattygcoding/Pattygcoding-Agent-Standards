@@ -18,6 +18,8 @@ For HTTP/JSON APIs (NestJS, Express, Spring Boot, Firebase functions) and anythi
 
 ## Rate limiting
 
+> Full guide with algorithms, keying, headers, per-stack implementation, LLM budgets, tests, and checklist: [`rate-limiting.md`](rate-limiting.md).
+
 - Rate-limit every public endpoint, and be stricter on expensive or sensitive ones: auth, registration, password reset, email/SMS sending, file upload, AI/LLM calls, search.
 - Key limits per authenticated user (or API key) first, with IP as a secondary layer. Use a shared store (Redis) when running multiple instances.
 - Return `429` with `Retry-After` and `RateLimit-*` headers; document the limits.
