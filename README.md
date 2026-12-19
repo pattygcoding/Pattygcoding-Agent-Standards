@@ -25,6 +25,10 @@ These are the defaults an agent should follow unless a repository's own README o
 | [`database/`](database/README.md) | Schema changes, migrations, query safety, money and time data |
 | [`git-and-ci/`](git-and-ci/README.md) | Commits, branches, PRs, CI workflows, deploys — including when the agent pushes and deploys itself |
 
+## Deeper guides
+
+- [`design/avoiding-ai-ui-slop.md`](design/avoiding-ai-ui-slop.md) — anti-slop UI guidance: restrained visual design, the five UI states, writing copy without buzzwords, and a pre-ship checklist.
+
 ## The ten rules that matter most
 
 1. **Never commit secrets.** No keys, tokens, passwords, private URLs, or `.env` files. Use the repo's secret store (e.g. Infisical, GitHub Actions secrets).

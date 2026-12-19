@@ -2,6 +2,8 @@
 
 Visual and interaction standards for websites and apps in this account. The goal is interfaces that look deliberate, feel fast, and work for everyone.
 
+> See also: [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md) — a checklist of the specific tells of AI-generated UI (gradients, card-itis, sparkles, five states, buzzwords) and how to prompt against them.
+
 ## Layout and hierarchy
 
 - Mobile-first; design for 320px first, then 768px, 1024px, 1440px+. Nothing should overflow or require horizontal scrolling at 320px.
