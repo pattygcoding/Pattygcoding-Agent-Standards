@@ -10,7 +10,7 @@ Starter files to copy into a repo so the rules are enforced by tooling rather th
 | [`SECURITY.md.template`](SECURITY.md.template) | repo root as `SECURITY.md` | Vulnerability disclosure policy shown on the Security tab |
 | [`dependabot.yml`](dependabot.yml) | `.github/dependabot.yml` | Weekly dependency/Actions updates with triage policy in comments |
 | [`oxlint.snippet.json`](oxlint.snippet.json) | merge into `.oxlintrc.json` | Deny `console.log`, raw `any`, `debugger`, `eval`, etc. |
-| [`ci-policy-check.sh`](ci-policy-check.sh) | `scripts/ci-policy-check.sh`, called from CI | Fails on secrets, `console.log`, `.skip`/`.only`, raw hex colours in components, large committed assets |
+| [`ci-policy-check.sh`](ci-policy-check.sh) | `scripts/ci-policy-check.sh`, called from CI | Fails on secrets, `console.log`, `.skip`/`.only`, raw hex colours in components, default AI gradients, large committed assets, and AI-writing tells in markdown |
 
 ## Usage notes
 

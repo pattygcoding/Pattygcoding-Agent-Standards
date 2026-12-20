@@ -8,6 +8,8 @@ This repo defines the baseline standards. Some stacks need a few concrete overri
 | [`dotnet-blazor.md`](dotnet-blazor.md) | .NET / ASP.NET Core, Blazor (WASM or Server), C# services |
 | [`angular-django.md`](angular-django.md) | Angular frontends + Django / DRF backends |
 | [`kotlin-minecraft.md`](kotlin-minecraft.md) | Minecraft mods (Kotlin/Java, Fabric + NeoForge multi-loader) |
+| [`express-supabase.md`](express-supabase.md) | Express 4 + Postgres/Supabase + Paddle API (Takeoff Engine backend) |
+| [`nestjs-firebase.md`](nestjs-firebase.md) | NestJS 11 + Firebase Admin + Zod + LLM (TesselMap backend) |
 
 ## How to use an adapter
 

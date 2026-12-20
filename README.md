@@ -48,7 +48,10 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | Discord bot, webhook receiver, integration | `bots/README.md`, `security/double-execution.md` |
 | README, docs, changelog, ADR | `docs/README.md` |
 | A production incident | `ops/README.md` |
-| A different stack (Rust/WASM, .NET/Blazor, Angular+Django, Kotlin Minecraft) | `adapters/<stack>.md` |
+| A different stack (Rust/WASM, .NET/Blazor, Angular+Django, Kotlin Minecraft, Express+Supabase, NestJS+Firebase) | `adapters/<stack>.md` |
+| iOS app (Swift/SwiftUI), Android app (Kotlin/Compose), or wrapping the web app (Capacitor/React Native) | `mobile/README.md` + `mobile/ios.md` / `mobile/android.md` / `mobile/cross-platform.md` |
+| Writing copy, docs, README, PR/commit message, error text, emails | `writing/README.md` (+ `design/avoiding-ai-ui-slop.md` for UI copy) |
+| Using AI to implement a change properly (not vibe coding) / reviewing AI output | `ai/proper-practice.md`, `ai/pitfalls.md`, `ai/agent-loops.md` |
 | Setting up a repo to use these rules | `configs/README.md` (`AGENTS.md`, PR template, CI policy script) |
 
 ## Categories
@@ -69,6 +72,8 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | [`git-and-ci/`](git-and-ci/README.md) | Commits, branches, PRs, CI workflows, red-CI discipline, repo hardening, deploys |
 | [`release/`](release/README.md) | Versioning, changelogs, tags/GitHub Releases, release checklist, staged rollouts, deprecation/sunsetting |
 | [`docs/`](docs/README.md) | README rules, comments/docstrings, changelog format, architecture decision records (ADRs) |
+| [`writing/`](writing/README.md) | Writing voice that doesn't sound AI-generated: banned phrases, replacements, UI/docs/commit/PR/error/email wording, rewrites, audit checks |
+| [`mobile/`](mobile/README.md) | iOS (Swift/SwiftUI) first, Android (Kotlin/Compose), cross-platform (Capacitor/React Native/Flutter): HIG/Material, accessibility, Keychain/Keystore, StoreKit/Play Billing, APNs/FCM, privacy manifests/Data Safety, store review, tests/CI |
 | [`bots/`](bots/README.md) | Discord bots, webhook receivers, integrations: tokens/intents, idempotent events, rate limits, permission checks, mention safety |
 
 ### AI, agents, and automation
@@ -94,7 +99,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 
 | Folder | What it covers |
 | --- | --- |
-| [`adapters/`](adapters/README.md) | Stack overrides: [Rust→WASM](adapters/rust-wasm.md), [.NET/Blazor](adapters/dotnet-blazor.md), [Angular+Django](adapters/angular-django.md), [Kotlin Minecraft mods](adapters/kotlin-minecraft.md) |
+| [`adapters/`](adapters/README.md) | Stack overrides: [Rust→WASM](adapters/rust-wasm.md), [.NET/Blazor](adapters/dotnet-blazor.md), [Angular+Django](adapters/angular-django.md), [Kotlin Minecraft](adapters/kotlin-minecraft.md), [Express+Supabase](adapters/express-supabase.md) (Takeoff backend), [NestJS+Firebase](adapters/nestjs-firebase.md) (TesselMap backend) |
 | [`configs/`](configs/README.md) | Copy-paste `.editorconfig`, PR template, AGENTS.md template, SECURITY.md, dependabot.yml, lint rules, CI policy check script |
 
 ## Deeper guides
@@ -123,6 +128,11 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 - [`release/README.md`](release/README.md) — versioning schemes, changelog/release notes, release checklist, tags + GitHub Releases, staged rollouts/canary, deprecation and sunsetting.
 - [`bots/README.md`](bots/README.md) — Discord bot and integration standards: least-privilege tokens/intents, idempotent events, 429/retry handling, permission checks, mention safety, webhook signature verification, scheduled automation.
 - [`docs/README.md`](docs/README.md) — README quick-start rules, comment/docstring policy, changelog entries, ADR template, generated docs.
+- [`writing/README.md`](writing/README.md) — writing voice that doesn't sound like AI: banned words/phrases and sentence patterns, replacement table, UI/docs/README/commit/PR/error/email examples, before→after rewrites, quick audit checks.
+- [`ai/proper-practice.md`](ai/proper-practice.md) — proper AI-assisted engineering vs vibe coding: understand-before-generate, context/constraints, small verified steps, verification gates by change type, AI red flags checklist, good prompts, definition of done.
+- [`mobile/README.md`](mobile/README.md) — mobile standards: [iOS/SwiftUI](mobile/ios.md), [Android/Kotlin Compose](mobile/android.md), [cross-platform/Capacitor](mobile/cross-platform.md) — HIG/Material 3, VoiceOver/TalkBack/Dynamic Type, Keychain/Keystore, ATS/network security config, StoreKit 2/Play Billing server verification, APNs/FCM, privacy manifest/Data Safety, App Store/Play review, testing + CI.
+- [`adapters/express-supabase.md`](adapters/express-supabase.md) — Takeoff Engine backend: Express 4 + Postgres/Supabase + Paddle, middleware order, existing guards (csrf/duplicate-submit/rate-limit/concurrency), idempotent webhooks, PGlite tests.
+- [`adapters/nestjs-firebase.md`](adapters/nestjs-firebase.md) — TesselMap backend: NestJS 11 + Firebase Admin + Zod + LLM map generation, global auth guard/default-deny, Firestore scoping/indexes, Paddle webhook dedupe, LLM validation/quotas, Vitest + Playwright e2e.
 
 ## The rules that matter most
 
@@ -138,6 +148,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 10. **Verify before claiming done.** Run the build, typecheck, lint, and tests. If you could not run something, say so plainly. Verify the live result after a deploy.
 11. **Fix the root cause.** Don't paper over a failing check with a suppression, `any`, or `!` unless the exception is deliberate and commented.
 12. **Stop when CI is red.** Don't stack new commits on a broken base branch — bisect or revert first (`git-and-ci/README.md`).
+13. **No vibe coding.** Understand the code before you change it, read every line you keep, verify APIs against the installed version, and prove it works with tests and a real run — see `ai/proper-practice.md`. Write plainly: no AI buzzwords or generic wording (`writing/README.md`).
 
 ## Repo conventions at a glance
 

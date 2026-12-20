@@ -5,6 +5,7 @@ Rules for two related things: **agents working in the repo** (autonomous loops, 
 | File | Covers |
 | --- | --- |
 | [`agent-loops.md`](agent-loops.md) | Stop conditions, caps, frozen fixtures, failure bucketing, no unbounded streak-chasing |
+| [`proper-practice.md`](proper-practice.md) | Proper AI-assisted engineering vs vibe coding: understand before generating, context/constraints, small verified steps, verification gates, AI red flags checklist, good prompts, definition of done |
 | [`llm-features.md`](llm-features.md) | Prompts as code, evals/fixtures, confidence gating, deterministic math, cost/timeouts, injection |
 | [`pitfalls.md`](pitfalls.md) | Reward hacking, silent fallbacks, hallucinated packages, context drift, scope creep, over-engineering |
 

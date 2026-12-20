@@ -172,6 +172,7 @@ Nothing damages credibility faster than generic LLM marketing copy. It follows t
 - **Match the voice already in the English locale file (`en.json` / `en_us.json`).** Plain sentences, sentence case, no exclamation marks, no rhetorical questions as headings.
 - **Cut the throat-clearing.** Delete opening filler ("Welcome to…", "In a world where…") — start with the product or the user's task.
 - **Read it aloud test.** If a sentence could appear unchanged on ten unrelated SaaS sites, it says nothing. Rewrite it or delete it.
+- **Full wording guide:** [`../writing/README.md`](../writing/README.md) covers AI-writing tells, replacements, and wording for docs, commits, PRs, and errors.
 
 **Before / after:**
 

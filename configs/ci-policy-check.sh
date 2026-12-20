@@ -84,6 +84,17 @@ while IFS= read -r f; do
   fi
 done <<< "$FILES"
 
+# 7) AI-writing tells in markdown/docs (see writing/README.md) — warn-level list of the strongest tells.
+while IFS= read -r f; do
+  case "$f" in *.md)
+    if grep -nEi "\b(delve|leverage|seamless|supercharge|unleash|elevate your|streamline|empower|cutting-edge|best-in-class|state-of-the-art|game-chang|paradigm|it'?s important to note|it'?s worth noting|in today'?s fast-paced|at the end of the day|not just [a-z ]+, (it'?s|but)|whether you'?re a .+ or a)\b" "$f" >/dev/null 2>&1; then
+      note "AI-writing tell in $f (see writing/README.md)"
+      grep -nEi "\b(delve|leverage|seamless|supercharge|unleash|elevate your|streamline|empower|cutting-edge|best-in-class|state-of-the-art|game-chang|paradigm|it'?s important to note|it'?s worth noting|in today'?s fast-paced|at the end of the day|not just [a-z ]+, (it'?s|but)|whether you'?re a .+ or a)\b" "$f" | head -3 >&2
+    fi
+    ;;
+  esac
+done <<< "$FILES"
+
 if [ "$FAIL" -ne 0 ]; then
   printf '\nPolicy check failed — fix the items above (see Pattygcoding-Agent-Standards).\n' >&2
   exit 1

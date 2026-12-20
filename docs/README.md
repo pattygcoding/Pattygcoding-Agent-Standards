@@ -2,6 +2,8 @@
 
 Code is read far more often than written. These rules cover READMEs, comments/docstrings, changelogs, and architecture decision records so the next human or agent can pick up a repo without archaeology.
 
+> For wording style (banned AI phrases, replacements, examples across docs/commits/PRs/errors) see [`../writing/README.md`](../writing/README.md).
+
 **Enforcement:** `review`.
 
 ## README rules
