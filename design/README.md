@@ -2,7 +2,7 @@
 
 Visual and interaction standards for websites and apps in this account. The goal is interfaces that look deliberate, feel fast, and work for everyone.
 
-> See also: [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md) — a checklist of the specific tells of AI-generated UI (gradients, card-itis, sparkles, five states, buzzwords) and how to prompt against them.
+> See also: [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md) — a checklist of the specific tells of AI-generated UI (gradients, card-itis, sparkles, five states, buzzwords) and how to prompt against them. [`tokens.md`](tokens.md) — token layers/naming, contrast pairs, z-index scale, component contracts, keyboard traps.
 
 ## Layout and hierarchy
 

@@ -4,6 +4,8 @@ For HTTP/JSON APIs (NestJS, Express, Spring Boot, Firebase functions) and anythi
 
 ## Contract first
 
+> Full guide (backward compatibility, deprecation with `Sunset`/`Deprecation` headers, OpenAPI drift CI, error-code registry): [`versioning.md`](versioning.md).
+
 - Validate every request against a schema (DTO + `class-validator`, Zod, Pydantic). Reject unknown fields or strip them deliberately.
 - Keep request/response shapes typed and shared with the client where practical; don't hand-write types in two places.
 - Use consistent JSON casing and envelope shape across endpoints in a project.

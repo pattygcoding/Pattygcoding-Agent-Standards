@@ -10,65 +10,122 @@ These are the defaults an agent should follow unless a repository's own README o
 2. Treat each rule as a checklist item for your own diff before you open a pull request or push to `main`.
 3. When a repo contradicts this guide (older code, different framework, explicit exception), the repo wins — but say so in the PR description.
 4. If you learn a new lesson on a project, open a PR adding it here so the next agent starts smarter.
+5. Drop the templates in [`configs/`](configs/README.md) into a repo (AGENTS.md, PR template, `.editorconfig`, lint snippet, CI policy script) so enforcement is automated instead of prose-only.
+
+## Enforcement tags
+
+Each rule in the detailed guides carries one of these, and the folder index notes which apply:
+
+- **`ci`** — a workflow fails when the rule is broken (lint, test, policy check, size budget).
+- **`test`** — a unit/integration/E2E test proves the rule.
+- **`review`** — a human or reviewing agent checks it in the diff.
+- **`manual`** — verified by a runbook/checklist step (rare; convert to an automated gate over time).
+
+If a rule has no automated enforcement in a repo, say so in the PR instead of implying it's gated.
 
 ## Categories
+
+### Core web and app standards
 
 | Folder | What it covers |
 | --- | --- |
 | [`accessibility/`](accessibility/README.md) | WCAG 2.2 AA, semantics, keyboard and focus behaviour, ARIA, motion and contrast |
-| [`security/`](security/README.md) | CSRF, XSS, authn/authz, headers and CSP, secrets, supply chain, input validation |
+| [`security/`](security/README.md) | CSRF, XSS, authn/authz, headers and CSP, secrets, input validation — plus deep dives below |
 | [`api/`](api/README.md) | Rate limiting, status codes, validation, pagination, idempotency, versioning |
-| [`email/`](email/README.md) | Promotional/transactional email compliance: physical postal address (CAN-SPAM), opt-out, GDPR/CASL |
-| [`frontend/`](frontend/README.md) | React + TypeScript conventions, state, styling, performance, error states |
-| [`design/`](design/README.md) | UI layout, typography, colour and theming, components, motion, content design |
+| [`frontend/`](frontend/README.md) | React + TypeScript conventions, state, styling, error states, performance budgets, SEO |
+| [`design/`](design/README.md) | UI layout, typography, fonts, colour and theming, tokens, components, motion, copy |
 | [`i18n/`](i18n/README.md) | `en_us.json` as the source of truth, the translation pipeline, placeholders, key naming |
-| [`testing/`](testing/README.md) | What to test, how to test it, and the gates that must pass before merge |
-| [`database/`](database/README.md) | Schema changes, migrations, query safety, money and time data |
-| [`git-and-ci/`](git-and-ci/README.md) | Commits, branches, PRs, CI workflows, deploys — including when the agent pushes and deploys itself |
+| [`testing/`](testing/README.md) | What to test, how to test it, E2E/visual regression, CI gates |
+| [`database/`](database/README.md) | Schema changes, migrations, query safety, money and time data, performance and locking |
+| [`web/`](web/README.md) | Classic website weak spots: double-submits, timezones, non-happy states, mobile quirks, auth edges, history/deep links, email deliverability, cache invalidation |
+| [`git-and-ci/`](git-and-ci/README.md) | Commits, branches, PRs, CI workflows, deploys, red-CI discipline |
+
+### AI, agents, and automation
+
+| Folder | What it covers |
+| --- | --- |
+| [`ai/`](ai/README.md) | Agent harness and LLM features: [agent loops and stop conditions](ai/agent-loops.md), [prompts/parsers/confidence gating](ai/llm-features.md), [common AI pitfalls](ai/pitfalls.md) |
+| [`observability/`](observability/README.md) | Structured logs, correlation ids, PII redaction, metrics/SLOs, alerts, error budgets |
+| [`ops/`](ops/README.md) | Incident response, rollback vs forward-fix, feature-flag kill switches, postmortems, runbooks |
+
+### Product domain
+
+| Folder | What it covers |
+| --- | --- |
+| [`parsers/`](parsers/README.md) | CSV/XLSX/PDF ingestion invariants: locale numbers, subtotal dedupe, addenda, sign preservation, deterministic math, fixtures |
+| [`payments/`](payments/README.md) | Billing and webhook reconciliation: idempotency, signatures, minor units, subscription/credit state machines, Paddle/Stripe |
+| [`jobs/`](jobs/README.md) | Caching, queues, background jobs: at-least-once, DLQ, backoff/jitter, locks, graceful shutdown |
+| [`email/`](email/README.md) | Email compliance: physical postal address (CAN-SPAM), opt-out, GDPR/CASL, deliverability edge cases |
+| [`privacy/`](privacy/README.md) | Consent gating, DSAR export/delete, retention TTLs, processor disclosures |
+
+### Adapters and machine-readable configs
+
+| Folder | What it covers |
+| --- | --- |
+| [`adapters/`](adapters/README.md) | Stack overrides: [Rust→WASM](adapters/rust-wasm.md), [.NET/Blazor](adapters/dotnet-blazor.md), [Angular+Django](adapters/angular-django.md), [Kotlin Minecraft mods](adapters/kotlin-minecraft.md) |
+| [`configs/`](configs/README.md) | Copy-paste `.editorconfig`, PR template, AGENTS.md template, lint rules, CI policy check script |
 
 ## Deeper guides
 
-- [`design/avoiding-ai-ui-slop.md`](design/avoiding-ai-ui-slop.md) — anti-slop UI guidance: restrained visual design, the five UI states, writing copy without buzzwords, and a pre-ship checklist.
+- [`design/avoiding-ai-ui-slop.md`](design/avoiding-ai-ui-slop.md) — anti-slop UI guidance: restrained visual design, no AI gradients, no emojis, typography/font choices, the five UI states, writing copy without buzzwords, and a pre-ship checklist.
 - [`security/csrf.md`](security/csrf.md) — CSRF protections in depth: threat model, synchronizer vs double-submit tokens, framework notes, Express example, webhooks, tests, checklist.
+- [`security/multi-tenancy.md`](security/multi-tenancy.md) — tenant isolation: tenant id from session, RLS/scoped data layer, cross-tenant IDOR tests, service-role boundaries.
+- [`security/file-uploads.md`](security/file-uploads.md) — untrusted uploads and exports: magic bytes, archive bombs, storage access, CSV/XLSX formula injection.
+- [`security/supply-chain.md`](security/supply-chain.md) — dependency/licence/CVE policy, lockfile integrity, pinned Actions, SBOM.
 - [`api/rate-limiting.md`](api/rate-limiting.md) — API rate limiting in depth: algorithms (token bucket, sliding window, concurrency), keying, 429 headers, per-stack implementations, LLM cost budgets, metrics, tests, checklist.
+- [`api/versioning.md`](api/versioning.md) — API contracts, backward compatibility, deprecation (`Sunset`/`Deprecation` headers), OpenAPI drift checks, error-envelope codes.
+- [`database/performance.md`](database/performance.md) — index-backed queries, statement/lock timeouts, zero-downtime expand/contract migrations, replica lag.
+- [`testing/browser-e2e.md`](testing/browser-e2e.md) — E2E/visual regression: when to add, deterministic seeds, axe checks, CI policy, flake quarantine.
+- [`frontend/performance.md`](frontend/performance.md) — Core Web Vitals and bundle budgets, virtualisation thresholds, WASM/worker limits, memory-leak checks.
+- [`frontend/seo.md`](frontend/seo.md) — canonical URLs, robots/sitemap, structured data, OG/Twitter fallbacks, prerender checks.
+- [`design/tokens.md`](design/tokens.md) — token layers/naming, light/dark contrast pairs, z-index scale, component contracts, overflow/copy limits, keyboard traps.
 - [`email/README.md`](email/README.md) — Email compliance: the US CAN-SPAM physical postal address requirement for promotional email, ad labelling, one-click unsubscribe, suppression lists, and EU/UK/CA rules.
+- [`ai/agent-loops.md`](ai/agent-loops.md) — autonomous loop caps and stop conditions, frozen fixtures, diffed failure buckets, one hypothesis per attempt.
+- [`ai/llm-features.md`](ai/llm-features.md) — prompts as code, eval fixtures, confidence gating/human review, deterministic math/signs, prompt injection, cost guards.
+- [`ai/pitfalls.md`](ai/pitfalls.md) — reward hacking/test weakening, silent fallbacks, hallucinated packages ("slopsquatting"), duplicate helpers, scope creep, over-engineering.
 
-## The ten rules that matter most
+## The rules that matter most
 
 1. **Never commit secrets.** No keys, tokens, passwords, private URLs, or `.env` files. Use the repo's secret store (e.g. Infisical, GitHub Actions secrets).
-2. **Validate everything that crosses a trust boundary** — request bodies, query params, headers, webhooks, file uploads. Validate on the server even when the client already validates.
-3. **Authorise on the server, per request.** Hiding a button is not access control.
+2. **Validate everything that crosses a trust boundary** — request bodies, query params, headers, webhooks, file uploads, spreadsheets. Validate on the server even when the client already validates.
+3. **Authorise on the server, per request, per object.** Hiding a button is not access control; scope every read/write/export to the authenticated user/tenant.
 4. **Accessibility is a requirement, not a polish pass.** Keyboard reachable, visible focus, correct semantics, labelled controls, 4.5:1 text contrast.
 5. **`en_us.json` is the only place English copy lives.** Never hardcode user-facing strings in components. Every new string gets a key in `en_us.json`; other locales follow the pipeline.
-6. **Every state has a design.** Loading, empty, error, offline, and success states are part of the feature — not an afterthought.
-7. **Tests prove behaviour, not implementation.** Add or update tests for every bug fix and every new rule-bearing function.
-8. **Small, reversible changes.** One concern per commit/PR; no drive-by refactors mixed with a feature.
-9. **Verify before claiming done.** Run the build, typecheck, lint, and tests. If you could not run something, say so plainly.
-10. **Fix the root cause.** Don't paper over a failing check with a suppression, `any`, or `!` unless the exception is deliberate and commented.
+6. **Every state has a design.** Loading, empty, partial, error, overflow, offline, and success states are part of the feature — not an afterthought.
+7. **Tests prove behaviour, not implementation — and never weaken them.** Add tests for every bug fix and rule-bearing function. Never skip, delete, or loosen assertions to get green.
+8. **Fail loudly; never fake data.** No silent `catch` returning empty arrays, zeros, or mock data on failure. Structured errors and review queues instead.
+9. **Small, reversible changes.** One concern per commit/PR; no drive-by refactors mixed with a feature; stop when the caps in `ai/agent-loops.md` are hit.
+10. **Verify before claiming done.** Run the build, typecheck, lint, and tests. If you could not run something, say so plainly. Verify the live result after a deploy.
+11. **Fix the root cause.** Don't paper over a failing check with a suppression, `any`, or `!` unless the exception is deliberate and commented.
+12. **Stop when CI is red.** Don't stack new commits on a broken base branch — bisect or revert first (`git-and-ci/README.md`).
 
 ## Repo conventions at a glance
 
 - **Package manager:** follow the lockfile in the repo (`yarn.lock` → Yarn, `package-lock.json` → npm). Don't mix.
 - **TypeScript:** `strict` on. Avoid `any`; when it is genuinely needed (dynamic i18n access, third-party gaps), keep it to one documented line with an eslint-disable explaining why.
-- **Lint:** run the repo's own linter (`oxlint`, eslint) with zero new warnings.
+- **Lint:** run the repo's own linter (`oxlint`, eslint) with zero new warnings; CI policy checks in `configs/ci-policy-check.sh` as a baseline.
 - **Tests:** Vitest/Jest for units and components, `node:test` where used. Keep tests deterministic — seed randomness, fake timers, no live network.
 - **Format:** match the surrounding file (tabs vs spaces, quote style). Don't reformat files you didn't otherwise change.
 - **Docs:** if behaviour, setup, or a public contract changes, update the README/docs in the same change.
+- **One library per concern:** search the repo for existing helpers/components/dependencies before adding new ones (`ai/pitfalls.md`).
 
 ## Agent workflow checklist
 
 Before you start:
-- [ ] Pull the latest default branch and confirm working tree is clean.
-- [ ] Read the repo README, `package.json` scripts, and CI workflows.
+- [ ] Pull the latest default branch and confirm working tree is clean and **CI is green** (if red, stop — bisect/revert first).
+- [ ] Read the repo README, `package.json` scripts, CI workflows, and any `AGENTS.md`/adapter.
 - [ ] Note the project's existing patterns; follow them over personal preference.
+- [ ] If the task involves an autonomous loop, define caps and stop conditions up front (`ai/agent-loops.md`).
 
 Before you finish:
 - [ ] Build, typecheck, lint, and tests pass locally (or the blocker is clearly reported).
-- [ ] No secrets, debug logs, or commented-out code left behind.
+- [ ] No secrets, debug logs, `console.log`, `debugger`, or commented-out code left behind.
+- [ ] No test assertions skipped/weakened; any test/snapshot change explained.
+- [ ] No silent fallback/mock data masking errors.
 - [ ] Accessibility and i18n rules applied to new UI.
-- [ ] Security rules applied to new endpoints, forms, or data flows.
+- [ ] Security rules applied to new endpoints, forms, uploads, or data flows (tenant scope, CSRF/CORS, validation).
 - [ ] Commit messages follow the repo's style; PR description explains what changed and why.
-- [ ] If the repo deploys from CI or a deploy script, confirm the pipeline is green — don't assume.
+- [ ] If the repo deploys from CI or a deploy script, confirm the pipeline is green and verify the live result — don't assume.
 
 ## Exceptions
 

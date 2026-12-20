@@ -137,6 +137,16 @@ AI loves slapping `hover:scale-105`, `animate-pulse`, and `animate-bounce` on st
 - **Validate on blur or submit, not on every keystroke.** Flashing "Invalid email!" after the first letter is hostile.
 - **Clear affordances.** Disabled buttons should look clearly inactive — and explain why they are disabled when it isn't obvious.
 - **Preserve input on failure** and place error messages next to the field (plus a summary on submit).
+- **Disable submit while in flight and make the server idempotent** — double-clicks must not double-create (`web/README.md` §1).
+
+### Mobile and viewport quirks
+
+- **Dynamic viewport units:** use `min-height: 100dvh`/`100svh`, not `100vh` — mobile browser chrome hides/shows and changes the viewport.
+- **iOS input zoom:** inputs, selects, and textareas use `font-size: 16px` minimum on mobile (never disable pinch-zoom to work around it).
+- **Safe-area insets:** pad fixed headers/footers/bottom nav with `env(safe-area-inset-*)` and `viewport-fit=cover`.
+- **Virtual keyboard and sticky headers:** add `scroll-padding-top` (sticky header height) and `scroll-margin-top` so focused fields and anchors aren't hidden.
+- **No hover-only actions** on touch: every control is reachable by tap; touch targets ≥ 44×44px.
+- **Date-only values and timezones:** never shift a calendar date through a timezone (`new Date("2026-12-20")` is UTC midnight → Dec 19 in New York). Store date-only as `YYYY-MM-DD`; format instants with `Intl.DateTimeFormat` in the user's zone (`web/README.md` §2).
 
 ## 3. Content, copy, and data
 

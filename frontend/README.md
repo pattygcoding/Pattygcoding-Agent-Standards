@@ -2,6 +2,8 @@
 
 Conventions for the React + TypeScript single-page apps (Vite, React Router) in this account.
 
+> Budgets, bundle/runtime limits, WASM and memory checks: [`performance.md`](performance.md). Metadata, OG cards, sitemap, prerender checks: [`seo.md`](seo.md).
+
 ## Components and structure
 
 - Function components with typed props. No `any`; type event handlers and refs.

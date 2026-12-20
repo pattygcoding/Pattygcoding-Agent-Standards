@@ -1,5 +1,7 @@
 # Testing and Quality Gates
 
+> E2E, visual regression, and flake quarantine: [`browser-e2e.md`](browser-e2e.md).
+
 ## What must be tested
 
 - **Every bug fix** starts with a failing test that reproduces it (or a clear explanation why one isn't feasible).

@@ -1,0 +1,24 @@
+{
+  "$comment": "Merge the rules below into your repo's .oxlintrc.json (or adapt as ESLint). Keep the repo's existing config; these are additions for AI Rules enforcement.",
+  "rules": {
+    "no-console": ["error", { "allow": ["warn", "error"] }],
+    "no-debugger": "error",
+    "no-eval": "error",
+    "no-alert": "warn",
+    "no-var": "error",
+    "prefer-const": "error",
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "no-implicit-coercion": "error",
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+    "no-explicit-any": "warn",
+    "no-empty": ["error", { "allowEmptyCatch": false }],
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+        "message": "dangerouslySetInnerHTML requires sanitised input and a comment explaining why (security/README.md)."
+      }
+    ]
+  },
+  "$comment2": "If the repo uses eslint-plugin-jsx-a11y / Testing Library rules, keep them enabled too. For raw hex colours in component styles, use stylelint or the ci-policy-check.sh script."
+}

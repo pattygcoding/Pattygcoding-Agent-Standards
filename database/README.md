@@ -10,6 +10,8 @@
 
 ## Query safety and performance
 
+> Full guide (index-backed query checks, statement/lock timeouts, expand/contract zero-downtime migrations, read replica lag): [`performance.md`](performance.md).
+
 - Parameterised queries only. No string concatenation of SQL with any external value, including ORDER BY/column names (allow-list those).
 - Index columns used in WHERE/JOIN/ORDER BY for hot queries; check EXPLAIN for new queries on large tables.
 - Avoid N+1 queries — use joins, eager loading, or batched lookups.

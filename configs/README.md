@@ -1,0 +1,25 @@
+# Machine-Readable Configs and Policy Templates
+
+Starter files to copy into a repo so the rules are enforced by tooling rather than prose. Each file has a comment header explaining where it goes and what it does.
+
+| File | Drop into | Enforces |
+| --- | --- | --- |
+| [`.editorconfig`](.editorconfig) | repo root | Indentation, line endings, final newline, charset |
+| [`pull_request_template.md`](pull_request_template.md) | `.github/pull_request_template.md` | Verification checklist, risk/rollback notes, test-change disclosure |
+| [`AGENTS.md.template`](AGENTS.md.template) | repo root as `AGENTS.md` | Points agents at AI Rules + repo-specific overrides |
+| [`oxlint.snippet.json`](oxlint.snippet.json) | merge into `.oxlintrc.json` | Deny `console.log`, raw `any`, `debugger`, `eval`, etc. |
+| [`ci-policy-check.sh`](ci-policy-check.sh) | `scripts/ci-policy-check.sh`, called from CI | Fails on secrets, `console.log`, `.skip`/`.only`, raw hex colours in components, large committed assets |
+
+## Usage notes
+
+- Copy the file, tweak paths/patterns to the repo, commit it. Don't link to this folder from another repo's build — each repo owns its copy.
+- Add these to the repo's CI workflow (a `policy` job running `bash scripts/ci-policy-check.sh`), plus the repo's own lint/typecheck/test/build gates.
+- Revisit policy scripts when they false-positive: fix the pattern, don't disable the job.
+- Python repos: mirror the JS rules with `ruff`/`flake8` (no `print`, no bare `except`) and the same script adapted for `py` paths.
+
+## Enforcement tags reminder
+
+- **ci** — these files and workflow steps.
+- **test** — unit/integration/E2E assertions.
+- **review** — PR template checkboxes (human/reviewing agent).
+- **manual** — runbooks (`ops/README.md`).

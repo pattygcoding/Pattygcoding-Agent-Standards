@@ -1,0 +1,32 @@
+# Copy to repo root as .editorconfig — matches the tabs + 4-space indentation used in pattygcoding repos.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = tab
+indent_size = 4
+
+[*.{json,yml,yaml,md,mdx,css,scss,html}]
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{py}]
+indent_style = space
+indent_size = 4
+
+[*.{go,kt,kts,rs,java,cs}]
+indent_style = space
+indent_size = 4
+
+[*.{xml,csproj,props,targets}]
+indent_style = space
+indent_size = 2
+
+[Makefile]
+indent_style = tab

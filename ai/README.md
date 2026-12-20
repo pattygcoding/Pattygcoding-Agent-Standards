@@ -1,0 +1,20 @@
+# AI, Agent Harness, and LLM Features
+
+Rules for two related things: **agents working in the repo** (autonomous loops, harness discipline, common failure modes) and **LLM features inside products** (prompts, parsers, confidence gating, deterministic math).
+
+| File | Covers |
+| --- | --- |
+| [`agent-loops.md`](agent-loops.md) | Stop conditions, caps, frozen fixtures, failure bucketing, no unbounded streak-chasing |
+| [`llm-features.md`](llm-features.md) | Prompts as code, evals/fixtures, confidence gating, deterministic math, cost/timeouts, injection |
+| [`pitfalls.md`](pitfalls.md) | Reward hacking, silent fallbacks, hallucinated packages, context drift, scope creep, over-engineering |
+
+## Enforcement tags
+
+Every rule in this folder carries one of these tags. The same tags are used across the repo index:
+
+- **`ci`** — a workflow fails when the rule is broken (lint, test, policy check, size budget).
+- **`test`** — a unit/integration/E2E test proves the rule.
+- **`review`** — a human or reviewing agent checks it in the diff; no automated gate yet.
+- **`manual`** — verified by a manual checklist/runbook step (rare; prefer converting to one of the above over time).
+
+When a rule has no automated enforcement, say so honestly in the PR instead of implying it's gated.

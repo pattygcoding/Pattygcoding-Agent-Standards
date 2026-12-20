@@ -22,10 +22,11 @@ Applies to every web app, API, and bot in the account. When a framework offers a
 ## Authorisation
 
 - Enforce authorisation on the server for every request. UI hiding is UX, not security.
-- Check ownership/tenant boundaries on every object access (IDOR protection) — never trust a client-supplied `userId`, `orgId`, or role.
+- Check ownership/tenant boundaries on every object access (IDOR protection) — never trust a client-supplied `userId`, `orgId`, or role. Full multi-tenancy guide: [`multi-tenancy.md`](multi-tenancy.md).
 - Centralise permission checks (middleware/guard/policy) instead of scattering `if (user.role === …)` throughout controllers.
 - Default deny: new endpoints require an explicit auth requirement.
 - Admin routes and debug tooling are disabled in production builds.
+- Validate redirect targets (`?next=`, `?returnTo=`) against an internal-path allow-list — open redirects on login flows are a classic (`web/README.md` §5).
 
 ## CSRF
 
@@ -49,7 +50,7 @@ Applies to every web app, API, and bot in the account. When a framework offers a
 
 - Parameterised queries / ORM bindings only — no string-built SQL. Same for shell commands (`execFile` with arg arrays, never `exec` with interpolation) and path handling (`path.resolve` + containment check).
 - Validate request payloads against a schema (Zod, class-validator, Joi, Pydantic) at the boundary; reject unknown fields where the framework allows.
-- Enforce size limits on bodies, file uploads, and array lengths. Validate file type by content, not just extension.
+- Enforce size limits on bodies, file uploads, and array lengths. Validate file type by content, not just extension. See [`file-uploads.md`](file-uploads.md) for the full upload/export rules (magic bytes, archive bombs, formula injection, stored-file access).
 - Never deserialise untrusted input (no `eval`, no pickle/yaml.unsafe_load on external data).
 
 ## HTTP and browser hardening
@@ -61,6 +62,8 @@ Applies to every web app, API, and bot in the account. When a framework offers a
 - Third-party scripts are a supply-chain risk — load only what is needed, from pinned versions where possible.
 
 ## Dependencies and supply chain
+
+> Full policy (new-dependency justification, licence allow-list, CVE triage, lockfile integrity, Actions pinning, SBOM): [`supply-chain.md`](supply-chain.md).
 
 - Don't add a dependency for something the standard library or an existing dependency covers. Justify new dependencies in the PR.
 - Pin GitHub Actions to a full commit SHA (with the version in a comment) for third-party actions; use `permissions:` blocks scoped to the minimum in every workflow (default `contents: read`).

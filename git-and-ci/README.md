@@ -35,6 +35,16 @@
 - Avoid Node 20-based actions where newer majors exist (the runner warns they are deprecated) — bump to current major when editing a workflow.
 - Jobs should fail loudly: no `continue-on-error` on real checks.
 
+## Red-CI discipline
+
+- **Check the base branch before you start.** If CI on the default branch is red (or the PR's required checks fail for reasons unrelated to your change), **halt new feature/fix commits** and deal with the red build first.
+- **Never stack new commits on a broken base.** Fixing forward on top of a red base hides which commit broke what and makes revert impossible. Bisect or revert the offending commit, confirm green, then continue.
+- **Bisect, don't guess:** use `git bisect` (or the CI history/first-failing-build) to identify the breaking commit; if it's yours, revert or fix it in its own commit. If it's someone else's (or a flaky infra failure), don't silently work around it — report it, and revert/mark the culprit only with the user's awareness.
+- **Reverting is a first-class move.** `git revert <sha>` (never force-push/rewrite shared history) is preferred over hot-patching a broken build in the same PR.
+- Keep one concern per PR — regressions get their own revert/fix PR so the history stays readable.
+- Once green again, re-run the full gates (typecheck, lint, tests, build) before resuming feature work.
+- **Automated enforcement:** make the default branch protected with required checks; use `gh run list --limit 5` / `gh pr checks` to see state before pushing. Don't merge with failing or pending required checks (`git-and-ci` CI expectations).
+
 ## Deploys
 
 - Know the deploy mechanism before editing: CI deploy on push (e.g. GitHub Pages via a workflow) vs a local script (`npm run deploy` publishing `build/` to `gh-pages`/host).

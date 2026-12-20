@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# Copy to scripts/ci-policy-check.sh in a repo and run from CI.
+# Fails the build on common AI Rules violations in changed/committed files.
+# Usage: bash scripts/ci-policy-check.sh [path ...]   (defaults to current dir)
+set -uo pipefail
+
+TARGETS=("${@:-.}")
+FAIL=0
+note() { printf 'POLICY: %s\n' "$1" >&2; FAIL=1; }
+
+# Only scan source-like files, skip generated/vendor dirs.
+list_files() {
+  for t in "${TARGETS[@]}"; do
+    git -C "$t" ls-files 2>/dev/null || find "$t" -type f 2>/dev/null
+  done | grep -Ev '(^|/)(node_modules|build|dist|\.git|\.next|coverage|public/assets|vendor|wasm-pack-out)/' \
+       | grep -Ev '\.(png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|eot|wasm|pdf|zip|lock)$' \
+       | sort -u
+}
+
+FILES=$(list_files)
+
+# 1) Secrets / credential-looking strings (basic; pair with gitleaks in CI for real coverage)
+if printf '%s\n' "$FILES" | grep -q .; then
+  while IFS= read -r f; do
+    [ -f "$f" ] || continue
+    if grep -nE '(AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----|(api[_-]?key|secret|password|token)["'"'"']?\s*[:=]\s*["'"'"'][A-Za-z0-9_\-]{20,}["'"'"']|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,})' "$f" >/dev/null 2>&1; then
+      note "possible secret in $f"
+      grep -nE '(AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----|(api[_-]?key|secret|password|token)["'"'"']?\s*[:=]\s*["'"'"'][A-Za-z0-9_\-]{20,}["'"'"']|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,})' "$f" | head -3 >&2
+    fi
+  done <<< "$FILES"
+fi
+
+# 2) console.log / print debugging in source (allow *.test.*, *.spec.*, scripts/)
+while IFS= read -r f; do
+  case "$f" in *.test.*|*.spec.*|*/scripts/*|*/config/*) continue;; esac
+  case "$f" in *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs|*.vue|*.svelte)
+    if grep -nE '\bconsole\.(log|debug|trace)\s*\(' "$f" >/dev/null 2>&1; then
+      note "console.log left in $f"; grep -nE '\bconsole\.(log|debug|trace)\s*\(' "$f" | head -3 >&2
+    fi
+    if grep -nE '\bdebugger\b' "$f" >/dev/null 2>&1; then note "debugger statement in $f"; fi
+    ;;
+  esac
+done <<< "$FILES"
+
+# 3) Test weakening: skipped/focused tests without an expiry annotation
+while IFS= read -r f; do
+  case "$f" in *.test.*|*.spec.*|*/tests/*|*/test_*.py|*_test.py|*Test.java|*Tests.cs)
+    if grep -nE '(\b(it|test|describe|suite)\s*\.\s*(skip|only)\b|\bxit\s*\(|\bxdescribe\s*\(|\bxtest\s*\(|@(Disabled|Ignore)\b|pytest\.mark\.skip\b)' "$f" >/dev/null 2>&1; then
+      note "skipped/focused test in $f (needs linked issue + expiry, see ai/pitfalls.md)"
+      grep -nE '(\b(it|test|describe|suite)\s*\.\s*(skip|only)\b|\bxit\s*\(|\bxdescribe\s*\(|\bxtest\s*\(|@(Disabled|Ignore)\b|pytest\.mark\.skip\b)' "$f" | head -3 >&2
+    fi
+    ;;
+  esac
+done <<< "$FILES"
+
+# 4) Raw hex colours in component styles (should use design tokens) — excludes token/theme definition files
+while IFS= read -r f; do
+  case "$f" in *tokens*|*theme*|*variables*|*globals*|*index.css|*app.css) continue;; esac
+  case "$f" in *.css|*.scss)
+    if grep -nE '#[0-9a-fA-F]{3,8}\b' "$f" >/dev/null 2>&1; then
+      note "raw hex colour in $f (use a design token — design/README.md)"
+      grep -nE '#[0-9a-fA-F]{3,8}\b' "$f" | head -3 >&2
+    fi
+    ;;
+  esac
+done <<< "$FILES"
+
+# 5) AI-default gradient tell (blue/purple/indigo/cyan linear gradients) in styles
+while IFS= read -r f; do
+  case "$f" in *.css|*.scss|*.tsx|*.jsx)
+    if grep -nEi '(linear|radial|conic)-gradient\([^)]*(#(6[0-9a-f]7|7[0-9a-f]eea|764ba2|8b5cf6|7c3aed|a855f7)|indigo|purple|violet|from-indigo|from-purple|via-purple|to-cyan|to-pink)' "$f" >/dev/null 2>&1; then
+      note "default AI purple/blue gradient in $f (design/avoiding-ai-ui-slop.md)"
+    fi
+    ;;
+  esac
+done <<< "$FILES"
+
+# 6) Large committed binary assets (budget check) — > 1 MB, non-media-source exceptions noted
+while IFS= read -r f; do
+  [ -f "$f" ] || continue
+  size=$(wc -c < "$f" 2>/dev/null || echo 0)
+  if [ "$size" -gt 1048576 ]; then
+    case "$f" in *.wasm) ;; *) note "large file >1MB: $f ($((size/1024)) KB) — compress or load lazily (frontend/performance.md)";; esac
+  fi
+done <<< "$FILES"
+
+if [ "$FAIL" -ne 0 ]; then
+  printf '\nPolicy check failed — fix the items above (see Pattygcoding-Agent-Standards).\n' >&2
+  exit 1
+fi
+echo "Policy check passed."
