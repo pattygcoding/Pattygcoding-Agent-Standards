@@ -18,6 +18,7 @@ These are the defaults an agent should follow unless a repository's own README o
 | [`accessibility/`](accessibility/README.md) | WCAG 2.2 AA, semantics, keyboard and focus behaviour, ARIA, motion and contrast |
 | [`security/`](security/README.md) | CSRF, XSS, authn/authz, headers and CSP, secrets, supply chain, input validation |
 | [`api/`](api/README.md) | Rate limiting, status codes, validation, pagination, idempotency, versioning |
+| [`email/`](email/README.md) | Promotional/transactional email compliance: physical postal address (CAN-SPAM), opt-out, GDPR/CASL |
 | [`frontend/`](frontend/README.md) | React + TypeScript conventions, state, styling, performance, error states |
 | [`design/`](design/README.md) | UI layout, typography, colour and theming, components, motion, content design |
 | [`i18n/`](i18n/README.md) | `en_us.json` as the source of truth, the translation pipeline, placeholders, key naming |
@@ -30,6 +31,7 @@ These are the defaults an agent should follow unless a repository's own README o
 - [`design/avoiding-ai-ui-slop.md`](design/avoiding-ai-ui-slop.md) — anti-slop UI guidance: restrained visual design, the five UI states, writing copy without buzzwords, and a pre-ship checklist.
 - [`security/csrf.md`](security/csrf.md) — CSRF protections in depth: threat model, synchronizer vs double-submit tokens, framework notes, Express example, webhooks, tests, checklist.
 - [`api/rate-limiting.md`](api/rate-limiting.md) — API rate limiting in depth: algorithms (token bucket, sliding window, concurrency), keying, 429 headers, per-stack implementations, LLM cost budgets, metrics, tests, checklist.
+- [`email/README.md`](email/README.md) — Email compliance: the US CAN-SPAM physical postal address requirement for promotional email, ad labelling, one-click unsubscribe, suppression lists, and EU/UK/CA rules.
 
 ## The ten rules that matter most
 
