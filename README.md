@@ -23,6 +23,34 @@ Each rule in the detailed guides carries one of these, and the folder index note
 
 If a rule has no automated enforcement in a repo, say so in the PR instead of implying it's gated.
 
+## Start here: task routing
+
+| If your task is… | Read first |
+| --- | --- |
+| Any UI, page, component, style | `design/README.md`, `design/avoiding-ai-ui-slop.md`, `design/tokens.md`, `accessibility/README.md`, `frontend/README.md` |
+| Adding/changing user-facing copy or a locale | `i18n/README.md` |
+| New endpoint, API change, validation, rate limits | `api/README.md`, `api/rate-limiting.md`, `api/versioning.md`, `security/README.md` |
+| Auth, sessions, login, permissions, multi-user data | `security/README.md`, `security/pitfalls.md`, `security/multi-tenancy.md`, `security/csrf.md` |
+| Auth/security bug or hardening pass | `security/pitfalls.md`, `security/xss.md`, `security/injection.md`, `security/double-execution.md` |
+| Anything that charges money, grants credits, handles webhooks | `payments/README.md`, `security/double-execution.md` |
+| A write/action that could happen twice (submit, retry, webhook, job) | `security/double-execution.md` |
+| File upload, CSV/XLSX import/export, parsing | `security/file-uploads.md`, `parsers/README.md`, `ai/llm-features.md` |
+| LLM/AI feature or prompt change | `ai/llm-features.md`, `ai/agent-loops.md`, `ai/pitfalls.md` |
+| Database schema, migration, slow query | `database/README.md`, `database/performance.md` |
+| Background job, queue, cache, cron | `jobs/README.md`, `observability/README.md` |
+| Email sending, newsletters, email footers | `email/README.md`, `web/README.md` §7 |
+| SEO, OG cards, sitemap, prerender | `frontend/seo.md` |
+| Performance, bundle size, WASM/worker limits | `frontend/performance.md` |
+| Tests, E2E, visual regression, CI gates | `testing/README.md`, `testing/browser-e2e.md` |
+| Commits, PRs, CI, deploy, rollback, repo settings | `git-and-ci/README.md`, `release/README.md`, `ops/README.md` |
+| Logging, metrics, alerts, error tracking | `observability/README.md` |
+| Privacy/consent/retention or legal pages | `privacy/README.md`, `legal/README.md` |
+| Discord bot, webhook receiver, integration | `bots/README.md`, `security/double-execution.md` |
+| README, docs, changelog, ADR | `docs/README.md` |
+| A production incident | `ops/README.md` |
+| A different stack (Rust/WASM, .NET/Blazor, Angular+Django, Kotlin Minecraft) | `adapters/<stack>.md` |
+| Setting up a repo to use these rules | `configs/README.md` (`AGENTS.md`, PR template, CI policy script) |
+
 ## Categories
 
 ### Core web and app standards
@@ -38,7 +66,10 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | [`testing/`](testing/README.md) | What to test, how to test it, E2E/visual regression, CI gates |
 | [`database/`](database/README.md) | Schema changes, migrations, query safety, money and time data, performance and locking |
 | [`web/`](web/README.md) | Classic website weak spots: double-submits, timezones, non-happy states, mobile quirks, auth edges, history/deep links, email deliverability, cache invalidation |
-| [`git-and-ci/`](git-and-ci/README.md) | Commits, branches, PRs, CI workflows, deploys, red-CI discipline |
+| [`git-and-ci/`](git-and-ci/README.md) | Commits, branches, PRs, CI workflows, red-CI discipline, repo hardening, deploys |
+| [`release/`](release/README.md) | Versioning, changelogs, tags/GitHub Releases, release checklist, staged rollouts, deprecation/sunsetting |
+| [`docs/`](docs/README.md) | README rules, comments/docstrings, changelog format, architecture decision records (ADRs) |
+| [`bots/`](bots/README.md) | Discord bots, webhook receivers, integrations: tokens/intents, idempotent events, rate limits, permission checks, mention safety |
 
 ### AI, agents, and automation
 
@@ -64,7 +95,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | Folder | What it covers |
 | --- | --- |
 | [`adapters/`](adapters/README.md) | Stack overrides: [Rust→WASM](adapters/rust-wasm.md), [.NET/Blazor](adapters/dotnet-blazor.md), [Angular+Django](adapters/angular-django.md), [Kotlin Minecraft mods](adapters/kotlin-minecraft.md) |
-| [`configs/`](configs/README.md) | Copy-paste `.editorconfig`, PR template, AGENTS.md template, lint rules, CI policy check script |
+| [`configs/`](configs/README.md) | Copy-paste `.editorconfig`, PR template, AGENTS.md template, SECURITY.md, dependabot.yml, lint rules, CI policy check script |
 
 ## Deeper guides
 
@@ -89,6 +120,9 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 - [`ai/llm-features.md`](ai/llm-features.md) — prompts as code, eval fixtures, confidence gating/human review, deterministic math/signs, prompt injection, cost guards.
 - [`ai/pitfalls.md`](ai/pitfalls.md) — reward hacking/test weakening, silent fallbacks, hallucinated packages ("slopsquatting"), duplicate helpers, scope creep, over-engineering.
 - [`legal/README.md`](legal/README.md) — legal page playbook (Takeoff Engine as reference): which pages a product needs (privacy policy, terms, acceptable use, refunds/cancellation, cookie policy, legal disclaimer, accessibility statement, DPA/subprocessors, DMCA), required content per page, route/footer/prerender wiring, versioning/acceptance, and gaps in Takeoff's current set.
+- [`release/README.md`](release/README.md) — versioning schemes, changelog/release notes, release checklist, tags + GitHub Releases, staged rollouts/canary, deprecation and sunsetting.
+- [`bots/README.md`](bots/README.md) — Discord bot and integration standards: least-privilege tokens/intents, idempotent events, 429/retry handling, permission checks, mention safety, webhook signature verification, scheduled automation.
+- [`docs/README.md`](docs/README.md) — README quick-start rules, comment/docstring policy, changelog entries, ADR template, generated docs.
 
 ## The rules that matter most
 
@@ -110,7 +144,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 - **Package manager:** follow the lockfile in the repo (`yarn.lock` → Yarn, `package-lock.json` → npm). Don't mix.
 - **TypeScript:** `strict` on. Avoid `any`; when it is genuinely needed (dynamic i18n access, third-party gaps), keep it to one documented line with an eslint-disable explaining why.
 - **Lint:** run the repo's own linter (`oxlint`, eslint) with zero new warnings; CI policy checks in `configs/ci-policy-check.sh` as a baseline.
-- **Tests:** Vitest/Jest for units and components, `node:test` where used. Keep tests deterministic — seed randomness, fake timers, no live network.
+- **Tests:** Vitest/Jest for units and components, `node:test` where used; Playwright for E2E. Keep tests deterministic — seed randomness, fake timers, no live network.
 - **Format:** match the surrounding file (tabs vs spaces, quote style). Don't reformat files you didn't otherwise change.
 - **Docs:** if behaviour, setup, or a public contract changes, update the README/docs in the same change.
 - **One library per concern:** search the repo for existing helpers/components/dependencies before adding new ones (`ai/pitfalls.md`).

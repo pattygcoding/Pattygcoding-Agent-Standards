@@ -1,0 +1,20 @@
+# Copy to repo root as SECURITY.md (GitHub shows it under the Security tab).
+
+## Reporting a vulnerability
+
+Please do not open a public issue for security problems. Email **security@pattygcoding.com** (or the contact listed on the site) with:
+
+- a description of the issue and its impact;
+- steps to reproduce (or a proof of concept);
+- the affected URL/route/version if known.
+
+I aim to acknowledge reports within **3 business days** and to provide a fix or mitigation timeline after triage. Please give a reasonable window to fix before public disclosure.
+
+## Scope
+
+In scope: this application/service, its authentication and authorisation, payment flows, uploaded-file handling, and customer data.
+Out of scope: findings that require access to a compromised device/account, social engineering, denial of service through massive traffic, or reports about third-party services (report those to the provider).
+
+## Safe harbour
+
+Good-faith security research that follows this policy (no data exfiltration, no disruption beyond minimal testing, no privacy violations) will not be pursued. Do not test against other users' accounts or data.

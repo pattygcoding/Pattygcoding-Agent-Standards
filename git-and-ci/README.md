@@ -45,6 +45,18 @@
 - Once green again, re-run the full gates (typecheck, lint, tests, build) before resuming feature work.
 - **Automated enforcement:** make the default branch protected with required checks; use `gh run list --limit 5` / `gh pr checks` to see state before pushing. Don't merge with failing or pending required checks (`git-and-ci` CI expectations).
 
+## GitHub repository hardening (do once per repo)
+
+Set these on every repo (Settings → …) so agents and humans get guardrails for free:
+
+- **Branch protection** on the default branch: require the CI checks (typecheck/lint/test/build + policy job) to pass; block force-push and deletion; require PR before merging where the workflow uses PRs; require review approval where possible.
+- **Secret scanning + push protection** (and Dependabot alerts/security updates) enabled; add `.github/dependabot.yml` from `configs/dependabot.yml`.
+- **Secret & privacy settings:** restrict Actions to specific/verified marketplace actions if feasible; read-only `GITHUB_TOKEN` default (`Settings → Actions → General → Workflow permissions`); disable "Allow GitHub Actions to create and approve pull requests" unless a workflow needs it.
+- **Pages/deploy settings:** the deploy branch (`gh-pages`) protected or at least documented as deploy-only; CNAME/custom domain + HTTPS enforced.
+- **Security policy:** add `SECURITY.md` (`configs/SECURITY.md.template`) so vulnerability reports have a private channel.
+- **Repo hygiene:** description + topics, `.gitignore`, `.editorconfig` (`configs/.editorconfig`), `LICENSE` where applicable, `AGENTS.md` (`configs/AGENTS.md.template`), default branch named `main`.
+- Review access: collaborators and deploy keys kept minimal; deploy keys read/write only where needed; remove stale keys/tokens.
+
 ## Deploys
 
 - Know the deploy mechanism before editing: CI deploy on push (e.g. GitHub Pages via a workflow) vs a local script (`npm run deploy` publishing `build/` to `gh-pages`/host).

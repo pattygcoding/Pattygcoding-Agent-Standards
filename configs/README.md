@@ -7,6 +7,8 @@ Starter files to copy into a repo so the rules are enforced by tooling rather th
 | [`.editorconfig`](.editorconfig) | repo root | Indentation, line endings, final newline, charset |
 | [`pull_request_template.md`](pull_request_template.md) | `.github/pull_request_template.md` | Verification checklist, risk/rollback notes, test-change disclosure |
 | [`AGENTS.md.template`](AGENTS.md.template) | repo root as `AGENTS.md` | Points agents at AI Rules + repo-specific overrides |
+| [`SECURITY.md.template`](SECURITY.md.template) | repo root as `SECURITY.md` | Vulnerability disclosure policy shown on the Security tab |
+| [`dependabot.yml`](dependabot.yml) | `.github/dependabot.yml` | Weekly dependency/Actions updates with triage policy in comments |
 | [`oxlint.snippet.json`](oxlint.snippet.json) | merge into `.oxlintrc.json` | Deny `console.log`, raw `any`, `debugger`, `eval`, etc. |
 | [`ci-policy-check.sh`](ci-policy-check.sh) | `scripts/ci-policy-check.sh`, called from CI | Fails on secrets, `console.log`, `.skip`/`.only`, raw hex colours in components, large committed assets |
 
