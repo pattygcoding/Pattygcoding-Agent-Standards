@@ -77,7 +77,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 - [`database/performance.md`](database/performance.md) — index-backed queries, statement/lock timeouts, zero-downtime expand/contract migrations, replica lag.
 - [`testing/browser-e2e.md`](testing/browser-e2e.md) — E2E/visual regression: when to add, deterministic seeds, axe checks, CI policy, flake quarantine.
 - [`frontend/performance.md`](frontend/performance.md) — Core Web Vitals and bundle budgets, virtualisation thresholds, WASM/worker limits, memory-leak checks.
-- [`frontend/seo.md`](frontend/seo.md) — canonical URLs, robots/sitemap, structured data, OG/Twitter fallbacks, prerender checks.
+- [`frontend/seo.md`](frontend/seo.md) — SPA prerender pattern (Takeoff Engine: `SeoHead` + `scripts/prerender-public.mjs` → static per-route HTML, head dedupe), OG/Twitter cards with raster `og-preview.png`, JSON-LD, robots/sitemap with `hreflang`, 404 SPA fallback, CI checks.
 - [`design/tokens.md`](design/tokens.md) — token layers/naming, light/dark contrast pairs, z-index scale, component contracts, overflow/copy limits, keyboard traps.
 - [`email/README.md`](email/README.md) — Email compliance: the US CAN-SPAM physical postal address requirement for promotional email, ad labelling, one-click unsubscribe, suppression lists, and EU/UK/CA rules.
 - [`ai/agent-loops.md`](ai/agent-loops.md) — autonomous loop caps and stop conditions, frozen fixtures, diffed failure buckets, one hypothesis per attempt.
