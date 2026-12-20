@@ -2,6 +2,8 @@
 
 Rules for code that takes money or grants paid entitlements — subscriptions, one-time purchases, credits, usage-based billing, and the webhook flows behind them (Paddle, Stripe, etc.).
 
+> Paddle Billing (Merchant of Record) specifics, modelled on Takeoff Engine: [`paddle.md`](paddle.md) — catalog validation/caching, server-created checkout + signed `custom_data`, webhook signature + Paddle IP allowlist, subscription state/ordering/staleness, deferred downgrades, seats, portal, receipts, tests, pitfalls.
+
 **Enforcement:** `test` / `review`.
 
 ## Money representation and rounding
