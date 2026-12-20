@@ -33,7 +33,7 @@ Run the repo's own scripts — do not invent commands:
 - Lint (`oxlint` / `eslint`)
 - Unit/component tests (`vitest`, `jest`, `node --test`, `pytest`)
 - Production build (`yarn build` / `npm run build`)
-- Any repo-specific validation (`validate.py`, roundtrip checks, accessibility audit)
+- Any repo-specific validation script the repo provides (locale JSON checks, roundtrip checks, accessibility audit)
 
 If a step cannot run in the environment (missing secrets, native toolchain, platform-specific command like Windows `copy`), say so explicitly and explain what you did instead. Never claim a gate passed without running it.
 

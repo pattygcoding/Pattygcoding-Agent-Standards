@@ -34,7 +34,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | [`api/`](api/README.md) | Rate limiting, status codes, validation, pagination, idempotency, versioning |
 | [`frontend/`](frontend/README.md) | React + TypeScript conventions, state, styling, error states, performance budgets, SEO |
 | [`design/`](design/README.md) | UI layout, typography, fonts, colour and theming, tokens, components, motion, copy |
-| [`i18n/`](i18n/README.md) | `en_us.json` as the source of truth, the translation pipeline, placeholders, key naming |
+| [`i18n/`](i18n/README.md) | The English locale file (`en.json` or `en_us.json`, per repo) as the source of truth, placeholders, key naming, locale hygiene |
 | [`testing/`](testing/README.md) | What to test, how to test it, E2E/visual regression, CI gates |
 | [`database/`](database/README.md) | Schema changes, migrations, query safety, money and time data, performance and locking |
 | [`web/`](web/README.md) | Classic website weak spots: double-submits, timezones, non-happy states, mobile quirks, auth edges, history/deep links, email deliverability, cache invalidation |
@@ -90,7 +90,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 2. **Validate everything that crosses a trust boundary** — request bodies, query params, headers, webhooks, file uploads, spreadsheets. Validate on the server even when the client already validates.
 3. **Authorise on the server, per request, per object.** Hiding a button is not access control; scope every read/write/export to the authenticated user/tenant.
 4. **Accessibility is a requirement, not a polish pass.** Keyboard reachable, visible focus, correct semantics, labelled controls, 4.5:1 text contrast.
-5. **`en_us.json` is the only place English copy lives.** Never hardcode user-facing strings in components. Every new string gets a key in `en_us.json`; other locales follow the pipeline.
+5. **The English locale file is the only place English copy lives** — `en_us.json` or `en.json`, whichever the repo uses. Never hardcode user-facing strings in components. Every new string gets a key there; other locales are left for the owner to update.
 6. **Every state has a design.** Loading, empty, partial, error, overflow, offline, and success states are part of the feature — not an afterthought.
 7. **Tests prove behaviour, not implementation — and never weaken them.** Add tests for every bug fix and rule-bearing function. Never skip, delete, or loosen assertions to get green.
 8. **Fail loudly; never fake data.** No silent `catch` returning empty arrays, zeros, or mock data on failure. Structured errors and review queues instead.

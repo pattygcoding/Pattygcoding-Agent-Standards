@@ -47,7 +47,7 @@ The single most recognizable tell of AI-generated UI is the **blue→purple (or 
 - **No emojis in UI copy** — headings, body text, buttons, labels, placeholders, toasts, error messages, empty states, tooltips, or page titles. No "Get Started Now 🚀", no "✨ AI-powered", no "🎉 Success!".
 - **No emojis as icons.** Icons come from the project's single icon family (`react-icons/fi`, brand icons from `react-icons/fa`) rendered as SVG so they inherit `currentColor`, size, and stroke. A pictograph character renders differently across platforms and can't be themed or aligned reliably.
 - **No emojis in commit messages, PR titles, docs, or README headings** in this account's repos. Use words; use conventional commit types for signal.
-- **No emojis in `en_us.json` values or alt text.** If a design truly calls for a glyph (e.g. a checkmark in a status line), use the icon component or a plain typographic character (`✓`, `→`) consistently, and make sure it is `aria-hidden` when it duplicates nearby text.
+- **No emojis in English locale values (`en.json` / `en_us.json`) or alt text.** If a design truly calls for a glyph (e.g. a checkmark in a status line), use the icon component or a plain typographic character (`✓`, `→`) consistently, and make sure it is `aria-hidden` when it duplicates nearby text.
 - **Exceptions:** emojis are fine inside user-generated content the product displays verbatim, in code samples that demonstrate emoji handling, or when a specific integration requires them (e.g. a webhook message the user asked to include emoji). Even then, never in the app's own chrome.
 - **Same rule for "sparkle" iconography:** ✨/✨-like AI sparkle icons are banned unless the control literally triggers an AI generation action and needs to be distinguished.
 
@@ -169,7 +169,7 @@ Nothing damages credibility faster than generic LLM marketing copy. It follows t
 - **Say the concrete thing.** If a feature uploads files, say what it accepts and what happens next. If a process is faster, say how much faster or why.
 - **Verb-first microcopy.** Buttons and headings start with a verb: "Add a project", "Invite a teammate", "View the receipt".
 - **Specific nouns beat adjectives.** "Estimates in under two minutes" beats "powerful estimating platform". "Works offline" beats "seamless experience".
-- **Match the voice already in `en_us.json`.** Plain sentences, sentence case, no exclamation marks, no rhetorical questions as headings.
+- **Match the voice already in the English locale file (`en.json` / `en_us.json`).** Plain sentences, sentence case, no exclamation marks, no rhetorical questions as headings.
 - **Cut the throat-clearing.** Delete opening filler ("Welcome to…", "In a world where…") — start with the product or the user's task.
 - **Read it aloud test.** If a sentence could appear unchanged on ten unrelated SaaS sites, it says nothing. Rewrite it or delete it.
 
@@ -197,7 +197,7 @@ Nothing damages credibility faster than generic LLM marketing copy. It follows t
 
 **Audit method before shipping:**
 
-1. Search the diff and `en_us.json` for the banned list (case-insensitive).
+1. Search the diff and the English locale file for the banned list (case-insensitive).
 2. Read every new string outside the UI — titles, button labels, error text, empty states.
 3. Ask of each sentence: *"Could this be said about any other product?"* If yes, it's filler — cut or make specific.
 4. Check that headings are nouns/verbs describing the section, not slogans.
@@ -242,7 +242,7 @@ Before shipping any AI-assisted interface:
 - [ ] **Colour and contrast:** all text and interactive elements pass WCAG AA contrast in every theme.
 - [ ] **Typography:** type scale from tokens, line length capped (45–75ch) for readability, `tabular-nums` applied to numbers.
 - [ ] **Iconography:** gratuitous ✨ removed; remaining icons share one family and stroke.
-- [ ] **Copy:** every generic AI buzzword from the banned list replaced with clear, specific language (and routed through `en_us.json` — see [`../i18n/README.md`](../i18n/README.md)).
+- [ ] **Copy:** every generic AI buzzword from the banned list replaced with clear, specific language (and routed through the English locale file — see [`../i18n/README.md`](../i18n/README.md)).
 - [ ] **Edge cases:** empty, loading, error, and text-overflow states designed and tested.
 - [ ] **Accessibility:** the whole flow can be completed with keyboard only (Tab, Enter, Space, Esc) with visible focus states.
 - [ ] **Motion:** animations subtle, fast (< 300ms), and respectful of `prefers-reduced-motion`.

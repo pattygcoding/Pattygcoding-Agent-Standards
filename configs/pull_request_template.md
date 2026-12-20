@@ -40,7 +40,7 @@ Paste key output/links:
 
 - [ ] Accessibility: semantics, keyboard, focus, names, contrast (if UI)
 - [ ] Security: input validation, authz, CSRF/CORS as applicable; no secrets; no raw HTML/shell/SQL
-- [ ] i18n: new copy in `en_us.json` only, placeholders intact (if user-facing text)
+- [ ] i18n: new copy went in the repo's English locale file only (`en.json` or `en_us.json`), placeholders intact (if user-facing text)
 - [ ] Design: no default AI gradients/emojis; tokens used; fonts unchanged (if UI)
 - [ ] Observability: no PII/secrets in logs; structured errors (if backend/logging)
 - [ ] Data: migration is expand/contract-safe with rollback/forward-fix noted (if schema change)

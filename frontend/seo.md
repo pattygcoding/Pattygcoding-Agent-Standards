@@ -6,7 +6,7 @@ Rules for search visibility, link previews, and per-route metadata in the web ap
 
 ## Per-route metadata
 
-- Every route sets a unique `<title>` (`Page name - Site name`, ≤ ~60 chars) and `<meta name="description">` (~120–160 chars, unique per page, from `en_us.json` keys — not hardcoded, see `i18n/README.md`).
+- Every route sets a unique `<title>` (`Page name - Site name`, ≤ ~60 chars) and `<meta name="description">` (~120–160 chars, unique per page, from English locale keys — `en.json` or `en_us.json`, not hardcoded, see `i18n/README.md`).
 - Titles/descriptions are generated per prerendered route (this repo's `scripts/generate-og-pages.ts` pattern) — new pages must be added there so static HTML gets the right meta without JS.
 - `<link rel="canonical" href="https://www.example.com/<route>">` on every prerendered page; canonical host consistent (www vs apex — pick one, redirect the other).
 - `<html lang="en">` set statically, updated at runtime by the language provider; `hreflang` alternates only if the site is actually multilingual per URL.
