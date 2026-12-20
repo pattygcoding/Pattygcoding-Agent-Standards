@@ -56,7 +56,9 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | [`payments/`](payments/README.md) | Billing and webhook reconciliation: idempotency, signatures, minor units, subscription/credit state machines, Paddle/Stripe |
 | [`jobs/`](jobs/README.md) | Caching, queues, background jobs: at-least-once, DLQ, backoff/jitter, locks, graceful shutdown |
 | [`email/`](email/README.md) | Email compliance: physical postal address (CAN-SPAM), opt-out, GDPR/CASL, deliverability edge cases |
-| [`privacy/`](privacy/README.md) | Consent gating, DSAR export/delete, retention TTLs, processor disclosures |
+- [`privacy/README.md`](privacy/README.md) — Privacy engineering: consent gating, DSAR export/delete hooks, retention TTLs, processor disclosures. Public-facing policy pages: see [`legal/README.md`](legal/README.md).
+- [`legal/README.md`](legal/README.md) — Legal page playbook (Takeoff Engine as reference): what pages a product needs (privacy, terms, AUP, refunds, cookies, disclaimer, accessibility, DPA/subprocessors), what each must contain, canonical routes/footer/prerender SEO wiring, versioning/acceptance, gaps in Takeoff's current set.
+| [`legal/`](legal/README.md) | Legal pages and disclosures: privacy policy, terms, acceptable use, refunds/cancellation, cookie policy, disclaimers, accessibility statement, DPA/subprocessors, wiring + versioning |
 
 ### Adapters and machine-readable configs
 
