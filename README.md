@@ -30,7 +30,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | Folder | What it covers |
 | --- | --- |
 | [`accessibility/`](accessibility/README.md) | WCAG 2.2 AA, semantics, keyboard and focus behaviour, ARIA, motion and contrast |
-| [`security/`](security/README.md) | CSRF, XSS, authn/authz, headers and CSP, secrets, input validation — plus deep dives below |
+| [`security/`](security/README.md) | CSRF, XSS, injection/SSRF, authn/authz, headers and CSP, secrets, input validation, duplicate execution/idempotency, common pitfalls — deep dives below |
 | [`api/`](api/README.md) | Rate limiting, status codes, validation, pagination, idempotency, versioning |
 | [`frontend/`](frontend/README.md) | React + TypeScript conventions, state, styling, error states, performance budgets, SEO |
 | [`design/`](design/README.md) | UI layout, typography, fonts, colour and theming, tokens, components, motion, copy |
@@ -70,6 +70,10 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 
 - [`design/avoiding-ai-ui-slop.md`](design/avoiding-ai-ui-slop.md) — anti-slop UI guidance: restrained visual design, no AI gradients, no emojis, typography/font choices, the five UI states, writing copy without buzzwords, and a pre-ship checklist.
 - [`security/csrf.md`](security/csrf.md) — CSRF protections in depth: threat model, synchronizer vs double-submit tokens, framework notes, Express example, webhooks, tests, checklist.
+- [`security/pitfalls.md`](security/pitfalls.md) — common security pitfalls and correct approaches: auth/session/JWT/OAuth/reset/MFA, authz/business logic (IDOR, price tampering, mass assignment), validation/output, browser hardening (CSP/headers/CORS), secrets/PII, abuse, deploy/config, plus 10 review prompts.
+- [`security/double-execution.md`](security/double-execution.md) — things happening twice: double submits, retries, replays, idempotency keys + store schema, duplicate/out-of-order payment webhooks, double charges/credits, atomic claims and TOCTOU races, concurrency tests.
+- [`security/xss.md`](security/xss.md) — stored/reflected/DOM/mXSS XSS, per-context escaping table, React/Vite specifics, CSP + Trusted Types, DOMPurify allow-listing, payload corpus and tests.
+- [`security/injection.md`](security/injection.md) — SQL/NoSQL/ORM, OS command, SSTI, SSRF, path traversal, header/CRLF/log injection, deserialisation/prototype pollution, XXE, ReDoS, open redirect — pitfalls, correct approach, tests.
 - [`security/multi-tenancy.md`](security/multi-tenancy.md) — tenant isolation: tenant id from session, RLS/scoped data layer, cross-tenant IDOR tests, service-role boundaries.
 - [`security/file-uploads.md`](security/file-uploads.md) — untrusted uploads and exports: magic bytes, archive bombs, storage access, CSV/XLSX formula injection.
 - [`security/supply-chain.md`](security/supply-chain.md) — dependency/licence/CVE policy, lockfile integrity, pinned Actions, SBOM.

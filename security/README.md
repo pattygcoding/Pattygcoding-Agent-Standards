@@ -2,6 +2,19 @@
 
 Applies to every web app, API, and bot in the account. When a framework offers a safer default, use it; when you must deviate, leave a comment explaining the threat you considered.
 
+## Security guides
+
+| Guide | Covers |
+| --- | --- |
+| [`pitfalls.md`](pitfalls.md) | Broad catalogue of common pitfalls and correct approaches: auth/session/JWT, authz/business logic, validation, browser hardening, secrets, abuse, deploy/config — plus review prompts |
+| [`double-execution.md`](double-execution.md) | Things happening twice: double submits, retries, replays, idempotency keys, concurrent requests, **double charges and duplicate payment webhooks**, TOCTOU races |
+| [`xss.md`](xss.md) | Stored/reflected/DOM/mXSS, output contexts, React specifics, CSP, Trusted Types, sanitising rich HTML, payload tests |
+| [`injection.md`](injection.md) | SQL/NoSQL/ORM, OS command, template (SSTI), SSRF, path traversal, header/CRLF/log, deserialisation/prototype pollution, XXE, ReDoS, open redirect |
+| [`csrf.md`](csrf.md) | CSRF: threat model, tokens, framework notes, webhooks, tests |
+| [`multi-tenancy.md`](multi-tenancy.md) | Tenant isolation, RLS/scoped data layer, cross-tenant IDOR tests, service-role boundaries |
+| [`file-uploads.md`](file-uploads.md) | Uploads & exports: magic bytes, archive bombs, storage access, CSV/XLSX formula injection |
+| [`supply-chain.md`](supply-chain.md) | Dependencies, licences, CVEs, lockfile integrity, Actions pinning, SBOM |
+
 ## Secrets and configuration
 
 - Never commit secrets: API keys, tokens, private keys, webhook URLs, `.env` files, credentials in test fixtures.
@@ -12,12 +25,15 @@ Applies to every web app, API, and bot in the account. When a framework offers a
 
 ## Authentication
 
+> Pitfalls table for auth/session/JWT/OAuth/reset/MFA/enumeration: [`pitfalls.md`](pitfalls.md#authentication-and-sessions).
+
 - Use the platform's auth provider correctly (Firebase Auth, OAuth 2.1 + PKCE, session cookies). Don't roll custom password crypto.
 - Passwords: never store, log, or email them; delegate to the provider's SDK. Enforce a sensible minimum (length over composition rules) and breach checks where available.
-- Sessions: httpOnly, Secure, SameSite cookies; short-lived access tokens and rotating refresh tokens where applicable.
+- Sessions: httpOnly, Secure, SameSite cookies; short-lived access tokens and rotating refresh tokens where applicable. Rotate session id on login, invalidate server-side on logout/password change.
 - MFA/passkeys supported where the product allows; never bypass them with a "remember this device" that weakens the flow.
 - Logout invalidates the server session and clears client state.
 - Rate-limit and lock out repeated failed logins; return generic failure messages to avoid account enumeration.
+- Verify JWTs with the expected algorithm/issuer/audience/expiry — never `decode`-then-trust; never trust client-supplied roles/tenant/plan claims for authorization.
 
 ## Authorisation
 
@@ -41,6 +57,8 @@ Applies to every web app, API, and bot in the account. When a framework offers a
 
 ## XSS and output safety
 
+> Full guide (contexts, React specifics, CSP, sanitising, payload tests): [`xss.md`](xss.md).
+
 - Escape by default (React does this). `dangerouslySetInnerHTML` / `v-html` / `innerHTML` require sanitised input (e.g. DOMPurify) and a code comment.
 - Never build HTML by string concatenation from user input. Don't put user data in `href`/`src` without protocol checks (`javascript:` URLs).
 - Validate and sanitise server-side; treat client validation as UX only.
@@ -48,10 +66,20 @@ Applies to every web app, API, and bot in the account. When a framework offers a
 
 ## Injection and input handling
 
+> Full guide (SQL/NoSQL/ORM, OS command, SSTI, SSRF, path traversal, header/CRLF, deserialisation, prototype pollution, XXE, ReDoS): [`injection.md`](injection.md).
+
 - Parameterised queries / ORM bindings only — no string-built SQL. Same for shell commands (`execFile` with arg arrays, never `exec` with interpolation) and path handling (`path.resolve` + containment check).
-- Validate request payloads against a schema (Zod, class-validator, Joi, Pydantic) at the boundary; reject unknown fields where the framework allows.
+- Validate request payloads against a schema (Zod, class-validator, Joi, Pydantic) at the boundary; reject unknown fields where the framework allows. Never pass raw request objects as ORM/NoSQL filters or spread them into models (mass assignment).
 - Enforce size limits on bodies, file uploads, and array lengths. Validate file type by content, not just extension. See [`file-uploads.md`](file-uploads.md) for the full upload/export rules (magic bytes, archive bombs, formula injection, stored-file access).
-- Never deserialise untrusted input (no `eval`, no pickle/yaml.unsafe_load on external data).
+- Never deserialise untrusted input (no `eval`, no pickle/yaml.unsafe_load on external data); reject `__proto__`/`constructor`/`prototype` keys in object merges.
+- Server-side URL fetches need scheme/host allow-lists and private/metadata IP blocking (SSRF).
+
+## Duplicate execution and races
+
+> Full guide (idempotency keys, webhook replay, double charges, TOCTOU, concurrency tests): [`double-execution.md`](double-execution.md).
+
+- Every side-effecting write must be safe if it arrives twice or concurrently: server-side idempotency keys, atomic claims (`UPDATE … WHERE status = …`), unique constraints — never check-then-insert; button disabling is UX only.
+- Money paths: provider idempotency keys, entitlement changes only from verified idempotent webhooks, one active subscription enforced by constraint.
 
 ## HTTP and browser hardening
 
@@ -88,9 +116,12 @@ Applies to every web app, API, and bot in the account. When a framework offers a
 ## Review checklist
 
 - [ ] No secrets or `.env` in the diff; new config documented in `.env.example`.
-- [ ] New endpoint: authenticated? authorised per object? validated input? rate limited?
+- [ ] New endpoint: authenticated? authorised per object (tenant scope)? validated input? rate limited?
 - [ ] New form/state change: CSRF protected (if cookie-auth), validated server-side.
-- [ ] Any raw HTML/URL/shell/SQL from user input is escaped or parameterised.
-- [ ] Error responses don't leak internals; logs don't include PII or tokens.
+- [ ] Side effects are idempotent — duplicate/concurrent/retried request produces one effect (payments especially: idempotency key + webhook dedupe).
+- [ ] Any raw HTML/URL/shell/SQL from user input is escaped or parameterised for its output context; URL sinks scheme-checked; server-side URL fetch SSRF-protected.
+- [ ] No client-trusted prices/roles/tenant/plan/quantities; server-owned fields set server-side.
+- [ ] Error responses don't leak internals; logs don't include PII or tokens; cookies/session flags correct.
 - [ ] New workflow has minimal `permissions:` and pinned actions.
 - [ ] New dependency justified, lockfile updated.
+- [ ] Abuse tests written for the new surface (unauthorised, cross-tenant, forged field, injection payload, replay/duplicate).
