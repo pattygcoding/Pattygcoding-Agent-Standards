@@ -77,6 +77,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 - **No fake reviews or social proof** — no invented testimonials, ratings, review counts, customer logos, "trusted by N" numbers, awards, or press quotes, even as placeholders/demo content in shipped UI. Real, permissioned, traceable quotes and numbers only; otherwise omit the section (`../legal/README.md#reviews-testimonials-and-social-proof`).
 - **No emojis anywhere in the interface** — copy, headings, buttons, labels, toasts, errors, alt text, empty states, docs, commit messages. Use the icon set, not pictographs. (See [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md#no-emojis-in-the-interface).)
 - Use SVG for logos/icons where possible; `alt` text is meaningful or empty for decorative images. Compress photos; use modern formats; set dimensions to avoid layout shift.
+- **Every image needs provenance:** only self-made, commissioned, CC0/public-domain, or paid-licensed assets — never from Google Images/Pinterest/social posts/other sites, no watermarked stock, no viral clips or movie/game stills. Record source + licence in `assets/CREDITS.md` and keep the credits page current (`../legal/ip-and-copyright-safety.md`). No hotlinked remote images or unlicensed fonts (`legal/ip-and-copyright-safety.md`, `design/README.md` typography).
 - Consistent icon size and stroke relative to text.
 
 ## Content design

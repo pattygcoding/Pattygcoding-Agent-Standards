@@ -2,6 +2,8 @@
 
 What legal pages a site or app should ship, what each must contain, and how to wire them in. Takeoff Engine is the reference implementation for a paid web app (`.tsx` pages under `src/core/components/legal/`), but the set below is broader — use it as the checklist and extend Takeoff's set where a product needs more.
 
+> **Copyright trolls and IP protection:** [`ip-and-copyright-safety.md`](ip-and-copyright-safety.md) — demand-letter players (PicRights/Copytrack/Getty, Strike 3, Higbee, ViralHog/Jukin, Nintendo/Disney/Toho/King, Monotype/Oracle), asset/image/font/code sourcing rules that prevent claims, the demand-letter/DMCA playbook, credits/provenance and CI checks.
+
 > **This guide is engineering/checklist guidance, not legal advice.** Drafts and policy changes should be reviewed by counsel before launch, especially for paid products, EU/UK users, or domain-specific liability (construction estimating, financial, health). Don't invent legal facts or make compliance claims ("SOC 2 compliant") you can't substantiate.
 
 **Enforcement:** `review` / `manual` (plus `test` for footer link availability and route rendering).

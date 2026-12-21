@@ -114,6 +114,18 @@ while IFS= read -r f; do
   esac
 done <<< "$FILES"
 
+# 9) Hotlinked remote media (images/video/audio/fonts) — use licensed, self-hosted assets (legal/ip-and-copyright-safety.md)
+while IFS= read -r f; do
+  case "$f" in
+    *.html|*.htm|*.tsx|*.jsx|*.vue|*.svelte|*.css|*.scss)
+      if grep -nEi "(<img[^>]+src=|src=)[\"']https?://[^\"']*\.(jpe?g|png|gif|webp|avif|svg|mp4|webm|mp3|wav|woff2?)[^\"']*[\"']|url\([\"']?https?://[^)\"']*\.(jpe?g|png|gif|webp|avif|svg|mp4|webm|woff2?|ttf)" "$f" >/dev/null 2>&1; then
+        note "hotlinked remote media in $f — self-host a licensed asset (legal/ip-and-copyright-safety.md)"
+        grep -nEi "(<img[^>]+src=|src=)[\"']https?://[^\"']*\.(jpe?g|png|gif|webp|avif|svg|mp4|webm|mp3|wav|woff2?)[^\"']*[\"']|url\([\"']?https?://[^)\"']*\.(jpe?g|png|gif|webp|avif|svg|mp4|webm|woff2?|ttf)" "$f" | head -3 >&2
+      fi
+      ;;
+  esac
+done <<< "$FILES"
+
 if [ "$FAIL" -ne 0 ]; then
   printf '\nPolicy check failed — fix the items above (see Pattygcoding-Agent-Standards).\n' >&2
   exit 1

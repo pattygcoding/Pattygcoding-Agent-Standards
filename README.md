@@ -32,6 +32,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | New endpoint, API change, validation, rate limits | `api/README.md`, `api/rate-limiting.md`, `api/versioning.md`, `security/README.md` |
 | Auth, sessions, login, permissions, multi-user data | `security/README.md`, `security/pitfalls.md`, `security/multi-tenancy.md`, `security/csrf.md` |
 | Auth/security bug or hardening pass | `security/pitfalls.md`, `security/xss.md`, `security/injection.md`, `security/double-execution.md` |
+| Images, fonts, videos, music, product names, copyright/DMCA risk | `legal/ip-and-copyright-safety.md`, `legal/README.md` |
 | Anything that charges money, grants credits, handles webhooks | `payments/README.md`, `payments/paddle.md`, `security/double-execution.md` |
 | A write/action that could happen twice (submit, retry, webhook, job) | `security/double-execution.md` |
 | File upload, CSV/XLSX import/export, parsing | `security/file-uploads.md`, `parsers/README.md`, `ai/llm-features.md` |
@@ -110,6 +111,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 - [`security/double-execution.md`](security/double-execution.md) — things happening twice: double submits, retries, replays, idempotency keys + store schema, duplicate/out-of-order payment webhooks, double charges/credits, atomic claims and TOCTOU races, concurrency tests.
 - [`security/xss.md`](security/xss.md) — stored/reflected/DOM/mXSS XSS, per-context escaping table, React/Vite specifics, CSP + Trusted Types, DOMPurify allow-listing, payload corpus and tests.
 - [`security/injection.md`](security/injection.md) — SQL/NoSQL/ORM, OS command, SSTI, SSRF, path traversal, header/CRLF/log injection, deserialisation/prototype pollution, XXE, ReDoS, open redirect — pitfalls, correct approach, tests.
+- [`legal/ip-and-copyright-safety.md`](legal/ip-and-copyright-safety.md) — copyright-troll defenses: the demand-letter players (PicRights/Copytrack/Getty, Strike 3/Higbee, ViralHog/Jukin, Nintendo/Disney/Toho/King, Monotype/Oracle), image/video/audio/font/code/name sourcing rules, AI-asset rules, UGC DMCA safe harbor, what to do when a letter/DMCA arrives, credits/provenance and CI asset checks, checklist.
 - [`payments/paddle.md`](payments/paddle.md) — Paddle Billing standards from Takeoff Engine: MoR model, env/keys/price IDs, validated cached price catalog (minor units), server-created checkout with signed `custom_data`, client Paddle.js overlay + `pwCustomer`, webhook raw-body signature + `/ips` allowlist + event dispatch, order-safe subscription state + deferred scheduled downgrades, upgrade/downgrade proration, seats, cancel/restore/portal, receipts/credits, Paddle-specific pitfalls, required tests.
 - [`security/multi-tenancy.md`](security/multi-tenancy.md) — tenant isolation: tenant id from session, RLS/scoped data layer, cross-tenant IDOR tests, service-role boundaries.
 - [`security/file-uploads.md`](security/file-uploads.md) — untrusted uploads and exports: magic bytes, archive bombs, storage access, CSV/XLSX formula injection.
