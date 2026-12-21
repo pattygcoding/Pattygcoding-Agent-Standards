@@ -10,6 +10,7 @@ Starter files to copy into a repo so the rules are enforced by tooling rather th
 | [`SECURITY.md.template`](SECURITY.md.template) | repo root as `SECURITY.md` | Vulnerability disclosure policy shown on the Security tab |
 | [`dependabot.yml`](dependabot.yml) | `.github/dependabot.yml` | Weekly dependency/Actions updates with triage policy in comments |
 | [`oxlint.snippet.json`](oxlint.snippet.json) | merge into `.oxlintrc.json` | Deny `console.log`, raw `any`, `debugger`, `eval`, etc. |
+| [`hermes-standing-rules.md`](hermes-standing-rules.md) | injected into `~/.hermes/SOUL.md` by `scripts/apply-hermes-rules.sh` | Always-on Hermes AI Rules block (UI hard bans, no vibe coding, assets/legal, writing voice, security/RLS/rate limits, Paddle/mobile pointers); kept in sync by a 6h Hermes cron watchdog |
 | [`ci-policy-check.sh`](ci-policy-check.sh) | `scripts/ci-policy-check.sh`, called from CI | Fails on secrets, `console.log`, `.skip`/`.only`, raw hex colours in components, default AI gradients, large committed assets, AI-writing tells in markdown, Lucide imports, Inter/Geist/Space Grotesk font refs, ✨ sparkle glyphs, hotlinked remote media (`legal/ip-and-copyright-safety.md`), and SQL migrations that create tables without enabling RLS |
 
 ## Usage notes
