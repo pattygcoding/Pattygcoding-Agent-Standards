@@ -1,5 +1,7 @@
 # Database and Persistence
 
+> **Row Level Security** (Postgres/Supabase policies, default-deny, `using`/`with check`, `anon`/`authenticated`/`service_role`, Storage/Realtime/views, tests, pitfalls): [`row-level-security.md`](row-level-security.md).
+
 ## Schema changes and migrations
 
 - Every schema change ships as a migration file committed to the repo (Alembic, Prisma, TypeORM, EF Core, Flyway, Firestore rules). Never apply ad-hoc changes to a live database by hand.
@@ -30,7 +32,7 @@
 
 ## Rules, security, and backups
 
-- Database access rules (Row Level Security, Firestore security rules, per-tenant filtering) are tested like code — include a test that an unauthorised read/write fails.
+- Database access rules (Row Level Security — see [`row-level-security.md`](row-level-security.md) — Firestore security rules, per-tenant filtering) are tested like code — include a test that an unauthorised read/write fails.
 - App DB users get least privilege: no DDL at runtime, no superuser.
 - Backups are automated, monitored, and **restore-tested** — a backup that has never been restored is not a backup.
 - Never dump production data into development or tests; anonymise a sample if needed.

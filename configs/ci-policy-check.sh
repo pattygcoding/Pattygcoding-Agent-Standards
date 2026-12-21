@@ -126,6 +126,17 @@ while IFS= read -r f; do
   esac
 done <<< "$FILES"
 
+# 10) Postgres/Supabase migrations: a file that creates tables must also enable RLS (database/row-level-security.md)
+while IFS= read -r f; do
+  case "$f" in
+    *.sql)
+      if grep -qiE '\bcreate table\b' "$f" && ! grep -qiE 'enable row level security' "$f"; then
+        note "migration creates a table without ENABLE ROW LEVEL SECURITY in $f (database/row-level-security.md)"
+      fi
+      ;;
+  esac
+done <<< "$FILES"
+
 if [ "$FAIL" -ne 0 ]; then
   printf '\nPolicy check failed — fix the items above (see Pattygcoding-Agent-Standards).\n' >&2
   exit 1

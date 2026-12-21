@@ -38,6 +38,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | A write/action that could happen twice (submit, retry, webhook, job) | `security/double-execution.md` |
 | File upload, CSV/XLSX import/export, parsing | `security/file-uploads.md`, `parsers/README.md`, `ai/llm-features.md` |
 | LLM/AI feature or prompt change | `ai/llm-features.md`, `ai/agent-loops.md`, `ai/pitfalls.md` |
+| Row Level Security (Postgres/Supabase), protecting tables/Storage/Realtime | `database/row-level-security.md`, `security/multi-tenancy.md` |
 | Database schema, migration, slow query | `database/README.md`, `database/performance.md` |
 | Background job, queue, cache, cron | `jobs/README.md`, `observability/README.md` |
 | Email sending, newsletters, email footers | `email/README.md`, `web/README.md` §7 |
@@ -116,6 +117,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 - [`payments/paddle.md`](payments/paddle.md) — Paddle Billing standards from Takeoff Engine: MoR model, env/keys/price IDs, validated cached price catalog (minor units), server-created checkout with signed `custom_data`, client Paddle.js overlay + `pwCustomer`, webhook raw-body signature + `/ips` allowlist + event dispatch, order-safe subscription state + deferred scheduled downgrades, upgrade/downgrade proration, seats, cancel/restore/portal, receipts/credits, Paddle-specific pitfalls, required tests.
 - [`security/multi-tenancy.md`](security/multi-tenancy.md) — tenant isolation: tenant id from session, RLS/scoped data layer, cross-tenant IDOR tests, service-role boundaries.
 - [`security/file-uploads.md`](security/file-uploads.md) — untrusted uploads and exports: magic bytes, archive bombs, storage access, CSV/XLSX formula injection.
+- [`database/row-level-security.md`](database/row-level-security.md) — Postgres/Supabase RLS: what RLS does/doesn't cover (`service_role`/owner bypass, views, security-definer functions), default-deny setup + grants, policies per command with `using`/`with check`, `auth.uid()`/`app_metadata` claims (never `user_metadata`), Supabase specifics (client SDK, Storage, Realtime, Edge Functions/RPC, migrations, service-key leaks), RLS tests (user A/B/anon/missing-claim/upsert/views), pitfalls, checklist.
 - [`security/ddos.md`](security/ddos.md) — DDoS and abuse resistance: threat model (volumetric, L7 floods, slowloris, cache-bypass, app-amplification, credential stuffing, scrapers, webhook spam, cost attacks), Cloudflare/CDN/WAF + origin hiding + firewall, server timeouts/body caps/bounded concurrency, per-route buckets and concurrency/cost guards (Express + NestJS specifics), monitoring/alerts, incident runbook (confirm → edge → protect origin → shed load → protect spend → review), load/abuse tests, checklist.
 - [`security/supply-chain.md`](security/supply-chain.md) — dependency/licence/CVE policy, lockfile integrity, pinned Actions, SBOM.
 - [`api/rate-limiting.md`](api/rate-limiting.md) — API rate limiting in depth: algorithms (token bucket, sliding window, concurrency), keying, 429 headers, per-stack implementations, LLM cost budgets, metrics, tests, checklist.

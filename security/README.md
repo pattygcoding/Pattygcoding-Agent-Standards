@@ -12,6 +12,7 @@ Applies to every web app, API, and bot in the account. **DDoS/abuse survival** (
 | [`injection.md`](injection.md) | SQL/NoSQL/ORM, OS command, template (SSTI), SSRF, path traversal, header/CRLF/log, deserialisation/prototype pollution, XXE, ReDoS, open redirect |
 | [`csrf.md`](csrf.md) | CSRF: threat model, tokens, framework notes, webhooks, tests |
 | [`multi-tenancy.md`](multi-tenancy.md) | Tenant isolation, RLS/scoped data layer, cross-tenant IDOR tests, service-role boundaries |
+| [`../database/row-level-security.md`](../database/row-level-security.md) | Postgres/Supabase RLS: default-deny setup, policies per command, `auth.uid()`/claims, `with check`, Storage/Realtime/views, RLS tests, common holes |
 | [`file-uploads.md`](file-uploads.md) | Uploads & exports: magic bytes, archive bombs, storage access, CSV/XLSX formula injection |
 | [`ddos.md`](ddos.md) | DDoS and abuse resistance: CDN/WAF origin hiding, server timeouts/slowloris, per-route buckets, concurrency/cost guards, monitoring, incident runbook, load/abuse tests |
 | [`supply-chain.md`](supply-chain.md) | Dependencies, licences, CVEs, lockfile integrity, Actions pinning, SBOM |

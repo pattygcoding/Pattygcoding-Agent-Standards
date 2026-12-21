@@ -13,7 +13,7 @@ Rules for any system where multiple users, teams, or organisations share the sam
 ## Enforcement on every read, write, and export
 
 - Put tenant scoping in a single layer that cannot be forgotten:
-  - **Postgres RLS** (`ENABLE ROW LEVEL SECURITY` + `CREATE POLICY tenant_isolation USING (tenant_id = current_setting('app.tenant_id')::uuid)`), with the connection setting `app.tenant_id` per request/transaction; app DB role is not superuser/bypassrls.
+  - **Postgres RLS** (`ENABLE ROW LEVEL SECURITY` + `CREATE POLICY tenant_isolation USING (tenant_id = current_setting('app.tenant_id')::uuid)`), with the connection setting `app.tenant_id` per request/transaction; app DB role is not superuser/bypassrls. Full RLS guide incl. Supabase `auth.uid()`, `anon`/`authenticated`/`service_role`, `with check`, Storage/Realtime, tests and pitfalls: [`../database/row-level-security.md`](../database/row-level-security.md).
   - Or a repository/data-access layer where every query builder injects `tenant_id = ?` and there is no raw "find by id" without scope.
   - Or Firestore/Supabase security rules / ORM global scopes — tested.
 - **By-id lookups** always go through the scoped query: `findOne({ id, tenantId })`, not `findById(id)` then a permission check afterwards (still leaks existence/timing and easy to miss).
