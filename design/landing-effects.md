@@ -8,6 +8,7 @@ Things the AI should consider when a front page/landing hero needs a signature m
 
 - **Only if the story needs motion** — showing how a takeoff becomes a priced proposal, a map assembling from tiles, a photo/design changing state. If the effect is decoration around a weak hero, fix the content/hierarchy first (`design/README.md`, UI-14).
 - **One signature moment per page.** A hero with an exploded video *and* a typewriter heading *and* floating cards is noise. Choose one effect; everything around it stays quiet (no stat banners, no pill eyebrow, no gradients, no 01/02/03 numbering — all UI hard bans still apply).
+- **Candidate menu at a glance:** [exploded-video scroll assembly](#1-exploded-video-scroll-assembly-%22exploded-video%22) · [drag before/after hero](#2-beforeafter-hero-drag-divider) · [liquid distortion transition](#3-liquid-distortion-section-transition-scroll-driven-ripplemelt) · [venom button](#4-venom-button-tendrils-grow-page-reacts-to-pointer) · [spiral gallery](#5-spiral-gallery-projects-orbit-around-the-headline) · [image accordion](#6-image-accordion-hover-one-photo-it-stretches-others-compress) · [3D parallax hero](#7-3d-parallax-hero-turn-a-flat-photo-into-depth-that-moves-with-the-mouse) · [dither explosion](#8-dither-explosion-dithered-image-bursts-into-streaks-on-scroll).
 - **Never on app pages.** Dashboards, tables, forms, settings: no scroll-jacking, no scroll-scrubbed video. This doc is for public front pages and portfolio/case-study heroes.
 - **The static first frame must be a good hero by itself** (Screenshot 1 at 0% scroll shows the product/idea). If the effect fails to load or JS is disabled, the page still reads and converts.
 - **Mobile is the default view.** Test on a mid-range phone and 4G; if the effect can't hold 60 fps or blows the data budget, ship the static/animated-fallback version on mobile and the effect only on capable devices (or simplify it).
@@ -53,6 +54,71 @@ Things the AI should consider when a front page/landing hero needs a signature m
 - **Accessibility:** canvas is decorative (`aria-hidden="true"`), the real hero content stays in DOM/HTML above/below it, no content only inside the shader, no flashing (respect three-flash rule), reduced-motion shows a static image, and the transition never makes text unreadable mid-scroll (text sits on solid surface or fades before the distortion starts).
 - **CSS-only approximations** (e.g. `filter: url(#turbulence)`/SVG displacement, animated `feDisplacementMap`) are acceptable when they stay cheap and degrade cleanly, but test Safari/Firefox — shader filters are unevenly accelerated; check frame time on device, not just desktop Chrome.
 
+### 4. Venom button (tendrils grow, page reacts to pointer)
+
+**What it is:** the primary CTA sprouts organic tendrils/ribbons as you hover or move near it — SVG/canvas goo-like strands growing from the button — and moving the pointer makes nearby elements react slightly (labels lean, background grain shifts, a subtle ripple in adjacent cards). It's a "living" interaction moment around the one action you want people to take.
+
+**When it works:** playful/creative brands and portfolio CTAs where the button *is* the experiment; not for a billing/settings/destructive action and not for the only CTA on a serious B2B hero.
+
+**How to build:**
+- Tendrils as an **SVG path layer** (2–6 paths with animated control points or a small canvas + metaball/gooey SVG filter `feGaussianBlur + feColorMatrix`), drawn in a fixed overlay box around the button; progress driven by pointer distance/proximity in rAF (throttle to ~60 fps, pointermove passive), damped spring so it grows and retracts smoothly.
+- Page reaction: restrained — transform/parallax on 1–3 nearby layers (max ~4–8 px), no text reflow, no moving the button target itself, no layout shift; CSS custom properties (`--mx`, `--my`) updated in one rAF and consumed by `transform` on decorative layers only, never on content the user reads or clicks.
+- **Touch/keyboard:** pointer-only effect; on touch there is no hover — button is still a plain, obvious CTA with its normal hover/focus states; keyboard focus gets the standard `:focus-visible` ring, the tendril layer never blocks clicks (pointer-events: none) and is `aria-hidden`.
+- **Reduced motion / fallback:** `prefers-reduced-motion` → static button, no tendril animation, no pointer parallax; the effect never changes layout or delays the click (hit target stable, click registered on the button, tendril canvas doesn't intercept).
+- Performance: transform/opacity only, SVG/canvas small and masked, pause rAF when pointer leaves/document hidden, no per-frame layout reads; cap particle/path count; cheap enough for the hero on a phone.
+
+### 5. Spiral gallery (projects orbit around the headline)
+
+**What it is:** the headline sits in the center of the hero and project thumbnails orbit around it — a spiral/ring that slowly rotates, with scroll or pointer motion pulling items outward/inward and tilting the ring in 3D perspective. Clicking/focusing a project brings it forward.
+
+**When it works:** portfolios and studio/gallery front pages with 5–10 strong thumbnails and a short headline; it's a navigational hero, not decoration.
+
+**How to build:**
+- Items are **real links** (`<a href>`), positioned via CSS transforms (`translate3d` + rotate on a ring, or a 2D spiral layout calculated in JS from index/angle/radius); the container uses `perspective` and a rotating inner plane; scroll progress tilts/eases the ring, pointer adds a small parallax (≤ ~6°). All transforms only (no `top/left` animation), `will-change` on the ring only.
+- **Accessibility:** DOM order = logical order; every item keyboard-focusable with visible focus ring; focusing an item pauses rotation and brings it to the front (scale/z-index); don't rely on 3D position for reading order; a plain list/grid fallback (`<ul>` rendered under the ring or swapped in via CSS for reduced-motion/no-JS) gives the same links; each item has accessible name + alt text/thumbnail description.
+- **Motion:** slow, continuous rotation is acceptable only if it can be paused (hover/focus pauses it) and stops under `prefers-reduced-motion` (static arc/grid arrangement, no auto-rotate); no spinning fast enough to be distracting; don't auto-rotate the links under the user's cursor — pause on hover/focus within the ring.
+- **Mobile:** ring collapses to a horizontal scroll/swipe carousel or static grid at narrow widths (orbit layouts crowd/overlap at 320 px); no tiny overlapping targets (≥44 px), no content cropped by overflow; test text overlap with the headline at each breakpoint.
+- Fallback: no JS/WebGL → the same project links in a simple grid; images licensed/generated with credits (`legal/ip-and-copyright-safety.md`); limit total thumbnail bytes (lazy-load offscreen ring items, AVIF/WebP, small variants).
+
+### 6. Image accordion (hover one photo, it stretches; others compress)
+
+**What it is:** a full-width row of 4–6 tall photo panels; hovering/focusing one expands it (flex-grow/width transition) while the others compress into narrow strips, each with a label (vertical or bottom). Click opens/targets that project.
+
+**When it works:** portfolio/case-study galleries, service or location showcases, team pages — a high-impact way to show several real images at once with minimal chrome. It's simpler and more robust than the orbit gallery.
+
+**How to build:**
+- Flexbox row (`display: flex`) with each panel `flex: 1` and the active one `flex: 4` (transition on `flex-grow`/`flex-basis` or width with a CSS transition), or CSS Grid with `grid-template-columns` animated; image `object-fit: cover` inside each panel; label sits on a gradient scrim **or** a solid surface block — never rely on text over an arbitrary photo for contrast (4.5:1 required; test with the real images).
+- **Not hover-only:** hover expands on desktop; **focus** (`:focus-within`/`:focus-visible` on the link) and **click/tap** expand on touch and keyboard — a tap toggles/opens; make each panel a real link/button with the full image as the click target; arrow keys optionally move between panels in a `role="list"`/roving tabindex pattern; no information exists only in the expanded state.
+- **Reduced motion:** expand happens instantly (no sliding transition) or the row renders as a normal equal grid; no auto-cycling regardless.
+- **Performance/layout:** fixed section height with `aspect-ratio`/height so expanding doesn't shift the page (CLS); images sized variants with `sizes`/`srcset`, lazy-load offscreen; don't animate `width` on large images without testing paint cost (prefer `flex-grow` + transform-free, or a transform-scale crop inside a fixed-width panel); at mobile widths collapse to a vertical stack or 2-column grid with no hover dependency; images real, licensed/self-hosted, credited, no stock watermarks (`legal/ip-and-copyright-safety.md`).
+
+### 7. 3D parallax hero (turn a flat photo into depth that moves with the mouse)
+
+**What it is:** a flat photo/illustration is given depth — either by layering (foreground/midground/background cutouts) or a depth map + displacement/WebGL — so moving the pointer (or device orientation/scroll) shifts the layers for a 3D parallax effect, like looking into a diorama.
+
+**When it works:** a strong single hero image (product shot, scene, illustration) that benefits from depth; portfolio/landing heroes. It should feel like looking into the scene, not a gimmick on every card.
+
+**How to build:**
+- **Layered approach (preferred, cheap):** 2–3 image layers (background + subject cutout, optional foreground dust/leaves) absolutely stacked, each translating a few px × depth factor from pointer position (`--mx`, `--my` set in one rAF, `transform: translate3d(...)`, `pointer-events: none` on decorations), container `perspective` + slight rotate; layers scaled ~1.05 so edges never reveal on movement; on mobile use scroll progress or gentle device-orientation (with permission) or a slow auto-drift — **no pointer**.
+- **Depth-map/WebGL approach:** a single image + generated depth map displaced in a shader (or three.js plane with depth texture) — same WebGL rules as the liquid distortion above: one canvas, DPR capped, pause off-screen, static frame poster, disposal on unmount, reduced-motion/no-WebGL → plain flat image.
+- **Accessibility:** the image is content — keep a real `<img>`/`<picture>` with meaningful alt (the canvas/layers are decorative or expose the same alt via a visually hidden description); no text baked into the moving layers (text stays in DOM on a stable surface so it's readable while the photo shifts; never move body copy with parallax); effect never moves clickable targets or causes motion sickness — keep amplitude small (≤ ~10 px / ≤ 3–4°), respect `prefers-reduced-motion` (static composed image, no drift), no auto-oscillation loops.
+- **Performance:** transform-only (composited layers), at most a handful of layers, no layout thrash, pointer handler passive + rAF-coalesced, pause when out of view or tab hidden; preload only the background/subject hero variants (AVIF/WebP, `fetchpriority="high"`), lazy-load foreground accents; total hero ≤ ~2 MB; `prefers-reduced-motion` / `saveData` → static hero.
+- **Honesty/licensing:** the depth is applied to a real product photo or a licensed/generated image — not a stolen stock/celebrity/landmark photo; record provenance (`legal/ip-and-copyright-safety.md`).
+
+### 8. Dither explosion (dithered image bursts into streaks on scroll)
+
+**What it is:** the hero image is rendered as an ordered-dither dot pattern (Bayer/blue-noise, 1-bit/duotone aesthetic); as you scroll it dissolves — the dots scatter and stretch into directional streaks/particles before resolving into the next section (or reassembling). Retro print-meets-digital look, very "designed" when done on a real photo/product visual.
+
+**When it works:** bold, art-directed front pages/portfolios where the dithered look is part of the brand; pairs well with one strong image. Not for product screenshots that must stay legible — the effect destroys detail by nature.
+
+**How to build:**
+- **Canvas 2D + ordered dithering:** downsample the image (e.g. to a grid of 2–4 px cells, or render at reduced resolution and scale with `image-rendering: pixelated`), apply a Bayer matrix or blue-noise threshold per pixel to a 1-bit/dot pattern in the brand ink colour on the canvas — cheap and controllable; on scroll, give each cell/dot a velocity along a flow field (noise/curl or radial from a point) and draw short streaks as progress increases; interpolate to the next section's colour/white. Prefer precomputing dot positions once; per-frame work is just transform/draw of ≤ a few thousand dots.
+- **Shader path:** fragment shader with Bayer/blue-noise dither + displacement along a noise field driven by `uProgress`; same WebGL constraints (single canvas, DPR ≤ 2, pause off-screen, static poster, dispose on unmount).
+- **Fallbacks are mandatory:** `prefers-reduced-motion` → static dithered image (the art direction without the burst); no-canvas/JS → the plain source image (`<img>`); always render the initial dithered frame as an image/poster so there's no blank canvas; if the scroll effect fails, the page still continues normally (no pin required — the burst can run in-flow over a normal-height section).
+- **Accessibility:** the canvas decorative (`aria-hidden`) with the real image as `<img>`/alt behind/above it or a hidden description; text/CTA sits on a solid surface outside the dot field and never overlaps the streak area mid-burst; no flashing/strobing above 3 flashes/sec; dots contrast enough for the ink-on-paper look (don't make a black-on-black illegible hero); reduced-motion/static keeps legibility.
+- **Performance:** limit dots (e.g. ≤ ~4–8k cells at desktop, fewer at mobile; cap DPR 1–2 on the canvas), cap texture size (source photo downsampled before dithering), rAF only in view, throttle to scroll progress (not per-wheel-event), cleanup on route change, hero ≤ ~2 MB, mobile path can be static or a shorter/lower-density burst; measure frame time on a mid-range phone.
+- **Content honesty:** dither a real product photo or licensed/generated image; no watermarked stock (legal/ip-and-copyright-safety.md); no text content rendered only as dots.
+
 ## Shared engineering rules for any scroll effect
 
 - **Use scroll-driven CSS/native scroll (`position: sticky`, `scroll-timeline` where supported) before JS wheel handlers.** Never `preventDefault()` on wheel/touchmove to "drive" an effect; no scroll speed hijacking, no scroll snap trapping users inside a pinned section, no layout shift while pinning.
@@ -97,4 +163,9 @@ Things the AI should consider when a front page/landing hero needs a signature m
 - [ ] Liquid distortion: single canvas, scroll-driven uniform via rAF only in view, race-to-observe on route change, disposal on unmount, mobile static/pre-rendered path, LCP budget met on mobile preset.
 - [ ] Performance: mobile filmstrip LCP < 2.5 s, CLS ≈ 0, no long tasks from effect, hero transfer ≤ ~2 MB, DPR capped, `saveData`/low-end fallback; rAF paused off-screen/hidden.
 - [ ] Content honesty: real product states/labels; before/after images genuine and licensed/credited; no fake stats/testimonials/logos; copy from the locale file.
+- [ ] Venom button: tendrils/pointer reaction are decorative (`aria-hidden`, `pointer-events:none`), never move the button/hit target or block clicks; touch has a plain CTA; keyboard focus ring normal; reduced-motion static; rAF paused off-screen.
+- [ ] Spiral gallery: project items are real links in DOM order, keyboard focusable, focus pauses rotation and brings the item front; plain list/grid fallback for reduced-motion/no-JS; collapses to stack/carousel at narrow widths with ≥44 px targets.
+- [ ] Image accordion: hover **and** focus/click/tap expand; each panel is a real link/button with the full image as target; fixed height/aspect-ratio so no CLS; label contrast 4.5:1 (or solid scrim); collapses to stack/grid on mobile; no hover-only content.
+- [ ] 3D parallax: transform-only layered (or depth-map WebGL with its fallbacks); amplitude small (≤ ~10 px / ≤ 3–4°), text/CTA never move, real `<img>`/alt preserved; no pointer on mobile (scroll/static); reduced-motion static; preload only hero variants; pause out of view.
+- [ ] Dither explosion: banner/scroll burst keeps the real image as `<img>` + `aria-hidden` canvas; static dithered poster; in-flow (no pin); dot count capped, DPR capped, rAF in-view only, cleanup; no flashing >3/s; text/CTA on solid surface; plain image fallback when canvas/JS fails.
 - [ ] Tests: reduced-motion static, keyboard/aria slider, no-scroll-jack, WebGL/video failure fallback, cleanup on route change, 320 px layout + touch.
