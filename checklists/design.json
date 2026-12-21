@@ -265,6 +265,14 @@
       "enforcement": "test",
       "doc": "design/landing-effects.md",
       "check": "fallback/reduced-motion test + frame-time on throttled mobile"
+    },
+    {
+      "id": "UI-34",
+      "rule": "Landing pages lead with a real product demo video at or near the top (under headline + one CTA, in/immediately below first viewport): 10-25s, muted looping, playsinline, poster with explicit dimensions, <=~2-4MB hero budget, captions/transcript if speech, visible keyboard pause/play, no autoplay under prefers-reduced-motion (poster + play), no flashing >3/s; real product footage only (no stock/fake dashboards/invented numbers/licensed music). Effects are optional design ideas after that.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/landing-effects.md",
+      "check": "view page top, check <video> attrs/poster/pause/captions, reduced-motion test, LCP budget"
     }
   ]
 }

@@ -1,20 +1,34 @@
-# Front-Page Signature Effects (Consider These, Don't Default to Them)
+# Landing Pages: Demo Video First, Then Optional Design Ideas
 
-Things the AI should consider when a front page/landing hero needs a signature moment — the one thing worth looking at (UI-14). These are **scroll- and interaction-driven visual effects**: an exploded-video assembly, a drag before/after hero, a liquid distortion transition. They are options for marketing/portfolio front pages, not defaults for every page, and never a substitute for a clear headline, a real product screenshot, and one primary action.
+## The default: a real demo video at or near the top
 
-**Enforcement:** `review` / `test` (reduced-motion + keyboard paths) / `manual` (perf on a mid-range phone).
+**Before any fancy effect, the most important thing on a landing page is showing the product working.** In most cases the hero should lead with the **demo video at or near the top** — directly under (or beside) the headline and one primary CTA, above the fold, not buried under features/pricing/FAQ. A visitor should see the product in motion within the first screen: 10–25 seconds, silent, looping, showing the actual product doing the thing (import → price → proposal, map → tiles → estimate), in the user's language, with a play/pause control and a still poster frame.
 
-## First: should this page have an effect at all?
+- **Placement:** headline → one-line value prop → primary CTA → **demo video** (full-width or split hero, within the first viewport or immediately after it). Never "scroll to see", never behind a carousel, never a video only in the footer; if there's a hero image AND a demo video, the video wins the top slot.
+- **Format:** short muted loop (MP4/WebM, H.264 + VP9/AV1 fallback), ≤ 720p–1080p, ≤ ~2–4 MB for the hero clip (or range-served if longer), no audio track (or muted by default; if narration matters, captions + a visible unmute), `poster` = a representative frame, `playsinline`, `preload="metadata"`, lazy-load offscreen posters; autoplay only when muted+inline+respects reduced-motion.
+- **Pause control:** `prefers-reduced-motion: reduce` → do **not** autoplay; show poster + a play button (user-initiated playback is fine). Always give a visible pause/play toggle for autoplaying video (WCAG 2.2.2), keyboard-focusable; don't trap focus; don't start audio on hover.
+- **Accessibility:** captions/transcript if there is speech or on-screen text carrying meaning; the poster carries alt/description; controls labelled; no flashing >3/s; the headline/CTA stay legible beside/over the video (solid surface or scrim with contrast); no content only reachable inside the video.
+- **Performance:** the poster image is the LCP candidate if it's in the first viewport — `fetchpriority="high"` + explicit dimensions (CLS 0); don't load the video itself before first paint; `preload="none"`/metadata and start on in-view; serve modern formats; total hero budget ≤ ~2–4 MB on mobile (show a shorter 480–720p cut or poster+play on `saveData`/slow connections).
+- **Content:** record the real product (screen capture of the actual UI, real data or clearly-labelled sample data) — no stock footage, no fake dashboard mock-ups with invented numbers, no licensed music lifted from a video (`../legal/ip-and-copyright-safety.md`); no fake captions/testimonials. Keep the UI in the video consistent with the current product.
+- **What a demo video replaces:** the stat banner, the pill eyebrow, half the feature-card grid. One good 15-second product demo is worth more than any scroll effect — **do this first**, and only add an effect below if the page still needs one.
+
+**Enforcement:** `review` / `test` (reduced-motion, captions, poster, pause control) / `manual` (LCP on mobile).
+
+## Optional design ideas (pick at most one, only if they serve the story)
+
+The rest of this doc is a **menu of design ideas**, not requirements: scroll/interaction effects for when a front page wants one signature moment beyond the demo video (UI-14 — one thing worth looking at). They are options for marketing/portfolio front pages — not defaults, not on app pages, and never a substitute for the demo video, a clear headline, and one primary action. If a demo video at the top already tells the story, stop there.
+
+## First: should a page have one of these effects at all?
 
 - **Only if the story needs motion** — showing how a takeoff becomes a priced proposal, a map assembling from tiles, a photo/design changing state. If the effect is decoration around a weak hero, fix the content/hierarchy first (`design/README.md`, UI-14).
 - **One signature moment per page.** A hero with an exploded video *and* a typewriter heading *and* floating cards is noise. Choose one effect; everything around it stays quiet (no stat banners, no pill eyebrow, no gradients, no 01/02/03 numbering — all UI hard bans still apply).
-- **Candidate menu at a glance:** [exploded-video scroll assembly](#1-exploded-video-scroll-assembly-%22exploded-video%22) · [drag before/after hero](#2-beforeafter-hero-drag-divider) · [liquid distortion transition](#3-liquid-distortion-section-transition-scroll-driven-ripplemelt) · [venom button](#4-venom-button-tendrils-grow-page-reacts-to-pointer) · [spiral gallery](#5-spiral-gallery-projects-orbit-around-the-headline) · [image accordion](#6-image-accordion-hover-one-photo-it-stretches-others-compress) · [3D parallax hero](#7-3d-parallax-hero-turn-a-flat-photo-into-depth-that-moves-with-the-mouse) · [dither explosion](#8-dither-explosion-dithered-image-bursts-into-streaks-on-scroll).
+- **Ideas at a glance:** [exploded-video scroll assembly](#1-exploded-video-scroll-assembly-%22exploded-video%22) · [drag before/after hero](#2-beforeafter-hero-drag-divider) · [liquid distortion transition](#3-liquid-distortion-section-transition-scroll-driven-ripplemelt) · [venom button](#4-venom-button-tendrils-grow-page-reacts-to-pointer) · [spiral gallery](#5-spiral-gallery-projects-orbit-around-the-headline) · [image accordion](#6-image-accordion-hover-one-photo-it-stretches-others-compress) · [3D parallax hero](#7-3d-parallax-hero-turn-a-flat-photo-into-depth-that-moves-with-the-mouse) · [dither explosion](#8-dither-explosion-dithered-image-bursts-into-streaks-on-scroll).
 - **Never on app pages.** Dashboards, tables, forms, settings: no scroll-jacking, no scroll-scrubbed video. This doc is for public front pages and portfolio/case-study heroes.
 - **The static first frame must be a good hero by itself** (Screenshot 1 at 0% scroll shows the product/idea). If the effect fails to load or JS is disabled, the page still reads and converts.
 - **Mobile is the default view.** Test on a mid-range phone and 4G; if the effect can't hold 60 fps or blows the data budget, ship the static/animated-fallback version on mobile and the effect only on capable devices (or simplify it).
 - **Never fake the product** with the effect: the "component" labels, before/after states, or melted visuals must correspond to real UI/real photos — no invented metrics, testimonials, or logos overlaid (`legal/README.md`).
 
-## Candidate effects
+## The design ideas
 
 ### 1. Exploded-video scroll assembly ("exploded video")
 
@@ -163,6 +177,9 @@ Things the AI should consider when a front page/landing hero needs a signature m
 
 ## Checklist
 
+- [ ] Demo video at/near the top (under the headline + CTA, in/immediately below the first viewport): real product screen capture, 10–25 s, muted, looping, `playsinline`, poster frame, ≤ ~2–4 MB hero budget, explicit dimensions (CLS 0), `fetchpriority` on poster, captions/transcript when there's speech/meaningful on-screen text, visible keyboard pause/play.
+- [ ] Reduced motion: demo video does not autoplay (poster + play button); always-available pause control for autoplaying media (WCAG 2.2.2); no audio on hover/autoplay; poster alt/description present; no content only inside the video; no flashing >3/s; headline/CTA contrast over/beside video maintained.
+- [ ] Video content is the real product (or clearly labelled sample data), no stock footage/fake dashboards/invented numbers/licensed music; provenance recorded; `saveData`/slow-connection fallback to shorter cut or poster+play.
 - [ ] Template/source choice recorded (e.g. MotionSites.ai template URL, licence/plan, date) in `assets/CREDITS.md`/project notes; no paid-template assets or verbatim markup used without the matching licence; demo stock images/copy/fonts not shipped; hotlinked demo media stripped; slop palette/patterns from the demo removed.
 
 - [ ] Page has one focal story/CTA first; effect supports it; only one signature effect on the page; app pages untouched.
