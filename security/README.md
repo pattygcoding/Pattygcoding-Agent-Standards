@@ -10,6 +10,7 @@ Applies to every web app, API, and bot in the account. **DDoS/abuse survival** (
 | [`double-execution.md`](double-execution.md) | Things happening twice: double submits, retries, replays, idempotency keys, concurrent requests, **double charges and duplicate payment webhooks**, TOCTOU races |
 | [`xss.md`](xss.md) | Stored/reflected/DOM/mXSS, output contexts, React specifics, CSP, Trusted Types, sanitising rich HTML, payload tests |
 | [`injection.md`](injection.md) | SQL/NoSQL/ORM, OS command, template (SSTI), SSRF, path traversal, header/CRLF/log, deserialisation/prototype pollution, XXE, ReDoS, open redirect |
+| [`shell-execution.md`](shell-execution.md) | User input → shell: argv-array execution (`execFile`/`spawn`/`subprocess` array, no `shell:true`), allowlists, `--`/leading-dash/path guards, minimal env + timeouts, LLM tool & CI `run:` equivalents, hostile-payload tests |
 | [`csrf.md`](csrf.md) | CSRF: threat model, tokens, framework notes, webhooks, tests |
 | [`multi-tenancy.md`](multi-tenancy.md) | Tenant isolation, RLS/scoped data layer, cross-tenant IDOR tests, service-role boundaries |
 | [`../database/row-level-security.md`](../database/row-level-security.md) | Postgres/Supabase RLS: default-deny setup, policies per command, `auth.uid()`/claims, `with check`, Storage/Realtime/views, RLS tests, common holes |

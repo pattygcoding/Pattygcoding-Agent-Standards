@@ -187,6 +187,32 @@ while IFS= read -r f; do
   fi
 done <<< "$FONTS"
 
+# 14) Shell execution with dynamic strings (security/shell-execution.md SEC-14): exec(execSync with template/+, shell:true, os.system, shell=True, workflow run: ${{ ... }}
+while IFS= read -r f; do
+  case "$f" in
+    *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs)
+      if grep -nE '\b(child_process|node:child_process)\b|\bexecSync?\(|\bshell\s*:\s*true\b' "$f" >/dev/null 2>&1; then
+        if grep -nE '\bexec(Sync)?\([`"'"'"'][^)]*\$\{|\bshell\s*:\s*true\b|\bexec(Sync)?\([^"'"'"'`]' "$f" >/dev/null 2>&1; then
+          note "possible shell command built from a string in $f (SEC-14: argv array, shell:false — security/shell-execution.md)"
+          grep -nE '\bexec(Sync)?\([`"'"'"'][^)]*\$\{|\bshell\s*:\s*true\b|\bexec(Sync)?\([^"'"'"'`]' "$f" | head -3 >&2
+        fi
+      fi
+      ;;
+    *.py)
+      if grep -nE '\bos\.system\(|\bos\.popen\(|subprocess\.[a-z_]+\([^)]*shell\s*=\s*True|subprocess\.[a-z_]+\(f"|shell\s*=\s*True' "$f" >/dev/null 2>&1; then
+        note "shell=True/string command in $f (SEC-14: subprocess.run([...]) argv array, shell=False)"
+        grep -nE '\bos\.system\(|\bos\.popen\(|subprocess\.[a-z_]+\([^)]*shell\s*=\s*True|subprocess\.[a-z_]+\(f"|shell\s*=\s*True' "$f" | head -3 >&2
+      fi
+      ;;
+    *.yml|*.yaml)
+      if grep -nE 'run:.*\$\{\{[^}]*(github\.event|inputs|head_ref|github\.head)' "$f" >/dev/null 2>&1; then
+        note "workflow run: interpolates untrusted event data in $f (SEC-16: pass via env: — security/shell-execution.md)"
+        grep -nE 'run:.*\$\{\{[^}]*(github\.event|inputs|head_ref|github\.head)' "$f" | head -3 >&2
+      fi
+      ;;
+  esac
+done <<< "$FILES"
+
 if [ "$FAIL" -ne 0 ]; then
   printf '\nPolicy check failed — fix the items above (see Pattygcoding-Agent-Standards).\n' >&2
   exit 1

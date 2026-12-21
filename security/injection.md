@@ -1,5 +1,7 @@
 # Injection and Unsafe Data Handling
 
+> OS command building with user input has its own deep guide: [`shell-execution.md`](shell-execution.md) (argv arrays, no `shell:true`, allowlists, tests).
+
 Injection happens when untrusted data is interpreted as code, commands, queries, or structure by a downstream system. Each injection type has the same shape — **keep data as data** via parameterisation, typed APIs, allow-lists, or escaping for the exact target language. XSS is covered in [`xss.md`](xss.md); upload/CSV export injection in [`file-uploads.md`](file-uploads.md).
 
 **Enforcement:** `test` / `review` / `ci`.

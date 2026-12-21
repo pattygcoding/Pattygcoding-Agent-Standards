@@ -105,6 +105,30 @@
       "enforcement": "review",
       "doc": "observability/README.md",
       "check": "bad-input and failure tests"
+    },
+    {
+      "id": "SEC-14",
+      "rule": "No user/LLM/webhook/repo input ever enters a shell command string: process launchers use argv arrays with shell:false (Node execFile/spawn, subprocess.run([...]), exec.Command); exec/execSync/os.system/shell=True/eval with dynamic values are banned.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "security/shell-execution.md",
+      "check": "grep/SAST for shell opts + hostile-payload argv tests"
+    },
+    {
+      "id": "SEC-15",
+      "rule": "Command + flags come from a fixed allowlist; binary never user-chosen; '--'/leading-dash, NUL/control-char, path confinement (resolve+realpath under base dir) validated before spawning; libs used where they exist.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/shell-execution.md",
+      "check": "allowlist + traversal/symlink rejection tests"
+    },
+    {
+      "id": "SEC-16",
+      "rule": "Child processes: minimal env (no token/secret leak), fixed cwd, timeout + maxBuffer, unprivileged; LLM tool wrappers expose structured allowlisted ops, never a raw command string; CI run: blocks don't interpolate ${{ github.event.* }}.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/shell-execution.md",
+      "check": "timeout/maxBuffer tests + workflow diff review"
     }
   ]
 }
