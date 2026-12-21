@@ -201,6 +201,30 @@
       "enforcement": "review",
       "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
       "check": "look at feature/step/card markup; grep zero-padded numerals like 01/02/03 in JSX"
+    },
+    {
+      "id": "UI-26",
+      "rule": "Front-page signature effect (exploded-video scroll assembly, before/after divider, liquid distortion): one effect per page, static first frame is a complete hero, clean reversed exit, no scroll-jacking (no preventDefault wheel), reduced-motion shows static final state with all labels visible (no rAF/video scrub), kill switch + WebGL/video failure fallback to poster.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "design/landing-effects.md",
+      "check": "reduced-motion test, no-wheel-preventDefault grep, failure fallback test"
+    },
+    {
+      "id": "UI-27",
+      "rule": "Before/after drag divider: role=slider with aria-valuemin/max/now/label, Tab focus, arrow keys +/-5% (Shift +/-10), Home/End, >=44px handle hit area, pointer capture, touch-action scoped to handle (page still scrolls), no infinite auto-demo.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "design/landing-effects.md",
+      "check": "keyboard + aria + touch tests"
+    },
+    {
+      "id": "UI-28",
+      "rule": "Hero effects meet mobile budgets: LCP <2.5s on mobile preset, CLS ~0, rAF paused off-screen/hidden, DPR capped, hero transfer <= ~2 MB, saveData/low-end static fallback, short muted video/frame sequence with poster, cleanup on route change; labels are real product states in the locale file, images licensed/credited.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "design/landing-effects.md",
+      "check": "Lighthouse mobile filmstrip + bundle/video size check + cleanup test"
     }
   ]
 }

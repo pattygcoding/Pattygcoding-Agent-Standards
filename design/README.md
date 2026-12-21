@@ -2,7 +2,7 @@
 
 Visual and interaction standards for websites and apps in this account. The goal is interfaces that look deliberate, feel fast, and work for everyone.
 
-> See also: [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md) — the specific tells of AI-generated UI and its **hard bans** (no bento grids, drop shadows, Liquid Glass, sparkles, pastel palettes, coloured left stripes, terminal-window mockups, checkmark bullets, emojis, Lucide icons, spinners-for-loading, Inter/Geist/Space Grotesk, "it's not X, it's Y" copy) plus five states and how to prompt against them. [`tokens.md`](tokens.md) — token layers/naming, contrast pairs, z-index scale, component contracts, keyboard traps.
+> See also: [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md) — the specific tells of AI-generated UI and its **hard bans** (no bento grids, drop shadows, Liquid Glass, sparkles, pastel palettes, coloured left stripes, terminal-window mockups, checkmark bullets, emojis, Lucide icons, spinners-for-loading, Inter/Geist/Space Grotesk, "it's not X, it's Y" copy) plus five states and how to prompt against them. [`tokens.md`](tokens.md) — token layers/naming, contrast pairs, z-index scale, component contracts, keyboard traps. [`landing-effects.md`](landing-effects.md) — front-page signature effects to consider (exploded-video scroll assembly, drag before/after hero, liquid distortion transition) with reduced-motion fallbacks, keyboard/aria, no scroll-jacking, performance budgets and tests.
 
 ## Layout and hierarchy
 

@@ -6,6 +6,7 @@ https://github.com/pattygcoding/Pattygcoding-Agent-Standards (local: `Pattygcodi
 Before making changes, read the relevant folders there:
 
 - Any UI change: `accessibility/README.md`, `design/README.md`, `design/avoiding-ai-ui-slop.md`, `frontend/README.md`
+- Front-page hero/scroll effect (exploded video, before/after divider, liquid distortion): `design/landing-effects.md`, `frontend/performance.md`
 - Security-sensitive change: `security/README.md`, `security/csrf.md`, `security/multi-tenancy.md`, `security/file-uploads.md`, `security/supply-chain.md`, `security/shell-execution.md` (any external command/CLI), `security/crypto.md` (hashing/tokens/encryption), `security/webhooks.md` (any inbound/outbound webhook)
 - API change: `api/README.md`, `api/rate-limiting.md`, `api/versioning.md`
 - Copy change: `i18n/README.md`
