@@ -1,5 +1,7 @@
 # API Rate Limiting
 
+> For the full DDoS/abuse-resistance picture (edge/CDN/WAF, origin hiding, slowloris, concurrency, cost guards, incident runbook), see [`../security/ddos.md`](../security/ddos.md).
+
 Rate limiting protects availability, cost, and fairness: it stops one client (buggy, malicious, or just enthusiastic) from consuming shared capacity or burning paid API budget. This guide covers what to limit, the algorithms to use, how to key and communicate limits, and how to implement/test them.
 
 ## What to rate limit (in priority order)

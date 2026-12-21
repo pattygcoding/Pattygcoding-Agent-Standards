@@ -1,6 +1,6 @@
 # Security
 
-Applies to every web app, API, and bot in the account. When a framework offers a safer default, use it; when you must deviate, leave a comment explaining the threat you considered.
+Applies to every web app, API, and bot in the account. **DDoS/abuse survival** (CDN/WAF, timeouts, per-route limits, cost caps, runbook) is in [`ddos.md`](ddos.md); per-endpoint limit design is in [`../api/rate-limiting.md`](../api/rate-limiting.md). When a framework offers a safer default, use it; when you must deviate, leave a comment explaining the threat you considered.
 
 ## Security guides
 
@@ -13,6 +13,7 @@ Applies to every web app, API, and bot in the account. When a framework offers a
 | [`csrf.md`](csrf.md) | CSRF: threat model, tokens, framework notes, webhooks, tests |
 | [`multi-tenancy.md`](multi-tenancy.md) | Tenant isolation, RLS/scoped data layer, cross-tenant IDOR tests, service-role boundaries |
 | [`file-uploads.md`](file-uploads.md) | Uploads & exports: magic bytes, archive bombs, storage access, CSV/XLSX formula injection |
+| [`ddos.md`](ddos.md) | DDoS and abuse resistance: CDN/WAF origin hiding, server timeouts/slowloris, per-route buckets, concurrency/cost guards, monitoring, incident runbook, load/abuse tests |
 | [`supply-chain.md`](supply-chain.md) | Dependencies, licences, CVEs, lockfile integrity, Actions pinning, SBOM |
 
 ## Secrets and configuration

@@ -32,6 +32,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | New endpoint, API change, validation, rate limits | `api/README.md`, `api/rate-limiting.md`, `api/versioning.md`, `security/README.md` |
 | Auth, sessions, login, permissions, multi-user data | `security/README.md`, `security/pitfalls.md`, `security/multi-tenancy.md`, `security/csrf.md` |
 | Auth/security bug or hardening pass | `security/pitfalls.md`, `security/xss.md`, `security/injection.md`, `security/double-execution.md` |
+| DDoS / abuse / traffic spike resistance, staying up under flood, cost attacks | `security/ddos.md`, `api/rate-limiting.md`, `ops/README.md` |
 | Images, fonts, videos, music, product names, copyright/DMCA risk | `legal/ip-and-copyright-safety.md`, `legal/README.md` |
 | Anything that charges money, grants credits, handles webhooks | `payments/README.md`, `payments/paddle.md`, `security/double-execution.md` |
 | A write/action that could happen twice (submit, retry, webhook, job) | `security/double-execution.md` |
@@ -115,6 +116,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 - [`payments/paddle.md`](payments/paddle.md) — Paddle Billing standards from Takeoff Engine: MoR model, env/keys/price IDs, validated cached price catalog (minor units), server-created checkout with signed `custom_data`, client Paddle.js overlay + `pwCustomer`, webhook raw-body signature + `/ips` allowlist + event dispatch, order-safe subscription state + deferred scheduled downgrades, upgrade/downgrade proration, seats, cancel/restore/portal, receipts/credits, Paddle-specific pitfalls, required tests.
 - [`security/multi-tenancy.md`](security/multi-tenancy.md) — tenant isolation: tenant id from session, RLS/scoped data layer, cross-tenant IDOR tests, service-role boundaries.
 - [`security/file-uploads.md`](security/file-uploads.md) — untrusted uploads and exports: magic bytes, archive bombs, storage access, CSV/XLSX formula injection.
+- [`security/ddos.md`](security/ddos.md) — DDoS and abuse resistance: threat model (volumetric, L7 floods, slowloris, cache-bypass, app-amplification, credential stuffing, scrapers, webhook spam, cost attacks), Cloudflare/CDN/WAF + origin hiding + firewall, server timeouts/body caps/bounded concurrency, per-route buckets and concurrency/cost guards (Express + NestJS specifics), monitoring/alerts, incident runbook (confirm → edge → protect origin → shed load → protect spend → review), load/abuse tests, checklist.
 - [`security/supply-chain.md`](security/supply-chain.md) — dependency/licence/CVE policy, lockfile integrity, pinned Actions, SBOM.
 - [`api/rate-limiting.md`](api/rate-limiting.md) — API rate limiting in depth: algorithms (token bucket, sliding window, concurrency), keying, 429 headers, per-stack implementations, LLM cost budgets, metrics, tests, checklist.
 - [`api/versioning.md`](api/versioning.md) — API contracts, backward compatibility, deprecation (`Sunset`/`Deprecation` headers), OpenAPI drift checks, error-envelope codes.
