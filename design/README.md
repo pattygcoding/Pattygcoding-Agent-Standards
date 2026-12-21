@@ -29,6 +29,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 - **No default AI gradients.** The blue/purple/indigo/cyan "tech startup" gradient — on backgrounds, buttons, text, borders, or as blurred blobs — is banned. No gradient text (`background-clip: text`), no glassmorphism or **Liquid Glass** (translucent/refractive glass panels, blurred glass nav bars, specular highlights), no neon glow, no gradient card overlays. Flat surfaces, 1px hairline borders, solid accent fills. A gradient is allowed only as a same-hue tonal step or flat photo scrim, documented in a comment and verified in both themes. See [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md#the-gradient-trap-no-default-ai-gradients).
 - **No drop shadows.** No `box-shadow` drop shadows (Tailwind `shadow-*`) on cards, modals, popovers, buttons, images, or sticky headers. Elevation is a 1px hairline border and/or a surface-tone step; overlays use a flat scrim, not a shadow. (`:focus-visible` rings are required and are not drop shadows.)
 - **No basic pastel colours** (mint, lavender, baby blue, blush, peach, butter, seafoam) as surfaces, card fills, badges, or buttons. Neutrals + one saturated, contrast-checked accent; light tints only for semantic status and still at AA contrast.
+- **No pills above headlines.** No rounded badge/chip/capsule above an h1/h2/section or card title ("New", "AI", "Beta", version tags, eyebrow pills). Headings stand alone; at most a plain-text eyebrow with no border/fill, never slogan copy.
 - **No bento grids.** No mosaic of mixed-size tiles on landing pages, dashboards, or feature sections — use a regular grid/list with equal items.
 - **No coloured left stripes** (`border-left` accent bars) on cards, callouts, alerts, list rows, or quotes.
 
@@ -92,7 +93,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 ## Checklist for a UI change
 
 - [ ] Uses design tokens and existing components; no new hardcoded colours/spacing.
-- [ ] No blue/purple/violet/cyan AI gradients, gradient text, glassmorphism/Liquid Glass, glow effects, **drop shadows, bento grids, coloured left stripes, terminal-window mockups, or basic pastel palettes**.
+- [ ] No blue/purple/violet/cyan AI gradients, gradient text, glassmorphism/Liquid Glass, glow effects, **drop shadows, bento grids, pills above headlines, coloured left stripes, terminal-window mockups, or basic pastel palettes**.
 - [ ] No emojis, **sparkle icons, checkmark bullets, or Lucide icons** in copy, headings, buttons, labels, errors, alt text, docs, or components — **Tabler icons preferred**, one family only.
 - [ ] Fonts come from the project's font tokens (max two families, two weights); **no Inter, Geist, or Space Grotesk**; no random web font added.
 - [ ] Every loading area uses a **skeleton loader** matching the final layout — no spinners over data views, no "Loading…" text.
