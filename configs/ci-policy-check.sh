@@ -213,6 +213,28 @@ while IFS= read -r f; do
   esac
 done <<< "$FILES"
 
+# 15) Banned crypto primitives + raw-HTML sinks (security/crypto.md SEC-17..19; security/xss.md SEC-23)
+while IFS= read -r f; do
+  case "$f" in
+    *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs|*.py|*.java|*.cs|*.go|*.rb|*.php)
+      if grep -nE "createHash\(\s*['\"](md5|sha1)['\"]|createHmac\(\s*['\"](md5|sha1)['\"]|hashlib\.(md5|sha1)\(|MessageDigest\.getInstance\(\s*\"(MD5|SHA-?1)\"|(md5|sha1)\.(New|Sum)|md5\(|sha1\(|aes-[0-9]+-ecb|createCipher\(|createDecipher\(|createCipheriv\(\s*['\"]aes-[0-9]+-ecb" "$f" >/dev/null 2>&1; then
+        # allow explicit non-security annotations
+        hits=$(grep -nE "createHash\(\s*['\"](md5|sha1)['\"]|createHmac\(\s*['\"](md5|sha1)['\"]|hashlib\.(md5|sha1)\(|MessageDigest\.getInstance\(\s*\"(MD5|SHA-?1)\"|(md5|sha1)\.(New|Sum)|md5\(|sha1\(|aes-[0-9]+-ecb|createCipher\(|createDecipher\(" "$f" | grep -vE 'non-security' | head -3)
+        if [ -n "$hits" ]; then
+          note "banned crypto primitive in $f (SEC-17/18: no MD5/SHA-1/ECB/legacy createCipher — security/crypto.md)"
+          printf '%s\n' "$hits" >&2
+        fi
+      fi
+      if grep -nE '\bdangerouslySetInnerHTML\b|\bv-html=|\binnerHTML\s*=|\bouterHTML\s*=|\binsertAdjacentHTML\(|\bdocument\.write\(|\bsetHTMLUnsafe\(|bypassSecurityTrustHtml|\|\s*safe\b|Markup\(' "$f" >/dev/null 2>&1; then
+        if ! grep -nE 'sanitize|DOMPurify|bleach|nh3|sanitize-html|escapeHtml|//\s*SAFE-RAW-HTML' "$f" >/dev/null 2>&1; then
+          note "raw HTML sink in $f without a sanitiser nearby (SEC-23: escape or server-side sanitise — security/xss.md)"
+          grep -nE '\bdangerouslySetInnerHTML\b|\bv-html=|\binnerHTML\s*=|\bouterHTML\s*=|\binsertAdjacentHTML\(|\bdocument\.write\(|\bsetHTMLUnsafe\(|bypassSecurityTrustHtml|\|\s*safe\b|Markup\(' "$f" | head -3 >&2
+        fi
+      fi
+      ;;
+  esac
+done <<< "$FILES"
+
 if [ "$FAIL" -ne 0 ]; then
   printf '\nPolicy check failed — fix the items above (see Pattygcoding-Agent-Standards).\n' >&2
   exit 1

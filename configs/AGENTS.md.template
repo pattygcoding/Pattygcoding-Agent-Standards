@@ -6,7 +6,7 @@ https://github.com/pattygcoding/Pattygcoding-Agent-Standards (local: `Pattygcodi
 Before making changes, read the relevant folders there:
 
 - Any UI change: `accessibility/README.md`, `design/README.md`, `design/avoiding-ai-ui-slop.md`, `frontend/README.md`
-- Security-sensitive change: `security/README.md`, `security/csrf.md`, `security/multi-tenancy.md`, `security/file-uploads.md`, `security/supply-chain.md`, `security/shell-execution.md` (any external command/CLI)
+- Security-sensitive change: `security/README.md`, `security/csrf.md`, `security/multi-tenancy.md`, `security/file-uploads.md`, `security/supply-chain.md`, `security/shell-execution.md` (any external command/CLI), `security/crypto.md` (hashing/tokens/encryption), `security/webhooks.md` (any inbound/outbound webhook)
 - API change: `api/README.md`, `api/rate-limiting.md`, `api/versioning.md`
 - Copy change: `i18n/README.md`
 - Data/schema change: `database/README.md`, `database/performance.md`, `database/row-level-security.md` (every new table: RLS + policies in the same migration)

@@ -8,13 +8,15 @@ Applies to every web app, API, and bot in the account. **DDoS/abuse survival** (
 | --- | --- |
 | [`pitfalls.md`](pitfalls.md) | Broad catalogue of common pitfalls and correct approaches: auth/session/JWT, authz/business logic, validation, browser hardening, secrets, abuse, deploy/config — plus review prompts |
 | [`double-execution.md`](double-execution.md) | Things happening twice: double submits, retries, replays, idempotency keys, concurrent requests, **double charges and duplicate payment webhooks**, TOCTOU races |
-| [`xss.md`](xss.md) | Stored/reflected/DOM/mXSS, output contexts, React specifics, CSP, Trusted Types, sanitising rich HTML, payload tests |
+| [`xss.md`](xss.md) | Stored/reflected/DOM/mXSS, output contexts, React specifics, CSP, Trusted Types, **raw HTML rendering ban** (`dangerouslySetInnerHTML`/`v-html`/`innerHTML`, LLM output as HTML, sanitising rich HTML), payload tests |
 | [`injection.md`](injection.md) | SQL/NoSQL/ORM, OS command, template (SSTI), SSRF, path traversal, header/CRLF/log, deserialisation/prototype pollution, XXE, ReDoS, open redirect |
+| [`crypto.md`](crypto.md) | Banned/outdated algorithms (MD5, SHA-1, DES/RC4, ECB, unsalted fast hashes, `Math.random()` secrets, `alg:none`), Argon2id/scrypt/bcrypt, CSPRNG tokens, AEAD encryption, JWT/session/TLS rules, tests |
+| [`webhooks.md`](webhooks.md) | Inbound/outbound webhooks without spoofing: raw-body signature verify, constant-time compare, timestamp tolerance, IP allowlist, dedupe/ordering, fail-closed, no URL-as-auth/`?secret=`, SSRF-safe outbound signing + retries, tests |
 | [`shell-execution.md`](shell-execution.md) | User input → shell: argv-array execution (`execFile`/`spawn`/`subprocess` array, no `shell:true`), allowlists, `--`/leading-dash/path guards, minimal env + timeouts, LLM tool & CI `run:` equivalents, hostile-payload tests |
 | [`csrf.md`](csrf.md) | CSRF: threat model, tokens, framework notes, webhooks, tests |
 | [`multi-tenancy.md`](multi-tenancy.md) | Tenant isolation, RLS/scoped data layer, cross-tenant IDOR tests, service-role boundaries |
 | [`../database/row-level-security.md`](../database/row-level-security.md) | Postgres/Supabase RLS: default-deny setup, policies per command, `auth.uid()`/claims, `with check`, Storage/Realtime/views, RLS tests, common holes |
-| [`file-uploads.md`](file-uploads.md) | Uploads & exports: magic bytes, archive bombs, storage access, CSV/XLSX formula injection |
+| [`file-uploads.md`](file-uploads.md) | Uploads & exports: validation, **size limits everywhere (file/body/rows/pixels/archives/webhooks/quota)**, archive bombs, storage access, CSV/XLSX formula injection |
 | [`ddos.md`](ddos.md) | DDoS and abuse resistance: CDN/WAF origin hiding, server timeouts/slowloris, per-route buckets, concurrency/cost guards, monitoring, incident runbook, load/abuse tests |
 | [`supply-chain.md`](supply-chain.md) | Dependencies, licences, CVEs, lockfile integrity, Actions pinning, SBOM |
 

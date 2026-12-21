@@ -129,6 +129,62 @@
       "enforcement": "test",
       "doc": "security/shell-execution.md",
       "check": "timeout/maxBuffer tests + workflow diff review"
+    },
+    {
+      "id": "SEC-17",
+      "rule": "No MD5/SHA-1 (or unsalted fast hashes) for passwords/tokens/signatures/integrity; passwords use Argon2id/scrypt/bcrypt with per-user salt; legacy hashes rehashed on login.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "security/crypto.md",
+      "check": "grep createHash/hashlib md5|sha1 + hash tests"
+    },
+    {
+      "id": "SEC-18",
+      "rule": "No DES/3DES/RC4/ECB/CBC-without-MAC/XOR/base64 'crypto'; AEAD only (AES-256-GCM/ChaCha20-Poly1305) with random non-reused nonce + AAD, keys in secret manager.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "security/crypto.md",
+      "check": "code review + AEAD tamper test"
+    },
+    {
+      "id": "SEC-19",
+      "rule": "CSPRNG for all secrets/nonces/OTPs/tokens (never Math.random); tokens >=128-bit, reset/API/OTP tokens stored hashed, single-use, expiring; constant-time compare; JWT fixed-alg verified (no alg:none/decode-as-auth); TLS verify never disabled.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/crypto.md",
+      "check": "token + JWT tests, grep Math.random/alg none/rejectUnauthorized:false"
+    },
+    {
+      "id": "SEC-20",
+      "rule": "Inbound webhooks verify a provider signature over the raw body (constant-time, timestamp tolerance, per-endpoint secret) before any side effect; reject missing/invalid; provider IP allowlist where published; no URL-as-auth, no ?secret=, no skipVerify/dev bypass; fail closed if secret missing.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/webhooks.md",
+      "check": "signature/replay/fail-closed tests"
+    },
+    {
+      "id": "SEC-21",
+      "rule": "Webhook event-id dedupe + stale/out-of-order guard + idempotent handler; unknown types ack 200; 2xx only after durable processing, 5xx on transient failure; outbound webhooks timestamp-signed, capped backoff retries, SSRF-safe HTTPS URLs.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/webhooks.md",
+      "check": "duplicate/replay/order tests + outbound URL validation"
+    },
+    {
+      "id": "SEC-22",
+      "rule": "Size limits at every layer (proxy, body parser per route, upload type caps, archive entries/ratio, image pixels, rows/cells, string/array lengths, LLM input/output, webhook payload, quotas) enforced before parse with 413; streaming abort at N bytes; caps independent of byte size.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/file-uploads.md",
+      "check": "oversize/zip-bomb/deep-JSON tests"
+    },
+    {
+      "id": "SEC-23",
+      "rule": "No raw HTML rendering of user/LLM/webhook/file/third-party strings (dangerouslySetInnerHTML, v-html, innerHTML, insertAdjacentHTML, allow-html markdown, |safe, bypassSecurityTrustHtml, srcdoc). If rich HTML is required: server-side allow-list sanitisation on store + render, no regex sanitising, client-side sanitiser never the only control; CSP backstop; payload tests per sink.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/xss.md",
+      "check": "grep raw-HTML sinks + payload corpus tests"
     }
   ]
 }

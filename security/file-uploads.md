@@ -17,6 +17,35 @@ Rules for any endpoint or feature that accepts files (CSV/XLSX/PDF/images/archiv
 - **Temp files:** write to a dedicated temp dir, clean up in `finally`/on error/on schedule; never leave uploads in a web-served directory; never execute uploaded files or hand them to shell commands.
 - **Storage access:** uploads live outside the webroot in object storage; download via authorised endpoint or short-lived signed URL after the normal ownership/tenant check (`security/multi-tenancy.md`). No public bucket. Random keys are not access control.
 
+## Size limits everywhere (file size, body size, resource size)
+
+Every layer that accepts bytes or does work needs an explicit ceiling, enforced **before** buffering/parsing, with the limit configured in one place (constants/env) and a `413 Request Entity Too Large` (or `400` with a clear message) when exceeded. A request with no size ceiling is a one-line DoS (`security/ddos.md`).
+
+| Layer / input | Default ceiling (adjust per product) | Where enforced |
+| --- | --- | --- |
+| Proxies / CDN (nginx `client_max_body_size`, Cloudflare, load balancer) | 1–10 MB for HTML/API hosts; upload host only as high as the product needs | edge + origin |
+| JSON/text API bodies (`express.json({limit})`, ASP.NET `RequestSizeLimit`, etc.) | 100 KB–1 MB | body parser per route (not just global) |
+| Generic file upload (CSV/XLSX/images/docs) | 10–50 MB per file; avatars/attachments 2–10 MB | multer/streaming limit before reading full body |
+| Streaming uploads | cap `Content-Length` when present, destroy stream at N bytes even if absent (chunked) | upload middleware |
+| Archive entries (zip/xlsx/docx/pdf) | entries ≤ 1,000; per-entry uncompressed ≤ 50 MB; total uncompressed ≤ 200 MB; ratio ≤ 100:1; reject nested archives; page/cell/row caps (spreadsheets ≤ 50k rows / 200k cells, PDF ≤ 200 pages) | parser before extraction |
+| Images | ≤ 8,000×8,000 px and ≤ 40 MP decoded; re-encode through a library; cap EXIF/ICC blobs | image pipeline |
+| Strings / arrays / query params in a request | max length per field (e.g. name 200, description 10k, filters ≤ 20, ids per batch ≤ 100), page size ≤ 100 | validation schema |
+| LLM features | input chars/tokens cap, max output tokens, max file chars per prompt, per-user/day spend cap | server before provider call |
+| Outbound fetches / webhooks / scraping | 5–10 MB response, 5–10 s timeout, redirect cap ≤ 3, `Content-Length` precheck | HTTP client |
+| Webhook payloads | 1–2 MB, content-type check, burst limit | webhook route |
+| Database writes | max blob rows, batch insert sizes, statement timeout | repository/service |
+| Per-user storage/quota | count + bytes quota, reject before write | storage/service |
+
+Rules:
+
+- **Enforce at multiple layers** (edge/proxy, body parser, route handler, parser, storage quota) and use the **lowest** limit that fits the product — don't just rely on the framework default. If the app is behind a proxy, set the proxy limit too or a 50 MB body will be buffered before your 1 MB check.
+- **Check `Content-Length` when present, but don't trust only it** — chunked requests omit it; count actual bytes while streaming and abort at the ceiling; set a timeout on slow uploads (`security/ddos.md`).
+- **Reject before expensive work**: size/type check before magic-byte/parse/hash/LLM. Never read the whole file into memory to "check its size". Stream to disk/storage or reject.
+- **Parse caps independent of byte size**: row/cell counts, archive entries/ratio, image pixels, PDF pages, decompressed size, regex/backtracking caps, JSON depth/elements — a 1 MB zip bomb or 1 MB deep-JSON still kills you.
+- **Same limits on exports/imports/APIs** (CSV import rows, bulk endpoints, batch sync), not just the upload form.
+- **Test with a tiny limit** (configure 10 KB in tests) to prove the 413 fires before parse and the server stays healthy on a 100 MB/zip-bomb/deep-JSON payload; confirm the error body is standard + actionable (`api/README.md`), no stack, no hints.
+- **Constants in one place** (e.g. `constants/inputLimits.ts` in the Takeoff Engine backend) with reuse in middleware, route config, tests, and docs — don't scatter magic numbers.
+
 ## Processing untrusted content
 
 - Parsers run with timeouts and memory limits (separate worker/process for heavy or risky parsing); a bad file must not take down the API.
