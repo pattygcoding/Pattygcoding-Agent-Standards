@@ -193,6 +193,14 @@
       "enforcement": "review",
       "doc": "design/README.md#typography-and-font-choices",
       "check": "inspect tokens/CSS; check loaded fonts"
+    },
+    {
+      "id": "UI-25",
+      "rule": "No 01/02/03/04 numbering: no zero-padded index labels/kickers or number badges on features, steps, cards; real ordered sequences use plain \"Step 1\" text or an <ol> in normal type.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "look at feature/step/card markup; grep zero-padded numerals like 01/02/03 in JSX"
     }
   ]
 }

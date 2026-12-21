@@ -29,6 +29,7 @@ These are banned outright in this account's interfaces — not "use sparingly", 
 - **[UI-17]** **No emojis.** See below.
 - **[UI-18]** **No `it's not X, it's Y`** sentence structure (also "not just X — it's Y", "more than just X"). Say the thing directly.
 - **[UI-19]** **No pills above headlines.** No rounded-full badge/chip/kicker pill (`New`, `AI-powered`, `v2.0`, `Beta`, an eyebrow inside a bordered or filled capsule) sitting above a page or section heading, on landing pages or in app headers. Headings start with the heading; if an eyebrow is genuinely needed it's plain small text (no border, no background, no capsule), and never a slogan.
+- **[UI-25] No 01/02/03/04 numbering.** No zero-padded index numbers decorating features, steps, cards, or lists — "01", "02", "03", "04" eyebrows/kickers above a card or a number badge beside a title. Numbered steps belong only where order is the point (a real checkout/install/onboarding sequence), written as plain "Step 1" / an ordered `<ol>` in normal type — not tiny monospace `01` labels, not a numbered grid of equal-weight cards. Same for "01 — Import, 02 — Estimate…" feature rows; use plain headings without the index.
 - **[UI-20]** **No Lucide icons** (`lucide-react`, `lucide`, Lucide-derived sets). **Tabler Icons is the preferred family** — use `@tabler/icons-react` (React) / `@tabler/icons` (vanilla) for all icons, including when replacing existing Lucide icons. If a repo already uses another non-Lucide family consistently, either keep it or migrate fully to Tabler — never mix families. One family per project, one stroke weight.
 
 ## 1. Visual design and aesthetic restraint
@@ -285,6 +286,7 @@ Before shipping any AI-assisted interface:
 - [ ] **Fonts:** at most two families (UI sans + mono) from the project's font tokens; **no Inter, Geist, or Space Grotesk**; no random Google Fonts; two weights; no faux bold/italic; fallbacks defined.
 - [ ] **Palette:** no basic pastels (mint/lavender/baby blue/blush/peach/butter); neutral surfaces + one contrast-checked accent.
 - [ ] **No fake social proof:** every testimonial/rating/count/logo is real, traceable, permissioned, and current — or absent entirely; no placeholder reviews in shipped UI.
+- [ ] **No numbering (UI-25):** no "01/02/03/04" index labels or number badges on features/cards/steps; real sequences use plain "Step 1" or an `<ol>` in normal type.
 - [ ] **Radii:** one radius family from the tokens; no capsule (`rounded-full`) buttons/inputs/cards/tags by default — pills only for avatars/dots/short status chips.
 - [ ] **No stat banners:** no row of "10,000+ / 99.9% / 4.9★" stats or "by the numbers" strips, no placeholder metrics; real numbers only where they're decision-relevant and substantiated.
 - [ ] **No tiny all-caps banners:** no uppercase announcement strip/eyebrow bar above hero or sections; any announcement is sentence-case plain text, in flow.
