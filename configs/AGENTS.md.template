@@ -9,12 +9,14 @@ Before making changes, read the relevant folders there:
 - Security-sensitive change: `security/README.md`, `security/csrf.md`, `security/multi-tenancy.md`, `security/file-uploads.md`, `security/supply-chain.md`
 - API change: `api/README.md`, `api/rate-limiting.md`, `api/versioning.md`
 - Copy change: `i18n/README.md`
-- Data/schema change: `database/README.md`, `database/performance.md`
-- Payment/webhook change: `payments/README.md`
+- Data/schema change: `database/README.md`, `database/performance.md`, `database/row-level-security.md` (every new table: RLS + policies in the same migration)
+- Payment/webhook change: `payments/README.md`, `payments/paddle.md`
 - Parser/import change: `parsers/README.md`, `ai/llm-features.md`
 - New dependency: `security/supply-chain.md`
 - Deploy/CI change: `git-and-ci/README.md`
-- Anything autonomous/iterative: `ai/agent-loops.md`, `ai/pitfalls.md`
+- DDoS/abuse/traffic-spike concern: `security/ddos.md`
+- Images/fonts/video/music/product names (copyright/DMCA): `legal/ip-and-copyright-safety.md`
+- Anything autonomous/iterative, or how to prompt/self-review: `ai/agent-loops.md`, `ai/pitfalls.md`, `ai/meta-prompting.md`, `ai/proper-practice.md`
 - Email change: `email/README.md`
 - Logging/monitoring change: `observability/README.md`
 - Jobs/queues/cache change: `jobs/README.md`
@@ -22,6 +24,11 @@ Before making changes, read the relevant folders there:
 - Production incident: `ops/README.md`
 
 Stack adapter (delete if not applicable): `adapters/<stack>.md`.
+
+## Before claiming done
+
+- Run the repo's typecheck, lint, tests, and production build; verify the live result where the repo deploys.
+- Self-review the diff against the relevant AI Rules checklists (`ai/meta-prompting.md` self-review + red-team prompts) with `file:line` findings; fix before reporting, and state plainly anything that couldn't be run.
 
 ## Non-negotiables in this repo
 

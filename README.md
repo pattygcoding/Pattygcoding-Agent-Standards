@@ -55,6 +55,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | iOS app (Swift/SwiftUI), Android app (Kotlin/Compose), or wrapping the web app (Capacitor/React Native) | `mobile/README.md` + `mobile/ios.md` / `mobile/android.md` / `mobile/cross-platform.md` |
 | Writing copy, docs, README, PR/commit message, error text, emails | `writing/README.md` (+ `design/avoiding-ai-ui-slop.md` for UI copy) |
 | Using AI to implement a change properly (not vibe coding) / reviewing AI output | `ai/proper-practice.md`, `ai/pitfalls.md`, `ai/agent-loops.md` |
+| Prompting an agent well (meta-prompting, self-review, red-team, rule conflicts, turning failures into rules) | `ai/meta-prompting.md`, `writing/README.md` |
 | Setting up a repo to use these rules | `configs/README.md` (`AGENTS.md`, PR template, CI policy script) |
 
 ## Categories
@@ -136,6 +137,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 - [`bots/README.md`](bots/README.md) — Discord bot and integration standards: least-privilege tokens/intents, idempotent events, 429/retry handling, permission checks, mention safety, webhook signature verification, scheduled automation.
 - [`docs/README.md`](docs/README.md) — README quick-start rules, comment/docstring policy, changelog entries, ADR template, generated docs.
 - [`writing/README.md`](writing/README.md) — writing voice that doesn't sound like AI: banned words/phrases and sentence patterns, replacement table, UI/docs/README/commit/PR/error/email examples, before→after rewrites, quick audit checks.
+- [`ai/meta-prompting.md`](ai/meta-prompting.md) — meta-prompting the agent and the AI Rules themselves: what's already covered vs missing, rule precedence (user > repo AGENTS/adapter > AI Rules folder > defaults) and conflict handling, the seven-step loop (frame → plan → generate small → self-critique → red-team → verify → capture), copy-paste templates (task brief, self-review with `file:line` FAIL items, fix, red-team, rule-extraction, rules-maintenance), prompting practices (cite rules, bans+replacements, evidence not assurance, fresh-eyes review), when not to meta-prompt, anti-patterns, checklist.
 - [`ai/proper-practice.md`](ai/proper-practice.md) — proper AI-assisted engineering vs vibe coding: understand-before-generate, context/constraints, small verified steps, verification gates by change type, AI red flags checklist, good prompts, definition of done.
 - [`mobile/README.md`](mobile/README.md) — mobile standards: [iOS/SwiftUI](mobile/ios.md), [Android/Kotlin Compose](mobile/android.md), [cross-platform/Capacitor](mobile/cross-platform.md) — HIG/Material 3, VoiceOver/TalkBack/Dynamic Type, Keychain/Keystore, ATS/network security config, StoreKit 2/Play Billing server verification, APNs/FCM, privacy manifest/Data Safety, App Store/Play review, testing + CI.
 - [`adapters/express-supabase.md`](adapters/express-supabase.md) — Takeoff Engine backend: Express 4 + Postgres/Supabase + Paddle, middleware order, existing guards (csrf/duplicate-submit/rate-limit/concurrency), idempotent webhooks, PGlite tests.
