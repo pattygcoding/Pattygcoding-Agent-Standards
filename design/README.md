@@ -66,7 +66,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 
 ## Iconography and imagery
 
-- **No Lucide icons** (`lucide-react`, `lucide`, Lucide-derived sets). Prefer **Tabler Icons** (`@tabler/icons-react`) for new work, or keep the repo's existing non-Lucide family (e.g. Feather `react-icons/fi`, brand `react-icons/fa`). One icon family per project, one stroke weight. Decorative icons `aria-hidden="true"`; icon-only buttons get accessible names.
+- **Prefer Tabler icons; no Lucide.** **Tabler Icons** (`@tabler/icons-react`) is the house standard for every icon, including replacements for existing Lucide ones. `lucide-react`/`lucide` and Lucide-derived sets are banned. If a repo already uses another non-Lucide family consistently, keep it or migrate fully to Tabler (brand marks from `react-icons/fa` are fine) — never mix families. One family per project, one stroke weight. Decorative icons `aria-hidden="true"`; icon-only buttons get accessible names.
 - **No sparkle icons** (✨, sparkles/magic-wand glyphs or SVGs) — not even on AI-generation controls; use a plain verb label and a normal icon from the family if needed.
 - **No emojis anywhere in the interface** — copy, headings, buttons, labels, toasts, errors, alt text, empty states, docs, commit messages. Use the icon set, not pictographs. (See [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md#no-emojis-in-the-interface).)
 - Use SVG for logos/icons where possible; `alt` text is meaningful or empty for decorative images. Compress photos; use modern formats; set dimensions to avoid layout shift.
@@ -93,7 +93,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 
 - [ ] Uses design tokens and existing components; no new hardcoded colours/spacing.
 - [ ] No blue/purple/violet/cyan AI gradients, gradient text, glassmorphism/Liquid Glass, glow effects, **drop shadows, bento grids, coloured left stripes, terminal-window mockups, or basic pastel palettes**.
-- [ ] No emojis, **sparkle icons, checkmark bullets, or Lucide icons** in copy, headings, buttons, labels, errors, alt text, docs, or components (Tabler or the repo's existing non-Lucide family only).
+- [ ] No emojis, **sparkle icons, checkmark bullets, or Lucide icons** in copy, headings, buttons, labels, errors, alt text, docs, or components — **Tabler icons preferred**, one family only.
 - [ ] Fonts come from the project's font tokens (max two families, two weights); **no Inter, Geist, or Space Grotesk**; no random web font added.
 - [ ] Every loading area uses a **skeleton loader** matching the final layout — no spinners over data views, no "Loading…" text.
 - [ ] Copy has no "it's not X, it's Y" / "not just X" constructions.

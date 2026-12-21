@@ -22,7 +22,7 @@ These are banned outright in this account's interfaces — not "use sparingly", 
 - **No checkmark bullets.** No ✓/check-icon feature lists, pricing perk lists, or "what's included" check columns. Use ordinary bullets (or plain lines) and state the thing; use a check icon only where it represents an actual state/status beside text, never as a list marker.
 - **No emojis.** See below.
 - **No `it's not X, it's Y`** sentence structure (also "not just X — it's Y", "more than just X"). Say the thing directly.
-- **No Lucide icons** (`lucide-react`, `lucide`, Lucide-derived sets). Prefer **Tabler Icons** (`@tabler/icons-react` / `@tabler/icons`) for new work; otherwise keep the repo's existing non-Lucide family. One family per project, one stroke weight; never mix families.
+- **No Lucide icons** (`lucide-react`, `lucide`, Lucide-derived sets). **Tabler Icons is the preferred family** — use `@tabler/icons-react` (React) / `@tabler/icons` (vanilla) for all icons, including when replacing existing Lucide icons. If a repo already uses another non-Lucide family consistently, either keep it or migrate fully to Tabler — never mix families. One family per project, one stroke weight.
 
 ## 1. Visual design and aesthetic restraint
 
@@ -65,7 +65,7 @@ The single most recognizable tell of AI-generated UI is the **blue→purple (or 
 ### No emojis in the interface
 
 - **No emojis in UI copy** — headings, body text, buttons, labels, placeholders, toasts, error messages, empty states, tooltips, or page titles. No "Get Started Now 🚀", no "✨ AI-powered", no "🎉 Success!".
-- **No emojis as icons.** Icons come from the project's single icon family (`react-icons/fi`, brand icons from `react-icons/fa`) rendered as SVG so they inherit `currentColor`, size, and stroke. A pictograph character renders differently across platforms and can't be themed or aligned reliably.
+- **No emojis as icons.** Icons come from the project's single icon family — **Tabler Icons** (`@tabler/icons-react`, stroke 1.5–2) preferred, brand marks from a brand set like `react-icons/fa` — rendered as SVG so they inherit `currentColor`, size, and stroke. A pictograph character renders differently across platforms and can't be themed or aligned reliably.
 - **No emojis in commit messages, PR titles, docs, or README headings** in this account's repos. Use words; use conventional commit types for signal.
 - **No emojis in English locale values (`en.json` / `en_us.json`) or alt text.** If a design truly calls for a glyph (e.g. a checkmark in a status line), use the icon component or a plain typographic character (`✓`, `→`) consistently, and make sure it is `aria-hidden` when it duplicates nearby text.
 - **Exceptions:** emojis are fine inside user-generated content the product displays verbatim, in code samples that demonstrate emoji handling, or when a specific integration requires them (e.g. a webhook message the user asked to include emoji). Even then, never in the app's own chrome.
@@ -127,7 +127,7 @@ The biggest tell of AI-generated UI is "card-itis": wrapping every element in `r
 ### Eliminate decorative clutter
 
 - **No sparkle icons at all.** No ✨ glyphs, no sparkles/star-burst/magic-wand SVGs or icon-pack sparkles — not on "AI" or "generate" buttons, not as decorative flourishes, not in empty states or marketing sections. An AI action gets a normal descriptive label ("Generate estimate") and, at most, a plain non-sparkle icon from the project's icon family; a text label alone is preferred.
-- **No Lucide icons.** `lucide-react`, `lucide`, and Lucide-derived sets are banned. Use **Tabler Icons** (`@tabler/icons-react` / `@tabler/icons`) as the preferred family for new work; if an existing project already uses another non-Lucide family (e.g. Feather via `react-icons/fi`, Phosphor, Heroicons), keep that one family consistently rather than introducing Tabler alongside it. One family per project, stroke 1.5–2px, optical size matched; never mix filled, duotone, and thin-line icons from different sets.
+- **No Lucide icons — prefer Tabler.** `lucide-react`, `lucide`, and Lucide-derived sets are banned. **Tabler Icons** (`@tabler/icons-react` / `@tabler/icons`) is the house standard and the first choice for every icon, including replacing existing Lucide icons (`IconSparkles` is still banned — no sparkles). If an existing project already uses a different non-Lucide family consistently (Phosphor, Heroicons, Feather via `react-icons/fi`), keep it or migrate fully to Tabler — don't mix the two. One family per project, stroke 1.5–2px, optical size matched; never mix filled, duotone, and thin-line icons from different sets.
 - **No bento grids.** Not on landing pages, feature sections, dashboards, or pricing pages. No mosaic of mixed-size tiles, no 2×2 + 2×1 asymmetric feature blocks, no `grid-row`/`grid-col` bento spans. Use a regular grid with equal-height items (or a simple list) and consistent gaps.
 - **No coloured left stripes.** No `border-left` accent bars on cards, callouts, blockquotes, list rows, alerts, or pricing highlights. Also no `::before` vertical accent bar. Alerts use a status icon + text + a full hairline border or tinted surface; quotes use a neutral full border or just italics/spacing.
 - **No terminal windows.** Don't recreate a terminal/console as decoration: no traffic-light window dots, no fake title bars with `~/project` or `bash`, no monospace prompt box with `$ install …`, no blinking cursor, no faux git diffs/command output. Illustrate a feature with real UI or plain copy; real code samples belong in docs, not in product chrome.
@@ -266,12 +266,12 @@ Before shipping any AI-assisted interface:
 - [ ] **No emojis:** none in UI copy, titles, buttons, labels, errors, icons, alt text, commit messages, or docs; **no sparkle icons**; **no checkmark bullets**.
 - [ ] **Fonts:** at most two families (UI sans + mono) from the project's font tokens; **no Inter, Geist, or Space Grotesk**; no random Google Fonts; two weights; no faux bold/italic; fallbacks defined.
 - [ ] **Palette:** no basic pastels (mint/lavender/baby blue/blush/peach/butter); neutral surfaces + one contrast-checked accent.
-- [ ] **Icons:** **no Lucide** — Tabler (or the repo's existing non-Lucide family), one family, one stroke; icon-only buttons named.
+- [ ] **Icons:** **Tabler preferred, no Lucide** — one family, one stroke; icon-only buttons named.
 - [ ] **Loading:** every data area uses a skeleton loader matching final layout (no page/card spinners, no "Loading…" text), `role="status"`/`aria-busy`, no layout shift.
 - [ ] **Copy pattern:** no "it's not X, it's Y" / "not just X" construction. 
 - [ ] **Colour and contrast:** all text and interactive elements pass WCAG AA contrast in every theme.
 - [ ] **Typography:** type scale from tokens, line length capped (45–75ch) for readability, `tabular-nums` applied to numbers.
-- [ ] **Iconography:** no sparkles, no Lucide; remaining icons share one family and stroke.
+- [ ] **Iconography:** no sparkles, no Lucide; Tabler preferred; remaining icons share one family and stroke.
 - [ ] **Copy:** every generic AI buzzword from the banned list replaced with clear, specific language (and routed through the English locale file — see [`../i18n/README.md`](../i18n/README.md)).
 - [ ] **Edge cases:** empty, loading, error, and text-overflow states designed and tested.
 - [ ] **Accessibility:** the whole flow can be completed with keyboard only (Tab, Enter, Space, Esc) with visible focus states.
