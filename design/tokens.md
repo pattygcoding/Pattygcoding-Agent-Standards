@@ -34,6 +34,7 @@ Use three layers, never raw hex in components:
 - Spacing scale (4/8-based) as tokens (`--space-1`…`--space-12`); component padding/gaps from the scale.
 - Radius scale (`--radius-sm/md/lg/full`); one family per project (e.g. mostly `md` and `full` for pills) — don't invent per-component radii.
 - Type tokens: `--font-sans`, `--font-mono`, `--text-xs`…`--text-2xl`, `--leading-*`, `--weight-*` — see `design/README.md` for the scale rules. `tabular-nums` utility for numeric contexts.
+- **No elevation/shadow tokens** — drop shadows are banned outright (`design/avoiding-ai-ui-slop.md` §0); elevation uses `--border-subtle` hairlines plus surface-tone steps only. Don't add `--shadow-*` tokens. Font tokens must never resolve to Inter, Geist, or Space Grotesk.
 - Motion tokens: `--duration-fast: 120ms`, `--duration-base: 220ms`, `--ease-out: cubic-bezier(0.16, 1, 0.3, 1)`; all animation uses these and the reduced-motion override.
 
 ## Component contracts

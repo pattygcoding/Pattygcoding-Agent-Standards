@@ -95,6 +95,25 @@ while IFS= read -r f; do
   esac
 done <<< "$FILES"
 
+# 8) UI hard bans (design/avoiding-ai-ui-slop.md §0): Lucide icons, Inter/Geist/Space Grotesk, sparkle glyphs
+while IFS= read -r f; do
+  case "$f" in
+    *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs|*.vue|*.svelte|*.css|*.scss|*.html|*.json)
+      if grep -nE "from ['\"]lucide-react|from ['\"]lucide['\"]|require\(['\"]lucide-react|@fontsource/(inter|geist|space-grotesk)|fonts\.googleapis\.com/[^\"' ]*(Inter|Geist|Space\+Grotesk)|@fontsource-variable/(inter|geist|space-grotesk)" "$f" >/dev/null 2>&1; then
+        note "banned UI dependency/font in $f (no Lucide icons; no Inter/Geist/Space Grotesk — design/avoiding-ai-ui-slop.md §0)"
+        grep -nE "from ['\"]lucide-react|from ['\"]lucide['\"]|require\(['\"]lucide-react|@fontsource/(inter|geist|space-grotesk)|fonts\.googleapis\.com/[^\"' ]*(Inter|Geist|Space\+Grotesk)|@fontsource-variable/(inter|geist|space-grotesk)" "$f" | head -3 >&2
+      fi
+      if grep -nE "font-family[^;]*\b(Inter|Geist|Space Grotesk)\b|fontFamily[^,}]*['\"](Inter|Geist|Space Grotesk)" "$f" >/dev/null 2>&1; then
+        note "banned font (Inter/Geist/Space Grotesk) in $f — use the project font tokens (IBM Plex on pattygcoding sites)"
+        grep -nE "font-family[^;]*\b(Inter|Geist|Space Grotesk)\b|fontFamily[^,}]*['\"](Inter|Geist|Space Grotesk)" "$f" | head -3 >&2
+      fi
+      if grep -n '✨' "$f" >/dev/null 2>&1; then
+        note "sparkle glyph in $f (banned — design/avoiding-ai-ui-slop.md §0)"
+      fi
+      ;;
+  esac
+done <<< "$FILES"
+
 if [ "$FAIL" -ne 0 ]; then
   printf '\nPolicy check failed — fix the items above (see Pattygcoding-Agent-Standards).\n' >&2
   exit 1

@@ -2,9 +2,27 @@
 
 *A practical guide to intentional interface design — adapted for this repo from a Gemini guide, with tweaks for the stack used here. Companion to [`design/README.md`](README.md) and [`../accessibility/README.md`](../accessibility/README.md).*
 
-"AI UI slop" is the recognizable, generic, and often dysfunctional aesthetic produced when interfaces are generated with minimal direction. Its tells: purple-to-cyan gradients, excessive glassmorphism, gratuitous sparkle icons (✨), rows of identical rounded cards with heavy drop shadows, meaningless KPI badges, and hollow marketing copy.
+"AI UI slop" is the recognizable, generic, and often dysfunctional aesthetic produced when interfaces are generated with minimal direction. Its tells: purple-to-cyan gradients, excessive glassmorphism, gratuitous sparkle icons (✨), bento grids, rows of identical rounded cards with heavy drop shadows, golden-ratio pastel washes, checkmark feature lists, fake terminal windows, meaningless KPI badges, and hollow marketing copy.
 
 AI tools are extraordinary accelerators for frontend engineering, but unless explicitly constrained they default to the statistical average of Dribbble shots and generic SaaS templates. This guide is the constraint list: what to avoid, what to do instead, and how to prompt an agent so the output has craft, clarity, and usability.
+
+## 0. Hard bans (no exceptions)
+
+These are banned outright in this account's interfaces — not "use sparingly", not "unless it looks good":
+
+- **No bento grids.** Not on landing pages, not on dashboards, not for feature sections. No asymmetric mosaic of mixed-size rounded tiles. Use a normal grid/list with consistent columns.
+- **No Inter, Geist (Sans or Mono), or Space Grotesk.** Not for UI, headings, labels, or mono. Use the project's font tokens (see Typography).
+- **No Liquid Glass** (Apple's translucent refractive material or any imitation): no glass slabs/pills/floating translucent nav bars, no `backdrop-filter: blur()` "liquid" surfaces, no specular highlights, edge refraction, or morphing glass blobs.
+- **No drop shadows.** Not on cards, modals, popovers, buttons, images, or sticky headers. Elevation uses a 1px hairline border and/or a surface-tone step. (A `:focus-visible` ring is not a drop shadow and is still required.)
+- **No sparkle icons.** ✨/magic-wand/sparkles glyphs or SVGs anywhere, including AI-feature buttons, empty states, and marketing copy.
+- **No basic pastel colours.** No default soft pastel palette — baby blue, lavender/lilac, mint, blush/pink, peach, butter yellow, seafoam — as backgrounds, card fills, badges, or buttons. Use neutral surfaces plus one real accent with adequate saturation/contrast; semantic status colours are the only light tints allowed, and still need 3:1/4.5:1 contrast.
+- **No coloured left stripe.** No `border-left: 4px solid …` accent bars on cards, callouts, list items, alerts, or pull-quotes. Separate with spacing, surface step, or a full hairline border; use a small status icon/text for alerts.
+- **No terminal windows.** No fake macOS/console window chrome — traffic-light dots, title bars reading "bash"/"~/project", monospace prompt boxes, blinking cursors, `$ ` command mock-ups — as decorative UI. Real code blocks in docs are fine (`docs/README.md`).
+- **No loading spinners for content — use skeleton loaders.** Any area that loads data renders a skeleton that mirrors the final layout's geometry (same row/card/text blocks, reserved height) until real content arrives. No centred page spinner, no pulsing "Loading…" text, no spinner inside a card/table/panel. Skeleton blocks are neutral surface tones (no gradients on them), announced with `role="status"`/`aria-busy`.
+- **No checkmark bullets.** No ✓/check-icon feature lists, pricing perk lists, or "what's included" check columns. Use ordinary bullets (or plain lines) and state the thing; use a check icon only where it represents an actual state/status beside text, never as a list marker.
+- **No emojis.** See below.
+- **No `it's not X, it's Y`** sentence structure (also "not just X — it's Y", "more than just X"). Say the thing directly.
+- **No Lucide icons** (`lucide-react`, `lucide`, Lucide-derived sets). Prefer **Tabler Icons** (`@tabler/icons-react` / `@tabler/icons`) for new work; otherwise keep the repo's existing non-Lucide family. One family per project, one stroke weight; never mix families.
 
 ## 1. Visual design and aesthetic restraint
 
@@ -17,6 +35,7 @@ AI models heavily favour dark slate backgrounds (`#0f172a`) paired with neon ind
 - **Real contrast:** never sacrifice legibility for aesthetics. Body text ≥ 4.5:1 (WCAG AA) and large text/UI boundaries ≥ 3:1. Avoid light-grey text on white or dark-grey text on black.
 - **One accent, used sparingly.** A palette with two competing accent hues reads as decoration. Pick one accent (plus a semantic red/green/amber set for status) and let neutrals carry the layout.
 - **Design the palette for the content, not the trend.** A portfolio, a dashboard, and a marketing page don't need the same mood. Derive surfaces from a single neutral family (warm grey, cool zinc, or an ink/slate) and pick the accent to suit the brand — not because it glows on a dark background.
+- **No basic pastels.** The washed-out default palette (mint, lavender, baby blue, blush, peach, butter, seafoam) reads as a template default and fails contrast on white. Neutrals + one saturated, contrast-checked accent. If the brand itself is light (e.g. a pastel brand mark), let the *brand asset* carry it; UI surfaces stay neutral and text stays dark enough to pass.
 
 ### The gradient trap: no default AI gradients
 
@@ -28,6 +47,7 @@ The single most recognizable tell of AI-generated UI is the **blue→purple (or 
 - **No gradient text.** `background-clip: text` rainbow headings are an instant slop signal and are an accessibility hazard (contrast varies across the text and with the background). Headings use solid token colours.
 - **No gradient buttons** with a glowing shadow or a shifting hue. A button is one flat accent colour (or an outlined variant); hover changes tone or adds a visible ring, not a second gradient.
 - **No glassmorphism, neon glow, or blurred gradient blobs** behind content, and no "aurora"/"spotlight" hero wash built from large `filter: blur()` colour circles.
+- **No Liquid Glass.** Apple's Liquid Glass material and every web imitation of it are banned: translucent refractive slabs, floating glass pills/toolbars/nav bars, `backdrop-filter: blur()` + `saturate()` panels, specular rim highlights, lensing/refraction edges, and morphing glass blobs. Header/nav surfaces are opaque tokens (or a solid surface matching the page), not frosted overlays.
 - **No gradient overlays** on cards or panels just to add depth. Depth comes from a hairline border, a subtle surface step, or spacing.
 - **No gradient borders/glows** on cards, inputs, or badges.
 
@@ -59,7 +79,8 @@ Fonts are part of the design system. Pick deliberately, define tokens, and never
 
 - **Limit to two families per project:** one UI/body sans (optionally a matching display cut of the same family) and one monospace for code, eyebrows/labels, IDs, and tabular data. A third family requires a clear reason.
 - **Default to what the product owns.** If the site already has a brand font or a system stack, use it. Don't introduce a new web font for one section or because it's trendy.
-- **Prefer a well-crafted, open-licensed family or a real system stack** over the AI defaults (plain Inter/Roboto at random sizes is the tell). Good sans options: **Geist Sans**, **Satoshi** (where licensed), **IBM Plex Sans**, **Public Sans**, **Source Sans 3**, **Manrope**, or the platform UI stack (`system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`) where no web font is loaded. Good mono options: **Geist Mono**, **JetBrains Mono**, **IBM Plex Mono**, **ui-monospace, SFMono-Regular, Menlo, Consolas, monospace**.
+- **Banned fonts: Inter, Geist (Sans and Mono), Space Grotesk** — do not add, install, link, or leave them in `font-family` stacks (not even as a fallback in the visible stack). They are the three most common AI-template defaults and read as vibe-coded immediately. Replace existing uses with the project's token family; on pattygcoding.com sites that is **IBM Plex Sans** + **IBM Plex Mono**.
+- **Recommended families:** **IBM Plex Sans** (UI/body/display) with **IBM Plex Mono** (code, mono labels, IDs, tabular data) is the account default. Other acceptable sans: **Public Sans**, **Source Sans 3**, **Manrope**, **Satoshi** (where licensed), or the platform UI stack (`system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`) when no web font is loaded. Other acceptable mono: **JetBrains Mono**, **ui-monospace, SFMono-Regular, Menlo, Consolas, monospace**. When in doubt on a pattygcoding site, use IBM Plex.
 - **Match the project's existing stack.** If `en_us`/CSS tokens already set `font-family` for the shell, use those tokens rather than declaring new ones. This account's portfolio uses a geometric/neo-grotesque sans for body and a monospace for technical eyebrow/ID labels — stay consistent with it.
 - **Avoid:** script/handwriting fonts, decorative serifs in body copy, condensed fonts for long text, variable fonts with extreme weight ranges used as decoration, and anything that reads as "template default".
 - **Font licensing matters.** Only use fonts we can legally ship (open licence or purchased with web rights); document the source in the repo when adding one.
@@ -100,14 +121,17 @@ Font choice is covered above; hierarchy is how the eye finds the page title, the
 The biggest tell of AI-generated UI is "card-itis": wrapping every element in `rounded-2xl border shadow-lg p-6`, often nested inside another card.
 
 - **Group by proximity first.** Use whitespace and alignment to show relationships before reaching for borders or background fills.
-- **Flatten elevation.** Prefer a 1px hairline border (`rgba(0,0,0,0.08)` light, `rgba(255,255,255,0.08)` dark) or a slight luminance shift over heavy, muddy drop shadows.
+- **No drop shadows — flatten elevation completely.** Not on cards, modals, popovers, dropdowns, buttons, badges, images, or sticky headers; not Tailwind `shadow-sm/md/lg/xl` or `box-shadow: 0 1px 2px …` "just for definition". Separate surfaces with a 1px hairline border (`rgba(0,0,0,0.08)` light, `rgba(255,255,255,0.08)` dark) and/or a small luminance step. Overlays/modals that must clearly float use a solid border plus the modal scrim behind them — the scrim is a flat translucent fill, not a shadow.
 - **Match density to the task.** Consumer/marketing pages want generous whitespace; dashboards and tools want compact, scannable density.
 
 ### Eliminate decorative clutter
 
-- **Ban gratuitous sparkles (✨).** Only keep one where a feature is literally an AI-generation action that must be distinguished from standard actions.
-- **One icon family, one stroke.** Pick a single family with consistent stroke width (1.5–2px) and optical size (this account uses Feather `react-icons/fi`, brand icons from `react-icons/fa`). Don't mix filled, duotone, and thin-line icons at random.
-- **No "bento grids" without a reason.** Asymmetric bento grids work for showcasing 4–6 distinct product features on a landing page; they are bad for functional application layouts where users need predictable scanning positions.
+- **No sparkle icons at all.** No ✨ glyphs, no sparkles/star-burst/magic-wand SVGs or icon-pack sparkles — not on "AI" or "generate" buttons, not as decorative flourishes, not in empty states or marketing sections. An AI action gets a normal descriptive label ("Generate estimate") and, at most, a plain non-sparkle icon from the project's icon family; a text label alone is preferred.
+- **No Lucide icons.** `lucide-react`, `lucide`, and Lucide-derived sets are banned. Use **Tabler Icons** (`@tabler/icons-react` / `@tabler/icons`) as the preferred family for new work; if an existing project already uses another non-Lucide family (e.g. Feather via `react-icons/fi`, Phosphor, Heroicons), keep that one family consistently rather than introducing Tabler alongside it. One family per project, stroke 1.5–2px, optical size matched; never mix filled, duotone, and thin-line icons from different sets.
+- **No bento grids.** Not on landing pages, feature sections, dashboards, or pricing pages. No mosaic of mixed-size tiles, no 2×2 + 2×1 asymmetric feature blocks, no `grid-row`/`grid-col` bento spans. Use a regular grid with equal-height items (or a simple list) and consistent gaps.
+- **No coloured left stripes.** No `border-left` accent bars on cards, callouts, blockquotes, list rows, alerts, or pricing highlights. Also no `::before` vertical accent bar. Alerts use a status icon + text + a full hairline border or tinted surface; quotes use a neutral full border or just italics/spacing.
+- **No terminal windows.** Don't recreate a terminal/console as decoration: no traffic-light window dots, no fake title bars with `~/project` or `bash`, no monospace prompt box with `$ install …`, no blinking cursor, no faux git diffs/command output. Illustrate a feature with real UI or plain copy; real code samples belong in docs, not in product chrome.
+- **No checkmark bullets.** No ✓ check-lists for features, plans, or "included" lists. Write ordinary bullets (or short lines) stating the item. A check icon is allowed only as an actual status indicator next to text (e.g. "Verified"), never as a list bullet, and never in a coloured ✓/✗ comparison table without text labels.
 
 ## 2. Interaction design and component states
 
@@ -119,7 +143,7 @@ Every data-driven component or view handles:
 
 1. **Ideal state** — the normal populated view.
 2. **Empty state** — what the user sees before they have data. Never a blank void: explain what will appear and give one primary action to start.
-3. **Loading state** — skeletons that match the geometry of the incoming content to avoid layout shift (CLS). Avoid a generic centred spinner for full-page loads; use inline spinners for partial updates.
+3. **Loading state** — **skeleton loaders only.** Every area that fetches data (page, card, table, list, chart, form section) renders a skeleton shaped like the final content — same rows/blocks/columns, same reserved heights — to avoid layout shift (CLS), then swaps in real content with no jump. No centred page spinners, no "Loading…" text, no spinner inside a card/table/panel, no `animate-spin` placeholder. Skeletons are flat neutral surface blocks (no shimmering gradients; a subtle opacity pulse is acceptable and must honour `prefers-reduced-motion`); wrap with `role="status"` + `aria-busy="true"` and an accessible label. Buttons submitting an action show a disabled/pending state with text, not a loading spinner replacing a data view. Reserve exact dimensions so first paint and loaded state match.
 4. **Error state** — plain-language explanation of what went wrong plus a recovery action ("Retry", "Check connection").
 5. **Partial / overflow state** — test with 1 item, 1,000 items, a 3-letter name, and a 60-character German compound word. Decide deliberately between truncation (`text-overflow: ellipsis`) and wrapping.
 
@@ -159,10 +183,11 @@ Nothing damages credibility faster than generic LLM marketing copy. It follows t
 - *Hype verbs:* elevate, supercharge, unleash, empower, revolutionize, transform, unlock, streamline, turbocharge, skyrocket, amplify, ignite, harness, reimagine, redefine, accelerate, scale effortlessly.
 - *Empty abstractions:* seamless, next-gen, cutting-edge, state-of-the-art, world-class, best-in-class, enterprise-grade, future-proof, robust (as a selling word), powerful, blazing-fast, game-changing, holistic, synergistic, bespoke, curated, immersive, frictionless, intuitive.
 - *AI-ecosystem filler:* AI-powered, intelligent, smart (as a label), data-driven (when no data is named), one-stop shop, all-in-one platform, end-to-end solution, ecosystem, paradigm, journey (as in "your digital journey").
-- *LLM tic phrases:* "delve into", "in today's fast-paced world", "it's not just X, it's Y", "more than just a…", "whether you're a … or a …", "let's dive in", "at the end of the day", "the possibilities are endless", "takes X to the next level", "designed with you in mind", "we believe that".
+- *LLM tic phrases:* "delve into", "in today's fast-paced world", **"it's not X, it's Y"** (and "it's not just X, it's Y", "not just X — it's Y", "more than just a…"), "whether you're a … or a …", "let's dive in", "at the end of the day", "the possibilities are endless", "takes X to the next level", "designed with you in mind", "we believe that". The negation-then-reveal contrast is banned in UI copy, headings, docs, and PRs: state Y directly.
 - *CTA clichés:* "Get Started Now 🚀", "Learn More", "Discover More", "Unlock Your Potential", "Join the Revolution", "Try it Free Today". A button says exactly what happens next: "Create account", "Start 14-day trial", "Send message", "Download PDF".
 - *Hollow adjectives without a number:* "fast", "secure", "reliable", "affordable" — replace with the fact ("loads in under 200ms", "SOC 2", "99.9% uptime", "$12/month").
 - *Emoji punctuation:* ✨, 🚀, 🔥, 💡, 🎯 tacked onto headings or bullets (see "No emojis" above).
+- *Checkmark feature lists:* `✓ Unlimited projects`, `✔ Priority support` — no checkmark bullets or icon-only tick lists (see Hard bans).
 
 **What to write instead:**
 
@@ -227,22 +252,26 @@ Sloppy UIs sometimes look passable in a screenshot and break the moment they're 
 The quality of AI-generated UI is proportional to the constraints you provide.
 
 - **Establish the design system first.** Before generating pages, define `theme` / CSS variables (colours, radii, spacing scale, typography) and instruct the agent to use only those tokens.
-- **State anti-patterns explicitly.** Example constraint: *"Do not use gradients, drop shadows, or glassmorphism. Use a flat, high-contrast editorial layout with 1px hairline borders, a monochrome palette with a single #0055FF accent, and strict 8px grid spacing."*
+- **State anti-patterns explicitly.** Example constraint: *"Do not use gradients, drop shadows, glassmorphism/Liquid Glass, bento grids, pastel colours, emojis, sparkle or Lucide icons, coloured left border stripes, terminal-window mockups, checkmark bullets, spinners (use skeleton loaders), or Inter/Geist/Space Grotesk. Use a flat, high-contrast editorial layout with 1px hairline borders, a neutral palette with a single #0055FF accent, Tabler icons, IBM Plex Sans/Mono, and strict 8px grid spacing."*
 - **Separate structure from styling.** Ask for semantic HTML/JSX and state logic first; once information architecture and interactions are solid, iterate on visual polish.
 - **Provide real domain data.** Give actual examples of users' data (long titles, messy tags, realistic numbers) so the design handles reality instead of two-word placeholders.
-- **Reference real design systems.** Anchor the aesthetic to established systems — *"Follow the visual restraint and density of Linear, Stripe Dashboard, or Vercel's Geist design system"* — rather than "make it look modern and sleek".
+- **Reference real design systems (not banned looks).** Anchor the aesthetic to established systems — *"Follow the visual restraint and density of Linear or Stripe Dashboard"* — rather than "make it look modern and sleek". Do not cite Vercel/Geist as a reference: Geist fonts and the associated template look are banned here.
 - **For this repo:** point the agent at the `design/`, `accessibility/`, and `frontend/` folders of `Pattygcoding-Agent-Standards` and ask it to list which rules it applied.
 
 ## 6. Anti-slop pre-ship checklist
 
 Before shipping any AI-assisted interface:
 
-- [ ] **Visual restraint:** gradients (especially blue→purple/violet→cyan), heavy shadows, glow effects, and unnecessary cards removed; surfaces are flat with hairline borders.
-- [ ] **No emojis:** none in UI copy, titles, buttons, labels, errors, icons, alt text, commit messages, or docs.
-- [ ] **Fonts:** at most two families (UI sans + mono) from the project's font tokens; no random Google Fonts; two weights; no faux bold/italic; fallbacks defined.
+- [ ] **Visual restraint:** gradients (especially blue→purple/violet→cyan), glow effects, and unnecessary cards removed; surfaces are flat with hairline borders; **no drop shadows anywhere**; **no Liquid Glass/glassmorphism**; **no bento grids**; **no coloured left stripes**; **no terminal-window mockups**.
+- [ ] **No emojis:** none in UI copy, titles, buttons, labels, errors, icons, alt text, commit messages, or docs; **no sparkle icons**; **no checkmark bullets**.
+- [ ] **Fonts:** at most two families (UI sans + mono) from the project's font tokens; **no Inter, Geist, or Space Grotesk**; no random Google Fonts; two weights; no faux bold/italic; fallbacks defined.
+- [ ] **Palette:** no basic pastels (mint/lavender/baby blue/blush/peach/butter); neutral surfaces + one contrast-checked accent.
+- [ ] **Icons:** **no Lucide** — Tabler (or the repo's existing non-Lucide family), one family, one stroke; icon-only buttons named.
+- [ ] **Loading:** every data area uses a skeleton loader matching final layout (no page/card spinners, no "Loading…" text), `role="status"`/`aria-busy`, no layout shift.
+- [ ] **Copy pattern:** no "it's not X, it's Y" / "not just X" construction. 
 - [ ] **Colour and contrast:** all text and interactive elements pass WCAG AA contrast in every theme.
 - [ ] **Typography:** type scale from tokens, line length capped (45–75ch) for readability, `tabular-nums` applied to numbers.
-- [ ] **Iconography:** gratuitous ✨ removed; remaining icons share one family and stroke.
+- [ ] **Iconography:** no sparkles, no Lucide; remaining icons share one family and stroke.
 - [ ] **Copy:** every generic AI buzzword from the banned list replaced with clear, specific language (and routed through the English locale file — see [`../i18n/README.md`](../i18n/README.md)).
 - [ ] **Edge cases:** empty, loading, error, and text-overflow states designed and tested.
 - [ ] **Accessibility:** the whole flow can be completed with keyboard only (Tab, Enter, Space, Esc) with visible focus states.

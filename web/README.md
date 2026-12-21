@@ -37,7 +37,7 @@ Recurring front-end/back-end seams where web apps break in practice. Each is a k
 **Problem:** the app only looks finished with seeded data at a perfect network.
 
 **Rules:**
-- Every data view implements: **empty** (explanation + next action, never a blank void), **loading** (skeleton matching layout, or inline spinner for partial updates; `role="status"`), **error** (plain-language message + retry), **partial** (some items failed to load/deleted → show what exists and what failed), and **overflow** (very long text/names/URLs).
+- Every data view implements: **empty** (explanation + next action, never a blank void), **loading** (skeleton loader matching the final layout's geometry, never a spinner over content — buttons show a pending label; `role="status"`/`aria-busy`), **error** (plain-language message + retry), **partial** (some items failed to load/deleted → show what exists and what failed), and **overflow** (very long text/names/URLs).
 - Long/unbroken strings must not break layout: `overflow-wrap: anywhere` / `word-break`, truncation with access to the full value (`title`/detail), no fixed heights on text containers. Test with a 60-character German compound word, a long email, and a URL with no spaces.
 - Zero results from filters is distinct from "no data yet" — offer "Clear filters".
 - Slow connection: keep existing content visible while refreshing where possible (stale-while-revalidate), avoid blanking the page.

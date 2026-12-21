@@ -2,7 +2,7 @@
 
 Visual and interaction standards for websites and apps in this account. The goal is interfaces that look deliberate, feel fast, and work for everyone.
 
-> See also: [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md) — a checklist of the specific tells of AI-generated UI (gradients, card-itis, sparkles, five states, buzzwords) and how to prompt against them. [`tokens.md`](tokens.md) — token layers/naming, contrast pairs, z-index scale, component contracts, keyboard traps.
+> See also: [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md) — the specific tells of AI-generated UI and its **hard bans** (no bento grids, drop shadows, Liquid Glass, sparkles, pastel palettes, coloured left stripes, terminal-window mockups, checkmark bullets, emojis, Lucide icons, spinners-for-loading, Inter/Geist/Space Grotesk, "it's not X, it's Y" copy) plus five states and how to prompt against them. [`tokens.md`](tokens.md) — token layers/naming, contrast pairs, z-index scale, component contracts, keyboard traps.
 
 ## Layout and hierarchy
 
@@ -26,13 +26,18 @@ Visual and interaction standards for websites and apps in this account. The goal
 - Accent colour used sparingly for primary actions, links, focus, and key highlights — not for body text. One accent per project plus semantic status colours.
 - Meet contrast requirements (see `accessibility/`): text 4.5:1, large text/icons/UI boundaries 3:1.
 - Background imagery gets a scrim/gradient so text stays readable on the brightest and darkest areas.
-- **No default AI gradients.** The blue/purple/indigo/cyan "tech startup" gradient — on backgrounds, buttons, text, borders, or as blurred blobs — is banned. No gradient text (`background-clip: text`), no glassmorphism, no neon glow, no gradient card overlays. Flat surfaces, 1px hairline borders, solid accent fills. A gradient is allowed only as a same-hue tonal step or flat photo scrim, documented in a comment and verified in both themes. See [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md#the-gradient-trap-no-default-ai-gradients).
+- **No default AI gradients.** The blue/purple/indigo/cyan "tech startup" gradient — on backgrounds, buttons, text, borders, or as blurred blobs — is banned. No gradient text (`background-clip: text`), no glassmorphism or **Liquid Glass** (translucent/refractive glass panels, blurred glass nav bars, specular highlights), no neon glow, no gradient card overlays. Flat surfaces, 1px hairline borders, solid accent fills. A gradient is allowed only as a same-hue tonal step or flat photo scrim, documented in a comment and verified in both themes. See [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md#the-gradient-trap-no-default-ai-gradients).
+- **No drop shadows.** No `box-shadow` drop shadows (Tailwind `shadow-*`) on cards, modals, popovers, buttons, images, or sticky headers. Elevation is a 1px hairline border and/or a surface-tone step; overlays use a flat scrim, not a shadow. (`:focus-visible` rings are required and are not drop shadows.)
+- **No basic pastel colours** (mint, lavender, baby blue, blush, peach, butter, seafoam) as surfaces, card fills, badges, or buttons. Neutrals + one saturated, contrast-checked accent; light tints only for semantic status and still at AA contrast.
+- **No bento grids.** No mosaic of mixed-size tiles on landing pages, dashboards, or feature sections — use a regular grid/list with equal items.
+- **No coloured left stripes** (`border-left` accent bars) on cards, callouts, alerts, list rows, or quotes.
 
 ## Typography and font choices
 
 - **Two families max:** one UI/body sans, optionally a matching display cut, and one monospace for code, labels/eyebrows, and tabular data.
 - **Use the project's font tokens.** Never introduce a random Google Font in a component; adding a family is a design-system change and needs a reason.
-- Acceptable sans: Geist Sans, Satoshi (if licensed), IBM Plex Sans, Public Sans, Source Sans 3, Manrope, or the platform UI stack. Acceptable mono: Geist Mono, JetBrains Mono, IBM Plex Mono, or `ui-monospace`. Avoid script/handwriting, decorative serifs in body copy, condensed fonts for long text.
+- **Banned fonts: Inter, Geist (Sans/Mono), Space Grotesk** — never add, link, or leave them in `font-family` stacks. pattygcoding.com sites use **IBM Plex Sans** + **IBM Plex Mono**; replace any banned family with IBM Plex.
+- Acceptable sans: IBM Plex Sans (default), Public Sans, Source Sans 3, Manrope, Satoshi (if licensed), or the platform UI stack. Acceptable mono: IBM Plex Mono (default), JetBrains Mono, or `ui-monospace`. Avoid script/handwriting, decorative serifs in body copy, condensed fonts for long text.
 - **Two weights** (400 body, 500/600 emphasis). No weight 300 for body, no faux bold/italic, uppercase only for short labels with letter-spacing.
 - **Type scale:** 4–6 token sizes, body ≥ 16px, line-height 1.5–1.7 body / 1.15–1.35 headings.
 - **Measure:** long copy capped at 45–75 characters (65ch). **Tabular numbers** for prices, metrics, timestamps, and tables.
@@ -43,8 +48,10 @@ Visual and interaction standards for websites and apps in this account. The goal
 - Reuse existing primitives (buttons, links, inputs, cards, tabs, modals). Don't restyle a button per page.
 - Buttons: clear labels (verb + object), one primary style per view, visible hover/active/disabled/focus states. Min height 44px on touch targets.
 - Inputs: visible labels, consistent heights and radii, error text under the field, helper text where format matters.
-- Cards: consistent padding, radius, and border/shadow token; whole-card links only when there is one destination.
-- Loading: skeletons for content-shaped areas, inline spinners for actions; never a full-page spinner for a partial update. Use `role="status"` for announcements.
+- Cards: consistent padding, radius, and 1px hairline border token; **no drop shadows**; whole-card links only when there is one destination.
+- **Loading: skeleton loaders only.** Every data-loading area (page, card, table, list, chart) shows a skeleton matching the final layout's geometry and reserved height until content arrives — no page spinner, no card/table spinner, no "Loading…" text. Skeletons are flat neutral blocks (opacity pulse allowed, no gradient shimmer, respects `prefers-reduced-motion`), announced with `role="status"`/`aria-busy`. Submit buttons show a disabled pending label, not a spinner over the data view.
+- **No terminal-window mockups** (fake window dots/title bars/prompt boxes) as decorative UI.
+- **No checkmark bullets** — feature/perk lists use plain bullets or lines, not ✓ tick columns; check icons only as real status indicators beside text.
 - Empty states: explain what would appear and give a next action.
 - Errors: human-readable message plus retry; never raw error codes.
 - Success/feedback: toast or inline confirmation that does not steal focus and is announced to assistive tech.
@@ -59,7 +66,8 @@ Visual and interaction standards for websites and apps in this account. The goal
 
 ## Iconography and imagery
 
-- One icon family per project (e.g. Feather `react-icons/fi` plus brand `fa` icons). Decorative icons `aria-hidden="true"`; icon-only buttons get accessible names.
+- **No Lucide icons** (`lucide-react`, `lucide`, Lucide-derived sets). Prefer **Tabler Icons** (`@tabler/icons-react`) for new work, or keep the repo's existing non-Lucide family (e.g. Feather `react-icons/fi`, brand `react-icons/fa`). One icon family per project, one stroke weight. Decorative icons `aria-hidden="true"`; icon-only buttons get accessible names.
+- **No sparkle icons** (✨, sparkles/magic-wand glyphs or SVGs) — not even on AI-generation controls; use a plain verb label and a normal icon from the family if needed.
 - **No emojis anywhere in the interface** — copy, headings, buttons, labels, toasts, errors, alt text, empty states, docs, commit messages. Use the icon set, not pictographs. (See [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md#no-emojis-in-the-interface).)
 - Use SVG for logos/icons where possible; `alt` text is meaningful or empty for decorative images. Compress photos; use modern formats; set dimensions to avoid layout shift.
 - Consistent icon size and stroke relative to text.
@@ -84,9 +92,11 @@ Visual and interaction standards for websites and apps in this account. The goal
 ## Checklist for a UI change
 
 - [ ] Uses design tokens and existing components; no new hardcoded colours/spacing.
-- [ ] No blue/purple/violet/cyan AI gradients, gradient text, glassmorphism, or glow effects.
-- [ ] No emojis in copy, headings, buttons, labels, errors, alt text, or docs.
-- [ ] Fonts come from the project's font tokens (max two families, two weights); no random web font added.
+- [ ] No blue/purple/violet/cyan AI gradients, gradient text, glassmorphism/Liquid Glass, glow effects, **drop shadows, bento grids, coloured left stripes, terminal-window mockups, or basic pastel palettes**.
+- [ ] No emojis, **sparkle icons, checkmark bullets, or Lucide icons** in copy, headings, buttons, labels, errors, alt text, docs, or components (Tabler or the repo's existing non-Lucide family only).
+- [ ] Fonts come from the project's font tokens (max two families, two weights); **no Inter, Geist, or Space Grotesk**; no random web font added.
+- [ ] Every loading area uses a **skeleton loader** matching the final layout — no spinners over data views, no "Loading…" text.
+- [ ] Copy has no "it's not X, it's Y" / "not just X" constructions.
 - [ ] Responsive at 320/768/1024/1440; no overflow; touch targets ≥ 44px.
 - [ ] Light and dark themes verified.
 - [ ] Loading, empty, error, and success states designed.

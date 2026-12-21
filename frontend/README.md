@@ -22,7 +22,7 @@ Conventions for the React + TypeScript single-page apps (Vite, React Router) in 
 
 ## UI states and resilience
 
-- Design all states: loading (skeleton or spinner with `role="status"`), empty (explain and offer a next action), error (message + retry), partial, success.
+- Design all states: **loading = skeleton loader** matching the final layout's geometry (`role="status"` / `aria-busy`; no page/card spinners or "Loading…" text — see `design/avoiding-ai-ui-slop.md`), empty (explain and offer a next action), error (message + retry), partial, success.
 - Errors are shown to the user in plain language with a retry path; log details to the console only in development.
 - Forms: disable submit while pending, prevent double submit, show field errors next to fields and a summary on submit, preserve user input on failure.
 - Boundary: an error boundary around route content so one broken page doesn't blank the app.
