@@ -142,6 +142,7 @@ Recommended gaps to consider for Takeoff and other paid apps:
 
 ## Anti-patterns
 
+- Unlicensed/random web images or stock photos: prefer generating your own (AI tool with commercial terms) or building SVG/diagram assets over sourcing real photos (`ip-and-copyright-safety.md`).
 - Fake or placeholder testimonials/reviews/logos/counts ("trusted by 10,000", "★★★★★ from real users") — banned in shipped UI and emails; remove the section instead.
 - "SOC 2 compliant", "GDPR compliant", "bank-level encryption" without the report/implementation behind it.
 

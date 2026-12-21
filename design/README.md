@@ -77,7 +77,8 @@ Visual and interaction standards for websites and apps in this account. The goal
 - **No fake reviews or social proof** — no invented testimonials, ratings, review counts, customer logos, "trusted by N" numbers, awards, or press quotes, even as placeholders/demo content in shipped UI. Real, permissioned, traceable quotes and numbers only; otherwise omit the section (`../legal/README.md#reviews-testimonials-and-social-proof`).
 - **No emojis anywhere in the interface** — copy, headings, buttons, labels, toasts, errors, alt text, empty states, docs, commit messages. Use the icon set, not pictographs. (See [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md#no-emojis-in-the-interface).)
 - Use SVG for logos/icons where possible; `alt` text is meaningful or empty for decorative images. Compress photos; use modern formats; set dimensions to avoid layout shift.
-- **Every image needs provenance:** only self-made, commissioned, CC0/public-domain, or paid-licensed assets — never from Google Images/Pinterest/social posts/other sites, no watermarked stock, no viral clips or movie/game stills. Record source + licence in `assets/CREDITS.md` and keep the credits page current (`../legal/ip-and-copyright-safety.md`). No hotlinked remote images or unlicensed fonts (`legal/ip-and-copyright-safety.md`, `design/README.md` typography).
+- **Prefer generated or self-made images.** Default to AI-generated images (commercially licensed tool) or hand-built SVG/CSS/diagrams/charts over sourcing real photos — zero third-party copyright to clear and it avoids stock-crawler and viral-clip claims. Prompt rules: no copyrighted characters/franchises/logos, no named living artists' styles, no imitation of specific stock photos or real people, and never present a generated face as a real customer/employee/testimonial. Keep the tool + prompt + date in the provenance entry.
+- **Every image needs provenance:** generated/self-made (preferred), commissioned, CC0/public-domain, or paid-licensed assets — never from Google Images/Pinterest/social posts/other sites, no watermarked stock, no viral clips or movie/game stills. Record source + licence in `assets/CREDITS.md` and keep the credits page current (`../legal/ip-and-copyright-safety.md`). No hotlinked remote images or unlicensed fonts.
 - Consistent icon size and stroke relative to text.
 
 ## Content design
@@ -105,6 +106,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 - [ ] One radius family; no capsule pills on buttons/inputs/cards/tags; no stat banners or filler metrics; no tiny all-caps banners; one clear focal point per view.
 - [ ] No emojis, **sparkle icons, checkmark bullets, or Lucide icons** in copy, headings, buttons, labels, errors, alt text, docs, or components — **Tabler icons preferred**, one family only.
 - [ ] No fake reviews/testimonials/ratings/logos/customer counts; every piece of social proof is real, permissioned, traceable, and current.
+- [ ] Images are generated/self-made where possible (AI with commercial licence or hand-built SVG/charts); real photos only when properly licensed/CC0 and recorded in credits; no AI faces presented as real customers/staff.
 - [ ] Fonts come from the project's font tokens (max two families, two weights); **no Inter, Geist, or Space Grotesk**; no random web font added.
 - [ ] Every loading area uses a **skeleton loader** matching the final layout — no spinners over data views, no "Loading…" text.
 - [ ] Copy has no "it's not X, it's Y" / "not just X" constructions.
