@@ -119,6 +119,15 @@ Things the AI should consider when a front page/landing hero needs a signature m
 - **Performance:** limit dots (e.g. ≤ ~4–8k cells at desktop, fewer at mobile; cap DPR 1–2 on the canvas), cap texture size (source photo downsampled before dithering), rAF only in view, throttle to scroll progress (not per-wheel-event), cleanup on route change, hero ≤ ~2 MB, mobile path can be static or a shorter/lower-density burst; measure frame time on a mid-range phone.
 - **Content honesty:** dither a real product photo or licensed/generated image; no watermarked stock (legal/ip-and-copyright-safety.md); no text content rendered only as dots.
 
+## Sources of 3D / motion templates and inspiration
+
+- **[MotionSites.ai — Templates](https://motionsites.ai/templates)** — an "AI-ready" library of premium web-design templates and prompts (3D/scroll/motion heroes, portfolios, agency and product pages), made for AI builders like Lovable, Bolt, and GitHub workflows: background galleries, 3D/parallax heros, glowing/particle sections, portfolio and SaaS landers. **Use it as the source of 3D templates/inspiration and prompt starters** when a front page needs a hero concept: pick one template's structure/motion idea, read its prompt, and adapt it to the product's real content.
+  - **License/terms check first:** templates and prompts are the vendor's IP — some are free with attribution, many are paid/unlimited plans. Check the template's licence before using its code/assets/prompt; don't copy a paid template's assets or verbatim markup without the plan that allows it; record source + licence + date in `assets/CREDITS.md`/the project notes (`../legal/ip-and-copyright-safety.md`).
+  - **Adapt, don't paste blindly:** their demos use stock/demo images and copy (often gradients/glows/pastels/stat banners) — the UI hard bans in [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md) §0 still apply: no purple-blue gradients, no glassmorphism, no pastel washes, no fake reviews/stats, fonts from our tokens (IBM Plex), Tabler icons, real product visuals with provenance. Use the template's **motion/interaction structure** with our palette, typography, copy, and licensed/generated assets.
+  - **Vet the output like any generated code:** the template prompt produces code — read it, remove unused 3D libraries/scroll scripts, keep only the effect actually chosen (one per page), verify reduced-motion/keyboard/LCP/mobile budgets from this doc, and check no hotlinked demo CDN images/fonts (`../configs/ci-policy-check.sh` check #9).
+  - Pair it with this doc's effect guardrails (static first frame, no scroll-jacking, reduced-motion static fallback, kill switch, ≤2 MB hero, one focal point).
+- **Other good sources:** Codrops (demo/tutorial code, check licence per demo), Three.js/React Three Fiber examples and `drei` helpers (MIT, for structure), Aceternity UI / Magic UI component snippets (MIT — check per component; their demos lean on the slop palette, keep only the interaction), Rive/Lottie for vector motion (licensed assets), shadertoy patterns (port as inspiration, rewrite shader), and `design/README.md`'s reference systems for the non-motion layout.
+
 ## Shared engineering rules for any scroll effect
 
 - **Use scroll-driven CSS/native scroll (`position: sticky`, `scroll-timeline` where supported) before JS wheel handlers.** Never `preventDefault()` on wheel/touchmove to "drive" an effect; no scroll speed hijacking, no scroll snap trapping users inside a pinned section, no layout shift while pinning.
@@ -153,6 +162,8 @@ Things the AI should consider when a front page/landing hero needs a signature m
 - Adding the effect behind a heavy animation library and forgetting to test Safari/iOS (the mobile default) and low-end Android.
 
 ## Checklist
+
+- [ ] Template/source choice recorded (e.g. MotionSites.ai template URL, licence/plan, date) in `assets/CREDITS.md`/project notes; no paid-template assets or verbatim markup used without the matching licence; demo stock images/copy/fonts not shipped; hotlinked demo media stripped; slop palette/patterns from the demo removed.
 
 - [ ] Page has one focal story/CTA first; effect supports it; only one signature effect on the page; app pages untouched.
 - [ ] Effect choice matches the story: exploded-video assembly (parts → product), before/after divider (honest comparison), liquid distortion (brand/photo-led), or none.
