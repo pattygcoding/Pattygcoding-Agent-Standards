@@ -225,6 +225,46 @@
       "enforcement": "test",
       "doc": "design/landing-effects.md",
       "check": "Lighthouse mobile filmstrip + bundle/video size check + cleanup test"
+    },
+    {
+      "id": "UI-29",
+      "rule": "Pointer-reactive hero effects (venom button tendrils, pointer parallax): decorative layers aria-hidden + pointer-events:none, must not move/cover/block the CTA or layout; touch has a plain CTA, keyboard :focus-visible normal; reduced-motion static; rAF coalesced/paused off-screen.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "design/landing-effects.md",
+      "check": "click target hit-test + reduced-motion/touch tests"
+    },
+    {
+      "id": "UI-30",
+      "rule": "Spiral gallery: items are real links in logical DOM order, keyboard focusable with visible ring; focus pauses rotation + brings item front; plain grid/list fallback for reduced-motion/no-JS; collapses to stack/carousel at narrow widths with >=44px targets and no text overlap.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "design/landing-effects.md",
+      "check": "keyboard/focus test + 320px/fallback screenshots"
+    },
+    {
+      "id": "UI-31",
+      "rule": "Image accordion: hover AND focus/click/tap expand panels (no hover-only); each panel is a real link/button with full-image click target; fixed height/aspect-ratio avoids CLS; label contrast 4.5:1 or solid scrim; collapses on mobile; images licensed/credited.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "design/landing-effects.md",
+      "check": "keyboard/touch tests + contrast + CLS"
+    },
+    {
+      "id": "UI-32",
+      "rule": "3D parallax hero: transform-only layered (or depth-map WebGL w/ static+reduced-motion fallbacks); amplitude small (<=10px / <=3-4deg); text/CTA stay fixed on solid surface; real <img> with alt preserved; no pointer on mobile (scroll/static); reduced-motion static; hero preloads only used variants; pause off-screen.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "design/landing-effects.md",
+      "check": "reduced-motion + overflow/alt tests + LCP budget"
+    },
+    {
+      "id": "UI-33",
+      "rule": "Dither explosion: real image stays as <img> (alt) + decorative aria-hidden canvas; static dithered poster; in-flow (no pin); dot count capped, DPR capped, rAF in-view only, cleanup on route change; no flashing >3/s; text/CTA on solid surface; plain image fallback if canvas/JS fails.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "design/landing-effects.md",
+      "check": "fallback/reduced-motion test + frame-time on throttled mobile"
     }
   ]
 }
