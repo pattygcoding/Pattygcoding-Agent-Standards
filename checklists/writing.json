@@ -1,0 +1,70 @@
+{
+  "category": "writing",
+  "version": 1,
+  "entries": [
+    {
+      "id": "WRITE-01",
+      "rule": "Plain, specific, short, active voice, sentence case, US English; every claim has a name/number/command.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "writing/README.md",
+      "check": "read aloud + cut-10% pass"
+    },
+    {
+      "id": "WRITE-02",
+      "rule": "No banned buzzwords (delve, leverage, seamless, robust, elevate, supercharge, streamline, comprehensive filler, etc.).",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "writing/README.md",
+      "check": "banned-list grep in markdown/locale"
+    },
+    {
+      "id": "WRITE-03",
+      "rule": "No AI sentence patterns: \"it's not X, it's Y\", \"not just X\", \"whether you're a ... or a ...\", rhetorical question openers.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "writing/README.md",
+      "check": "banned-pattern grep"
+    },
+    {
+      "id": "WRITE-04",
+      "rule": "No emojis, no exclamation marks, restrained em dashes.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "writing/README.md",
+      "check": "grep"
+    },
+    {
+      "id": "WRITE-05",
+      "rule": "UI copy in the repo's English locale file (en.json or en_us.json, never both); no hardcoded English strings in components; new keys under right group; never rename existing keys.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "i18n/README.md",
+      "check": "component review + locale tests"
+    },
+    {
+      "id": "WRITE-06",
+      "rule": "Buttons verb + object; errors say what happened + what to do (with request id); empty states explain + one action.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "writing/README.md#ui-copy",
+      "check": "UI copy review"
+    },
+    {
+      "id": "WRITE-07",
+      "rule": "Commit subject imperative <=72 chars with conventional prefix; body explains why; PR has what/why/how verified.",
+      "severity": "should",
+      "enforcement": "review",
+      "doc": "writing/README.md#commit-messages",
+      "check": "git log/PR review"
+    },
+    {
+      "id": "WRITE-08",
+      "rule": "Comments/docstrings explain why not what; no narrating/stale/TODO comments without an issue.",
+      "severity": "should",
+      "enforcement": "review",
+      "doc": "docs/README.md",
+      "check": "diff review"
+    }
+  ]
+}

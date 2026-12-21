@@ -1,0 +1,38 @@
+{
+  "category": "testing",
+  "version": 1,
+  "entries": [
+    {
+      "id": "TEST-01",
+      "rule": "Bug fix has a reproducing test (fails before, passes after) or a stated reason why not; new behaviour has tests.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "testing/README.md",
+      "check": "CI diff"
+    },
+    {
+      "id": "TEST-02",
+      "rule": "No weakened assertions, .skip/.only, regenerated snapshots without review; tests assert real outcomes.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "ai/pitfalls.md",
+      "check": "grep skip/only + review"
+    },
+    {
+      "id": "TEST-03",
+      "rule": "Tests deterministic: frozen time/random, seeded fixtures, no network/DB dependence outside integration suites.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "testing/README.md",
+      "check": "rerun/flake check"
+    },
+    {
+      "id": "TEST-04",
+      "rule": "E2E/browser tests on every user flow + a11y (axe) + second-user/cross-tenant + payments in sandbox.",
+      "severity": "should",
+      "enforcement": "test",
+      "doc": "testing/browser-e2e.md",
+      "check": "e2e suite"
+    }
+  ]
+}

@@ -63,6 +63,10 @@ Visual and interaction standards for websites and apps in this account. The goal
 - Success/feedback: toast or inline confirmation that does not steal focus and is announced to assistive tech.
 - Modals/drawers: clear title, close button, Escape to close, focus trapped, backdrop click closes unless destructive.
 
+## Destructive actions and undo
+
+- **Undo toast rule:** deleting/archiving/moving content is reversible (soft delete or deferred hard delete) and shows a toast with an **Undo** action for ~8–10 seconds — instead of a blocking "Are you sure?" dialog. Confirm modals only for irreversible or high-blast-radius actions (account deletion, cancelling a paid subscription). Toast copy is past tense + "Undo" ("Estimate deleted · Undo"), `role="status"`/`aria-live="polite"`, keyboard-reachable button, timer pauses on hover/focus, server undo idempotent. No fake undo if the action can't be reversed. (Rule `UI-22` in [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md#destructive-actions-offer-undo-not-just-a-confirm-dialog).)
+
 ## Motion
 
 - Motion is functional: show cause/effect (expand, load, transition), not decoration for its own sake.
@@ -113,6 +117,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 - [ ] Responsive at 320/768/1024/1440; no overflow; touch targets ≥ 44px.
 - [ ] Light and dark themes verified.
 - [ ] Loading, empty, error, and success states designed.
+- [ ] Destructive actions are reversible with an Undo toast (or a confirm dialog only when truly irreversible).
 - [ ] Hover/focus/active/disabled states present.
 - [ ] Motion respects reduced-motion preference.
 - [ ] Copy goes through i18n keys; matches voice and contains no banned buzzwords.

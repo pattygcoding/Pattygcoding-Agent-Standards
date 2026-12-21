@@ -1,0 +1,70 @@
+{
+  "category": "ai",
+  "version": 1,
+  "entries": [
+    {
+      "id": "AI-01",
+      "rule": "No vibe coding: read code first, plan for non-trivial work, small verified steps, read every line kept, verify APIs/packages against installed versions.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "ai/proper-practice.md",
+      "check": "diff review + plan in PR"
+    },
+    {
+      "id": "AI-02",
+      "rule": "Self-review the diff against the relevant checklists (file:line FAIL items) and run the red-team pass before claiming done.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "ai/meta-prompting.md",
+      "check": "PR/answer includes cited rules + evidence"
+    },
+    {
+      "id": "AI-03",
+      "rule": "Rule precedence applied (user ask > repo AGENTS/adapter > AI Rules folder > defaults); conflicts flagged, stale docs fixed.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "ai/meta-prompting.md",
+      "check": "conflict notes in PR/answer"
+    },
+    {
+      "id": "AI-04",
+      "rule": "LLM features: prompts as versioned code, eval fixtures before/after, Zod/schema validation of output, deterministic math off-model, injection-resistant prompts.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "ai/llm-features.md",
+      "check": "eval fixtures + schema tests"
+    },
+    {
+      "id": "AI-05",
+      "rule": "LLM/expensive calls: timeouts, per-user quotas, concurrency caps, spend ceiling, pinned model recorded; kill switch for expensive features.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "ai/llm-features.md",
+      "check": "quota/limit tests"
+    },
+    {
+      "id": "AI-06",
+      "rule": "No silent fallbacks/swallowed errors; no test weakening; no hallucinated packages/flags; no over-engineering/duplicate helpers/scope creep.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "ai/pitfalls.md",
+      "check": "diff review"
+    },
+    {
+      "id": "AI-07",
+      "rule": "Agent loops have hard caps, stop conditions, one hypothesis per attempt, frozen fixtures; failures reported honestly with what wasn't run.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "ai/agent-loops.md",
+      "check": "loop logs/report"
+    },
+    {
+      "id": "AI-08",
+      "rule": "Learnings written back: one imperative rule + why in the right folder (dedupe checked, cross-links updated); Hermes SOUL block synced via configs/hermes-standing-rules.md + scripts/apply-hermes-rules.sh; skill updated.",
+      "severity": "should",
+      "enforcement": "review",
+      "doc": "ai/meta-prompting.md",
+      "check": "repo/skill diff"
+    }
+  ]
+}

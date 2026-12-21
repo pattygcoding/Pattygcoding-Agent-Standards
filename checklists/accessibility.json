@@ -1,0 +1,54 @@
+{
+  "category": "accessibility",
+  "version": 1,
+  "entries": [
+    {
+      "id": "A11Y-01",
+      "rule": "Keyboard: every flow completable with Tab/Enter/Space/Esc; visible :focus-visible ring (never bare outline:none); no keyboard traps; focus trap+Escape+restore in modals.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "accessibility/README.md",
+      "check": "keyboard-only test"
+    },
+    {
+      "id": "A11Y-02",
+      "rule": "Names/roles/values: accessible name on icon-only buttons; labels for inputs; aria-live for async status; aria-hidden on decorative icons.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "accessibility/README.md",
+      "check": "axe + screen reader pass"
+    },
+    {
+      "id": "A11Y-03",
+      "rule": "Contrast 4.5:1 text / 3:1 large text + UI boundaries in light and dark themes.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "accessibility/README.md",
+      "check": "contrast audit/tokens test"
+    },
+    {
+      "id": "A11Y-04",
+      "rule": "Touch targets >= 44x44; no pinch-zoom disabled; text scales with OS settings (no fixed-height text containers).",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "accessibility/README.md",
+      "check": "mobile review at 200% text"
+    },
+    {
+      "id": "A11Y-05",
+      "rule": "prefers-reduced-motion honoured; no autoplay video with sound; no scroll-jacking.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "accessibility/README.md",
+      "check": "motion review"
+    },
+    {
+      "id": "A11Y-06",
+      "rule": "Page has lang attribute; one h1; logical heading order; page title per route; alt text meaningful or empty for decorative.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "accessibility/README.md",
+      "check": "axe + review"
+    }
+  ]
+}

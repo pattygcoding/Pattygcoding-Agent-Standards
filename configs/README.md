@@ -10,8 +10,10 @@ Starter files to copy into a repo so the rules are enforced by tooling rather th
 | [`SECURITY.md.template`](SECURITY.md.template) | repo root as `SECURITY.md` | Vulnerability disclosure policy shown on the Security tab |
 | [`dependabot.yml`](dependabot.yml) | `.github/dependabot.yml` | Weekly dependency/Actions updates with triage policy in comments |
 | [`oxlint.snippet.json`](oxlint.snippet.json) | merge into `.oxlintrc.json` | Deny `console.log`, raw `any`, `debugger`, `eval`, etc. |
+| [`../checklists/`](../checklists/README.md) | read by agents/scripts | Machine-readable rule IDs (UI-xx, SEC-xx, …), severity, enforcement, how-to-check; validated by `scripts/audit-ai-rules.py` |
+| [`../evals/`](../evals/README.md) | run manually / on rule or model changes | Trap-prompt fixtures + must/should checks to test the rules system itself |
 | [`hermes-standing-rules.md`](hermes-standing-rules.md) | injected into `~/.hermes/SOUL.md` by `scripts/apply-hermes-rules.sh` | Always-on Hermes AI Rules block (UI hard bans, no vibe coding, assets/legal, writing voice, security/RLS/rate limits, Paddle/mobile pointers); kept in sync by a 6h Hermes cron watchdog |
-| [`ci-policy-check.sh`](ci-policy-check.sh) | `scripts/ci-policy-check.sh`, called from CI | Fails on secrets, `console.log`, `.skip`/`.only`, raw hex colours in components, default AI gradients, large committed assets, AI-writing tells in markdown, Lucide imports, Inter/Geist/Space Grotesk font refs, ✨ sparkle glyphs, hotlinked remote media (`legal/ip-and-copyright-safety.md`), and SQL migrations that create tables without enabling RLS |
+| [`ci-policy-check.sh`](ci-policy-check.sh) | `scripts/ci-policy-check.sh`, called from CI | Fails on secrets, `console.log`, `.skip`/`.only`, raw hex colours in components, default AI gradients, large committed assets, AI-writing tells in markdown, Lucide imports, Inter/Geist/Space Grotesk font refs, ✨ sparkle glyphs, hotlinked remote media (`legal/ip-and-copyright-safety.md`), SQL migrations creating tables without RLS, drop-shadow classes/box-shadow (UI-04), `border-left` accent stripes (UI-07), and font files with no nearby licence (LEGAL-05) |
 
 ## Usage notes
 

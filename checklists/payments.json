@@ -1,0 +1,70 @@
+{
+  "category": "payments",
+  "version": 1,
+  "entries": [
+    {
+      "id": "PAY-01",
+      "rule": "Server-owned validated/cached price catalog from Paddle; currency-aware minor-unit conversion; no hardcoded prices; 503 + retry state on outage.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "payments/paddle.md",
+      "check": "catalog tests"
+    },
+    {
+      "id": "PAY-02",
+      "rule": "Checkout created server-side (auth + duplicate-submit guard + block if live subscription + server-built items + signed custom_data); client only opens overlay with token.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "payments/paddle.md",
+      "check": "create-checkout tests"
+    },
+    {
+      "id": "PAY-03",
+      "rule": "Webhook: raw body, Paddle /ips allowlist (cached, normalized), SDK signature verify, user resolved by subscription link or verified signature, unhandled types ack 200, DB failure 5xx.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "payments/paddle.md",
+      "check": "webhook tests"
+    },
+    {
+      "id": "PAY-04",
+      "rule": "Entitlements/credits only from verified subscription state; transaction.completed -> receipt only; duplicate/stale/conflict events ignored; scheduled downgrades deferred.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "payments/paddle.md",
+      "check": "duplicate/stale/conflict tests"
+    },
+    {
+      "id": "PAY-05",
+      "rule": "Upgrade prorated_immediately + onPaymentFailure prevent_change; downgrade schedule recorded first + do_not_bill; rollback local state on Paddle failure; restore paid plan before upgrade from scheduled downgrade.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "payments/paddle.md",
+      "check": "plan-change tests"
+    },
+    {
+      "id": "PAY-06",
+      "rule": "Seats as separate price quantity + policy + org seat sync; cancel at period end + email; restore; portal URL from Paddle managementUrls; redeem-code duplicate guard.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "payments/paddle.md",
+      "check": "billing route tests"
+    },
+    {
+      "id": "PAY-07",
+      "rule": "Receipts from transaction.completed with invoice/PDF URL and correct minor-unit amounts; low-credit alert sent once per threshold; no secrets/PII in logs.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "payments/paddle.md",
+      "check": "email + webhook tests"
+    },
+    {
+      "id": "PAY-08",
+      "rule": "Mock/admin billing routes require auth+admin and are disabled in production.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "payments/paddle.md",
+      "check": "route guard tests"
+    }
+  ]
+}

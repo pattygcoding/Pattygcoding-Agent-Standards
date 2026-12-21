@@ -37,7 +37,7 @@ If two AI Rules docs conflict (e.g. an older line contradicts a newer hard ban),
 1. **Frame** — restate the task as: goal, audience, constraints, files in scope, out of scope, definition of done. Route it through the root README table and read the matching docs *before* generating (`ai/proper-practice.md` §1).
 2. **Plan** — for anything > ~1 file or ~50 lines: list files to touch, approach, rules that apply (name them with paths), tests to add, risks. Review the plan; only then generate.
 3. **Generate small** — one step, smallest change, existing patterns/helpers/tokens first.
-4. **Self-critique before declaring done** — run the "Self-review prompt" below against your own diff; fix and repeat until clean. Do not ask the user to catch violations your rules already list.
+4. **Self-critique before declaring done** — run the "Self-review prompt" below against your own diff using the matching `checklists/*.json` rule IDs; fix and repeat until clean. Do not ask the user to catch violations your rules already list.
 5. **Adversarial pass** — run the "Red-team prompt" (edge cases, abuse, duplicates, accessibility, mobile, themes, tests that would fail if broken).
 6. **Verify** — typecheck/lint/tests/build + live check; paste/state evidence; list anything not run.
 7. **Capture** — if you learned a reusable preference/rule, write it back: skill (`skill_manage`) + AI Rules folder (one imperative rule + why) + cross-link. If Hermes's SOUL block needs updating, edit `configs/hermes-standing-rules.md` and run `scripts/apply-hermes-rules.sh`.
@@ -55,7 +55,9 @@ If two AI Rules docs conflict (e.g. an older line contradicts a newer hard ban),
 > Goal: <concrete outcome>. Read the AI Rules routing table and the docs for `<task type>`; list the files you will touch, the rules that apply (with paths), tests to add, and risks — then stop and show the plan. Constraints: <stack, package manager, files in scope, no new deps, no refactors outside scope, follow existing tokens/patterns>. Done means: <checks + live verification>.
 
 **Self-review prompt (agent reviews its own diff, no edits yet):**
-> Review this diff against the AI Rules. For each item in the relevant checklists (`design/avoiding-ai-ui-slop.md` §0 + §6, `writing/README.md`, `ai/proper-practice.md` red flags, `security/pitfalls.md`, `security/double-execution.md`, `database/row-level-security.md`, `payments/paddle.md`, `legal/ip-and-copyright-safety.md`), say PASS or FAIL with `file:line` and the exact fix. List rules you *did not* satisfy and can't fix. Do not change code yet.
+> Review this diff against the AI Rules. Load the matching `checklists/*.json` files (e.g. `design.json`, `security.json`, `database.json`, `legal.json`, `payments.json`, `ai.json`, `writing.json`) and go entry by entry: say PASS or FAIL per rule ID (`UI-04`, `SEC-02`, …) with `file:line` and the exact fix. List rules you *did not* satisfy and can't fix. Do not change code yet.
+
+**Rule-ID citation:** name the IDs you applied in the PR/answer (e.g. "applied UI-01..UI-21, WRITE-02..05, SEC-07"). Check that your work also passes the trap fixtures in `../evals/` if the change touches a covered area.
 
 **Fix prompt:**
 > Fix only the FAIL items above, smallest diff per item. After each fix, re-run the check that proves it. Don't touch unrelated lines. Report: what changed, what was verified (command + result), what remains.

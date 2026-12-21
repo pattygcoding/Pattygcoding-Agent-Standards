@@ -1,0 +1,78 @@
+{
+  "category": "database",
+  "version": 1,
+  "entries": [
+    {
+      "id": "DB-01",
+      "rule": "Every schema change is a committed migration; forward-only, rollback tested for destructive changes; expand/contract deploy order.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "database/README.md",
+      "check": "diff includes migration + test"
+    },
+    {
+      "id": "DB-02",
+      "rule": "Every new Postgres/Supabase table enables RLS + grants + policies in the same migration (default deny).",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "database/row-level-security.md",
+      "check": "CI check #10 + migration review"
+    },
+    {
+      "id": "DB-03",
+      "rule": "Policies per command with USING (rows) and WITH CHECK (new values); (select auth.uid()); app_metadata/server claims only, never user_metadata or body ids.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "database/row-level-security.md",
+      "check": "policy audit + user A/B tests"
+    },
+    {
+      "id": "DB-04",
+      "rule": "Child tables, views (security_invoker), functions/RPCs (pinned search_path), Storage buckets, Realtime publications each have their own access rules.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "database/row-level-security.md",
+      "check": "per-surface access tests"
+    },
+    {
+      "id": "DB-05",
+      "rule": "service_role/owner bypass RLS: server paths using them still enforce ownership in SQL; service key server-only.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "database/row-level-security.md",
+      "check": "route authz tests + bundle scan"
+    },
+    {
+      "id": "DB-06",
+      "rule": "RLS tests as anon, user A, user B, missing claim and owner path prove cross-user reads/writes/moves/upserts fail (and would fail without RLS).",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "database/row-level-security.md",
+      "check": "test suite"
+    },
+    {
+      "id": "DB-07",
+      "rule": "Parameterized queries only; pagination + LIMIT on public queries; indexes on filter/join/policy columns; EXPLAIN checked for new hot queries.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "database/performance.md",
+      "check": "query review + EXPLAIN"
+    },
+    {
+      "id": "DB-08",
+      "rule": "Money stored/computed in integer minor units; timestamps UTC; date-only as YYYY-MM-DD; timezone-aware formatting at the edge.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "database/README.md",
+      "check": "schema + formatter tests"
+    },
+    {
+      "id": "DB-09",
+      "rule": "Multi-step writes in transactions; conditional atomic updates/unique constraints for one-time claims; pool/statement/lock timeouts set.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "database/README.md",
+      "check": "concurrency tests"
+    }
+  ]
+}

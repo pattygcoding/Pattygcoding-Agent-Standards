@@ -1,0 +1,38 @@
+{
+  "category": "git-and-ci",
+  "version": 1,
+  "entries": [
+    {
+      "id": "GIT-01",
+      "rule": "Conventional commit subject <=72 chars, imperative, no period; body explains why; small scoped reversible commits.",
+      "severity": "should",
+      "enforcement": "review",
+      "doc": "git-and-ci/README.md",
+      "check": "git log review"
+    },
+    {
+      "id": "GIT-02",
+      "rule": "CI runs typecheck, lint, tests, build, and scripts/ci-policy-check.sh; green before merge; no stacking on red main.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "git-and-ci/README.md",
+      "check": "CI config review"
+    },
+    {
+      "id": "GIT-03",
+      "rule": "No secrets in repo/history; .env ignored; dependabot + SECURITY.md present; branch protection on main where available.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "git-and-ci/README.md",
+      "check": "repo settings + scan"
+    },
+    {
+      "id": "GIT-04",
+      "rule": "Deploys verify the live result (new asset/title served) after pushing; rollback path known.",
+      "severity": "must",
+      "enforcement": "manual",
+      "doc": "ops/README.md",
+      "check": "post-deploy check"
+    }
+  ]
+}

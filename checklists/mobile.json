@@ -1,0 +1,62 @@
+{
+  "category": "mobile",
+  "version": 1,
+  "entries": [
+    {
+      "id": "MOB-01",
+      "rule": "iOS first (Swift/SwiftUI, HIG) and Android (Kotlin/Compose, Material 3) follow the platform's design language.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "mobile/README.md",
+      "check": "platform review"
+    },
+    {
+      "id": "MOB-02",
+      "rule": "Tokens/secrets in Keychain (iOS) or Keystore/EncryptedSharedPreferences (Android); never UserDefaults/plain SharedPreferences; ATS/network security config not weakened.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "mobile/ios.md",
+      "check": "storage + config review"
+    },
+    {
+      "id": "MOB-03",
+      "rule": "StoreKit 2 / Play Billing server-side verification + App Store Server Notifications / RTDN; restore purchases; one active subscription; server is source of truth.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "mobile/ios.md",
+      "check": "billing flow tests"
+    },
+    {
+      "id": "MOB-04",
+      "rule": "Privacy manifest (iOS) + ATT + Play Data Safety + account deletion + required usage strings; no tracking without consent.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "mobile/ios.md",
+      "check": "store listing + manifest review"
+    },
+    {
+      "id": "MOB-05",
+      "rule": "VoiceOver/TalkBack + Dynamic Type/font scale 200% + edge-to-edge/insets + predictive back + 44/48dp touch targets.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "mobile/ios.md",
+      "check": "device/emulator accessibility pass"
+    },
+    {
+      "id": "MOB-06",
+      "rule": "Whole-number build numbers bump per upload; signing/keystore secrets never committed; CI upload to internal track/TestFlight.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "mobile/android.md",
+      "check": "release config review"
+    },
+    {
+      "id": "MOB-07",
+      "rule": "Cross-platform (Capacitor/RN/Flutter): vet plugins, no OTA code changes to native entitlement logic, minimum-functionality guideline respected.",
+      "severity": "should",
+      "enforcement": "review",
+      "doc": "mobile/cross-platform.md",
+      "check": "plugin + OTA review"
+    }
+  ]
+}

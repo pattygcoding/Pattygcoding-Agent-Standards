@@ -1,0 +1,86 @@
+{
+  "category": "legal",
+  "version": 1,
+  "entries": [
+    {
+      "id": "LEGAL-01",
+      "rule": "Required legal pages exist per product (privacy, terms, AUP, refunds, disclaimer, accessibility, cookies) with entity + contact + effective date + version, linked from footers and signup.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "legal/README.md",
+      "check": "route + metadata + content tests"
+    },
+    {
+      "id": "LEGAL-02",
+      "rule": "No fake reviews/social proof; only real permissioned traceable quotes/ratings and dated substantiated numbers (FTC 16 CFR Part 465).",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "legal/README.md#reviews-testimonials-and-social-proof",
+      "check": "source check per claim"
+    },
+    {
+      "id": "LEGAL-03",
+      "rule": "Every image/video/audio/font is generated/self-made, commissioned, CC0/public-domain, or paid-licensed; never from search engines/social/other sites; no watermarked stock, viral clips, stills, commercial music, fan art, ROMs.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "legal/ip-and-copyright-safety.md",
+      "check": "assets/CREDITS.md provenance review"
+    },
+    {
+      "id": "LEGAL-04",
+      "rule": "assets/CREDITS.md (or credits data) lists path, source URL, author, licence + URL, date, invoice ref (or tool+prompt+date for generated); public credits page current.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "legal/ip-and-copyright-safety.md",
+      "check": "CI asset provenance check"
+    },
+    {
+      "id": "LEGAL-05",
+      "rule": "Fonts: system stack, OFL/Apache with licence file committed, or paid web licence; no copied font files; no unlicensed webfonts.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "legal/ip-and-copyright-safety.md",
+      "check": "font file allowlist review"
+    },
+    {
+      "id": "LEGAL-06",
+      "rule": "Product/brand names trademark-checked; no borrowed marks/mascots/-zilla/Candy/Saga; no implied affiliation.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "legal/ip-and-copyright-safety.md",
+      "check": "USPTO/domain/web search recorded"
+    },
+    {
+      "id": "LEGAL-07",
+      "rule": "UGC features have registered DMCA agent, takedown/counter-notice process, repeat-infringer policy.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "legal/ip-and-copyright-safety.md",
+      "check": "policy + workflow review"
+    },
+    {
+      "id": "LEGAL-08",
+      "rule": "Promotional emails include sender identity, physical postal address, clear unsubscribe, ad disclosure.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "email/README.md",
+      "check": "template review"
+    },
+    {
+      "id": "LEGAL-09",
+      "rule": "Claims like SOC 2/GDPR/uptime/savings have current substantiation; no invented compliance claims.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "legal/README.md",
+      "check": "evidence check per claim"
+    },
+    {
+      "id": "LEGAL-10",
+      "rule": "No AI-generated faces presented as real customers/testimonials; AI prompts avoid copyrighted characters/logos/named artist styles.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "legal/ip-and-copyright-safety.md",
+      "check": "prompt + asset review"
+    }
+  ]
+}

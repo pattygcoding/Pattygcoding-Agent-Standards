@@ -1,0 +1,110 @@
+{
+  "category": "security",
+  "version": 1,
+  "entries": [
+    {
+      "id": "SEC-01",
+      "rule": "Server-side validation and per-object authorization on every request; never trust client-supplied ownership/role/plan.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/README.md",
+      "check": "review handlers + IDOR tests"
+    },
+    {
+      "id": "SEC-02",
+      "rule": "Every side-effecting write survives arriving twice/concurrently (idempotency key or atomic conditional update + unique constraint; no check-then-insert).",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/double-execution.md",
+      "check": "duplicate-concurrency tests"
+    },
+    {
+      "id": "SEC-03",
+      "rule": "Webhooks: verify signature over raw body, allowlist provider IPs where available, dedupe event IDs, replay-safe ordering.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/double-execution.md",
+      "check": "signature/duplicate/replay tests"
+    },
+    {
+      "id": "SEC-04",
+      "rule": "Escape output per context (HTML/attr/URL/JS); no unsanitised dangerouslySetInnerHTML; CSP + Trusted Types where feasible.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/xss.md",
+      "check": "grep React unsafe sinks; CSP test"
+    },
+    {
+      "id": "SEC-05",
+      "rule": "All SQL/shell/template queries parameterized; no string-built SQL/OS commands; SSRF/path traversal guarded.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/injection.md",
+      "check": "grep interpolation into query/exec; payload tests"
+    },
+    {
+      "id": "SEC-06",
+      "rule": "CSRF protection on cookie-auth writes (token + Origin/Referer + SameSite); no state-changing GETs; Bearer APIs and signed webhooks exempt.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/csrf.md",
+      "check": "CSRF tests on cookie-auth routes"
+    },
+    {
+      "id": "SEC-07",
+      "rule": "Rate limits on auth/email/LLM/write/expensive endpoints with 429 + Retry-After + RateLimit-*; keys by verified uid where authenticated.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "api/rate-limiting.md",
+      "check": "route limit tests"
+    },
+    {
+      "id": "SEC-08",
+      "rule": "DDoS/abuse: origin behind CDN/WAF with edge rate limits, origin IP hidden, server timeouts + body caps + bounded concurrency, provider spend caps/kill switches.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "security/ddos.md",
+      "check": "infra review + load/abuse tests on staging"
+    },
+    {
+      "id": "SEC-09",
+      "rule": "Uploads: validate extension + magic bytes + size before parsing; archive bomb/cell/row caps; exports neutralise CSV formula injection.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/file-uploads.md",
+      "check": "malicious fixture tests"
+    },
+    {
+      "id": "SEC-10",
+      "rule": "No secrets in source, logs, or VITE_*/NEXT_PUBLIC_* client vars; service-role keys server-only.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "security/README.md",
+      "check": "grep secret patterns; bundle scan"
+    },
+    {
+      "id": "SEC-11",
+      "rule": "Tenant isolation enforced at data layer (scoped queries or RLS) with cross-tenant IDOR tests; admin/service paths explicit and audited.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/multi-tenancy.md",
+      "check": "user A/B tests"
+    },
+    {
+      "id": "SEC-12",
+      "rule": "Dependencies: vetted/pinned, lockfile reviewed, CI scan for CVEs, Actions pinned to SHAs.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "security/supply-chain.md",
+      "check": "dependabot/audit/CI review"
+    },
+    {
+      "id": "SEC-13",
+      "rule": "Errors return standard envelope with request id; no stack traces/SQL/paths to clients; logs sampled/capped, security events kept.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "observability/README.md",
+      "check": "bad-input and failure tests"
+    }
+  ]
+}

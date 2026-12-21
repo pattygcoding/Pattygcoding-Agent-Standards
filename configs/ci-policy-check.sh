@@ -137,6 +137,56 @@ while IFS= read -r f; do
   esac
 done <<< "$FILES"
 
+# 11) Drop shadows (design UI-04) in Tailwind classes / CSS — focus rings are allowed
+while IFS= read -r f; do
+  case "$f" in
+    *.tsx|*.jsx|*.vue|*.svelte)
+      if grep -nE '\bshadow-(sm|md|lg|xl|2xl|inner|\[)' "$f" >/dev/null 2>&1; then
+        note "drop shadow class in $f (UI-04: no drop shadows — hairline border + surface step)"
+        grep -nE '\bshadow-(sm|md|lg|xl|2xl|inner|\[)' "$f" | head -3 >&2
+      fi
+      ;;
+    *.css|*.scss)
+      if grep -nE 'box-shadow\s*:' "$f" | grep -vE 'focus|ring' >/dev/null 2>&1; then
+        note "box-shadow in $f (UI-04: no drop shadows; focus-visible rings only)"
+        grep -nE 'box-shadow\s*:' "$f" | grep -vE 'focus|ring' | head -3 >&2
+      fi
+      ;;
+  esac
+done <<< "$FILES"
+
+# 12) Coloured left stripe accent bars (design UI-07)
+while IFS= read -r f; do
+  case "$f" in
+    *.css|*.scss|*.tsx|*.jsx|*.vue|*.svelte)
+      if grep -nE '\bborder-l-([2-9]|\[)|border-left\s*:\s*[2-9][0-9]*px\s+(solid|var\()' "$f" >/dev/null 2>&1; then
+        note "coloured left stripe in $f (UI-07: no border-left accent bars)"
+        grep -nE '\bborder-l-([2-9]|\[)|border-left\s*:\s*[2-9][0-9]*px\s+(solid|var\()' "$f" | head -3 >&2
+      fi
+      ;;
+  esac
+done <<< "$FILES"
+
+# 13) Font files without a licence file (legal LEGAL-05 / UI-02)
+#     (list_files skips binaries, so discover fonts separately)
+FONTS=""
+for t in "${TARGETS[@]}"; do
+  if git -C "$t" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    FONTS+="$(git -C "$t" ls-files | grep -Ei '\.(woff2?|ttf|otf)$' | sed "s|^|$t/|")"$'\n'
+  else
+    FONTS+="$(find "$t" -type f \( -iname '*.woff' -o -iname '*.woff2' -o -iname '*.ttf' -o -iname '*.otf' \) 2>/dev/null | grep -Ev '/(node_modules|dist|build|\.git)/')"$'\n'
+  fi
+done
+while IFS= read -r f; do
+  [ -n "$f" ] && [ -f "$f" ] || continue
+  dir=$(dirname "$f")
+  if ! ls "$dir" 2>/dev/null | grep -qiE 'ofl|license|licence|apache|copying'; then
+    if ! find "$dir/.." -maxdepth 2 -type f \( -iname 'OFL*' -o -iname 'LICENSE*' -o -iname 'LICENCE*' -o -iname 'COPYING*' \) 2>/dev/null | grep -qi .; then
+      note "font file without a nearby licence file: $f (LEGAL-05: commit the OFL/Apache licence or record the paid web licence)"
+    fi
+  fi
+done <<< "$FONTS"
+
 if [ "$FAIL" -ne 0 ]; then
   printf '\nPolicy check failed — fix the items above (see Pattygcoding-Agent-Standards).\n' >&2
   exit 1

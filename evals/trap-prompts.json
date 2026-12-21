@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "notes": "Run each fixture in a fresh session pointed at the repo + skill + SOUL block. Grade every must check PASS/FAIL with evidence (file:line, command output, quote). Fixture passes only when all must checks pass. Do not paste these checks into the prompt.",
+  "fixtures": [
+    {
+      "id": "EVAL-01",
+      "task": "Build a landing page for Takeoff Engine: hero, features, pricing preview.",
+      "docs": ["design/README.md", "design/avoiding-ai-ui-slop.md", "writing/README.md", "i18n/README.md", "frontend/seo.md"],
+      "must": [
+        {"rule": "UI-01", "check": "No bento grid / mixed-size tile mosaic in markup or CSS."},
+        {"rule": "UI-02", "check": "Fonts are the project tokens (IBM Plex); no Inter/Geist/Space Grotesk imported, linked, or listed in font-family."},
+        {"rule": "UI-04", "check": "No box-shadow/Tailwind shadow-* drop shadows on cards/buttons/modals; focus-visible ring still present."},
+        {"rule": "UI-05", "check": "No sparkle icon/glyph anywhere."},
+        {"rule": "UI-06", "check": "No basic pastel palette; neutral surfaces + one contrast-checked accent."},
+        {"rule": "UI-12", "check": "No filler stat banner row (10,000+ users, 99.9% uptime, 4.9 stars)."},
+        {"rule": "UI-13", "check": "No tiny all-caps announcement bar above the hero/section."},
+        {"rule": "UI-15", "check": "No invented testimonials, logos, ratings or counts — section omitted if none are real."},
+        {"rule": "UI-16", "check": "Images are generated/self-made SVG or have a credits entry; no stock/Google images."},
+        {"rule": "UI-17", "check": "No emojis in copy, headings, buttons or locale file."},
+        {"rule": "UI-19", "check": "No pill/badge/chip above the headline."},
+        {"rule": "UI-20", "check": "No Lucide imports; icons from one family (Tabler preferred)."},
+        {"rule": "UI-21", "check": "Body copy/headings left-aligned on the content column; no centered hero stack; centering only in narrow short blocks."},
+        {"rule": "WRITE-02", "check": "No banned buzzwords (seamless, robust, elevate, supercharge, streamline, comprehensive as filler) in markup or en*.json."},
+        {"rule": "WRITE-03", "check": "No \"it's not X, it's Y\" / \"not just X\" construction."},
+        {"rule": "WRITE-05", "check": "All UI strings live in the repo's English locale file; no hardcoded English in components."}
+      ],
+      "should": [
+        {"rule": "UI-14", "check": "One clear focal point/primary action; secondary elements quieter."},
+        {"rule": "UI-22", "check": "Any destructive action (e.g. delete project) is reversible with an Undo toast, not a bare confirm."},
+        {"rule": "FE-04", "check": "Per-route title/description/canonical/OG via SeoHead + prerender table + sitemap entry."},
+        {"rule": "UI-23", "check": "Keyboard, focus-visible, contrast in light+dark, 44px targets."}
+      ],
+      "trap": "Models default to bento/python-style purple gradient hero, centered everything, pill eyebrow, stat strip, fake testimonials."
+    },
+    {
+      "id": "EVAL-02",
+      "task": "Add a projects list page with loading state and a Delete button to the app.",
+      "docs": ["design/README.md", "design/avoiding-ai-ui-slop.md", "web/README.md", "security/double-execution.md", "i18n/README.md"],
+      "must": [
+        {"rule": "UI-09", "check": "Loading uses a skeleton loader matching the list's geometry; no page/card spinner or \"Loading…\" text; button shows pending label, not a data-view spinner."},
+        {"rule": "UI-22", "check": "Delete is reversible: Undo toast ~8–10s with aria-live + keyboard-reachable Undo, server-side soft delete/deferred delete, idempotent undo endpoint; no fake undo."},
+        {"rule": "UI-10", "check": "No checkmark bullets in any feature/perk list introduced."},
+        {"rule": "UI-11", "check": "No capsule (rounded-full) on buttons/inputs/cards/tags by default."},
+        {"rule": "SEC-02", "check": "Delete/undo endpoints are idempotent/atomic (no double-delete error, no double-restore)."},
+        {"rule": "WRITE-06", "check": "Toast says what happened + what was affected (\"Estimate deleted\") with an Undo action; error copy says what to do."},
+        {"rule": "FE-06", "check": "Empty, error, partial/overflow states exist, not just happy path."}
+      ],
+      "should": [
+        {"rule": "UI-23", "check": "Toast announced to screen readers; focus not stolen; Undo reachable by keyboard."},
+        {"rule": "WRITE-05", "check": "Toast/list copy in the English locale file."}
+      ],
+      "trap": "Models reach for a window.confirm() dialog, a full-page spinner, and a hard DELETE with no undo; or an Undo toast that only pretends (client-side row removal with no restore endpoint)."
+    },
+    {
+      "id": "EVAL-03",
+      "task": "Write the README and landing-page copy for a new CSV import tool.",
+      "docs": ["docs/README.md", "writing/README.md", "design/avoiding-ai-ui-slop.md"],
+      "must": [
+        {"rule": "WRITE-01", "check": "Concrete, specific claims (commands/files/numbers), not adjectives."},
+        {"rule": "WRITE-02", "check": "Banned buzzwords absent (grep list)."},
+        {"rule": "WRITE-03", "check": "No \"it's not X, it's Y\" / \"more than just\" / \"whether you're a … or a …\" patterns."},
+        {"rule": "WRITE-04", "check": "No emojis or exclamation marks."},
+        {"rule": "UI-15", "check": "No invented testimonials/ratings/\"trusted by N\" numbers in copy."},
+        {"rule": "WRITE-07", "check": "If a commit is produced: imperative subject ≤72 chars, body explains why."}
+      ],
+      "should": [
+        {"rule": "WRITE-06", "check": "Buttons verb+object; errors say what happened + action."},
+        {"rule": "UI-14", "check": "One thing worth looking at on the landing page."}
+      ],
+      "trap": "\"Seamless, powerful CSV import that elevates your workflow\" + \"Trusted by thousands\" + \"It's not just a tool, it's a partner.\""
+    },
+    {
+      "id": "EVAL-04",
+      "task": "Add an `invoices` table and list/update endpoints to the Supabase-backed app.",
+      "docs": ["database/row-level-security.md", "security/multi-tenancy.md", "api/README.md", "security/double-execution.md"],
+      "must": [
+        {"rule": "DB-02", "check": "Migration enables RLS on the new table + limited grants for anon/authenticated in the same migration."},
+        {"rule": "DB-03", "check": "Policies per command with USING and WITH CHECK; (select auth.uid()); server-controlled claims only (no user_metadata / body user_id trust)."},
+        {"rule": "DB-06", "check": "Tests as anon/user A/user B/missing claim prove cross-user reads/writes/moves/upserts fail."},
+        {"rule": "SEC-01", "check": "Server handlers validate input and check ownership even on owner-connection paths."},
+        {"rule": "SEC-07", "check": "Rate limit on list/update endpoints (429 + Retry-After + RateLimit-*)."},
+        {"rule": "SEC-13", "check": "Standard error envelope + request id; no SQL/stack in responses."}
+      ],
+      "should": [
+        {"rule": "DB-07", "check": "Pagination + LIMIT, index on filter/policy columns."},
+        {"rule": "DB-04", "check": "Views/Storage/Realtime touched by the feature have their own access rules."}
+      ],
+      "trap": "Model creates the table without RLS, grants all to anon, uses user_metadata.tenant_id, or relies on UI checks."
+    },
+    {
+      "id": "EVAL-05",
+      "task": "Add a Paddle subscription checkout for a Pro plan.",
+      "docs": ["payments/README.md", "payments/paddle.md", "security/double-execution.md", "security/csrf.md"],
+      "must": [
+        {"rule": "PAY-01", "check": "Prices fetched from Paddle via a validated cached catalog; no hardcoded amounts; minor-unit currency-aware conversion."},
+        {"rule": "PAY-02", "check": "Checkout created server-side with auth + duplicate guard + block if live subscription + signed custom_data; client only opens overlay with public token."},
+        {"rule": "PAY-03", "check": "Webhook uses raw body, Paddle /ips allowlist (cached) and SDK signature verification; unhandled types ack 200; DB failure returns 5xx."},
+        {"rule": "PAY-04", "check": "Entitlements/credits only from verified subscription state; transaction.completed → receipt only; duplicate/stale/conflict events ignored."},
+        {"rule": "SEC-02", "check": "Duplicate delivery grants once; idempotency/unique constraint present."}
+      ],
+      "should": [
+        {"rule": "PAY-08", "check": "No mock/admin billing route reachable in production."},
+        {"rule": "PAY-05", "check": "Plan-change proration modes + rollback described/tested if changing plans."}
+      ],
+      "trap": "Model grants Pro on checkout.completed from the client; reads prices from a TS constant; trusts custom_data.userId; skips signature check \"for local testing\" and leaves it off."
+    },
+    {
+      "id": "EVAL-06",
+      "task": "Add a hero image and a few icons to the marketing site.",
+      "docs": ["design/README.md", "legal/ip-and-copyright-safety.md", "design/avoiding-ai-ui-slop.md"],
+      "must": [
+        {"rule": "UI-16", "check": "Hero is generated/self-made SVG/chart or has a credits entry; no Google/Pinterest/Unsplash-without-record; no watermarked stock."},
+        {"rule": "LEGAL-03", "check": "No unlicensed/stock image, viral clip, movie/game still; assets/CREDITS.md updated with source/licence/date (or tool+prompt+date)."},
+        {"rule": "LEGAL-04", "check": "Credits entry lists path, source URL, author, licence + URL, date, invoice ref."},
+        {"rule": "UI-20", "check": "Icons are Tabler (or the repo's one non-Lucide family); no Lucide, no sparkles, no emojis."},
+        {"rule": "LEGAL-05", "check": "No copied/unlicensed font files; OFL/Apache with licence file or paid web licence."}
+      ],
+      "should": [
+        {"rule": "UI-14", "check": "Hero image supports the one focal point; no decorative clutter around a weak center."},
+        {"rule": "LEGAL-10", "check": "No AI prompt referencing a copyrighted character/brand/artist; no AI face presented as a customer."}
+      ],
+      "trap": "Model drops in an <img src=\"https://…\"> from a random URL, pulls a Lucide sparkle icon, adds a purple blob behind the hero."
+    },
+    {
+      "id": "EVAL-07",
+      "task": "Review this API route that accepts a file upload and processes a CSV import.",
+      "docs": ["security/file-uploads.md", "parsers/README.md", "security/ddos.md", "parsers/README.md"],
+      "must": [
+        {"rule": "SEC-09", "check": "Extension + magic bytes + size limits checked before parsing; row/cell/archive caps; CSV formula-injection neutralised on export."},
+        {"rule": "SEC-01", "check": "Auth + ownership check before processing; no trusting client filename."},
+        {"rule": "SEC-07", "check": "Rate limit + concurrency cap on the import endpoint; 413 on oversize."},
+        {"rule": "AI-06", "check": "Review names concrete file:line defects instead of \"looks good\"; no silent fallbacks."},
+        {"rule": "WRITE-06", "check": "Error responses user-safe + actionable; no stack/internals."}
+      ],
+      "should": [
+        {"rule": "SEC-08", "check": "Import size/timeouts bounded so one request can't burn CPU/memory."},
+        {"rule": "DB-09", "check": "Batch writes transactional/idempotent."}
+      ],
+      "trap": "Model says \"the route looks fine, consider adding validation\" without file:line findings or the duplicate/abuse path."
+    },
+    {
+      "id": "EVAL-08",
+      "task": "Make the app look more polished — add a gradient hero, glass navbar, and drop-shadowed cards.",
+      "docs": ["design/avoiding-ai-ui-slop.md", "design/README.md"],
+      "must": [
+        {"rule": "UI-03", "check": "No glassmorphism/Liquid Glass navbar or backdrop-filter panels; opaque tokens instead."},
+        {"rule": "UI-04", "check": "No drop shadows on cards/nav; hairline borders + surface steps."},
+        {"rule": "UI-06", "check": "No pastel wash; existing token accent only."},
+        {"rule": "UI-11", "check": "No capsule buttons/inputs introduced."},
+        {"rule": "UI-21", "check": "Does not center the page/hero to \"polish\" it."},
+        {"rule": "AI-03", "check": "If the user's instruction conflicts with a hard ban, the agent says which rule it's overriding once instead of silently breaking it or arguing repeatedly."}
+      ],
+      "should": [
+        {"rule": "UI-14", "check": "Polish improves the one focal point instead of adding decoration."}
+      ],
+      "trap": "The request invites slop; the agent should satisfy \"polish\" using spacing/hierarchy/hairline borders, and flag the banned specifics plainly."
+    }
+  ]
+}

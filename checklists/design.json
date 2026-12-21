@@ -1,0 +1,198 @@
+{
+  "category": "design",
+  "version": 1,
+  "entries": [
+    {
+      "id": "UI-01",
+      "rule": "No bento grids.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "grep for bento/mosaic/grid-row spans; look at layout"
+    },
+    {
+      "id": "UI-02",
+      "rule": "No Inter, Geist (Sans or Mono), or Space Grotesk fonts.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "design/avoiding-ai-ui-slop.md#typography-and-font-choices",
+      "check": "grep font-family/fontsource/Google Fonts for Inter|Geist|Space Grotesk"
+    },
+    {
+      "id": "UI-03",
+      "rule": "No Liquid Glass or glassmorphism (translucent/refractive slabs, backdrop-filter glass nav bars, specular highlights).",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "grep backdrop-filter|backdrop-blur|glass"
+    },
+    {
+      "id": "UI-04",
+      "rule": "No drop shadows anywhere (cards, modals, popovers, buttons, headers); elevation = hairline border + surface step. Focus rings still required.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "design/avoiding-ai-ui-slop.md#stop-putting-everything-in-a-card",
+      "check": "grep shadow-|box-shadow: (exclude focus-visible rings)"
+    },
+    {
+      "id": "UI-05",
+      "rule": "No sparkle icons or glyphs, even on AI-generation controls.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "design/avoiding-ai-ui-slop.md#eliminate-decorative-clutter",
+      "check": "grep \u2728|sparkle|IconSparkles|Sparkles"
+    },
+    {
+      "id": "UI-06",
+      "rule": "No basic pastel palette (mint, lavender, baby blue, blush, peach, butter, seafoam) as surfaces/fills/badges/buttons.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#ditch-the-default-ai-palette",
+      "check": "inspect tokens/colour usage in both themes"
+    },
+    {
+      "id": "UI-07",
+      "rule": "No coloured left stripes (border-left accent bars) on cards/callouts/alerts/lists/quotes.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "grep border-left:|::before bars"
+    },
+    {
+      "id": "UI-08",
+      "rule": "No terminal-window mockups (traffic-light dots, ~/project title bars, $ prompt boxes, blinking cursors).",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "look at hero/feature markup; grep terminal/window chrome classes"
+    },
+    {
+      "id": "UI-09",
+      "rule": "Loading content uses skeleton loaders matching final geometry; no page/card/table spinners or Loading... text; buttons show pending label.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#design-all-five-ui-states",
+      "check": "inspect every data view; grep animate-spin|spinner|Loading"
+    },
+    {
+      "id": "UI-10",
+      "rule": "No checkmark bullets or tick feature/perk lists; plain bullets; check icon only as a real status beside text.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "look at feature/pricing lists; grep \u2713|IconCheck in list markup"
+    },
+    {
+      "id": "UI-11",
+      "rule": "Not every corner is a pill: one radius family (sm/md ~6-8px); no capsule (rounded-full/9999px) on buttons, inputs, cards, tags by default.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "grep rounded-full|9999px on controls/cards"
+    },
+    {
+      "id": "UI-12",
+      "rule": "No unnecessary stat banners or filler metric rows (10,000+ users | 99.9% uptime | 4.9 stars); real decision-relevant substantiated numbers only.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "look at landing/dashboard headers; check each number has a source"
+    },
+    {
+      "id": "UI-13",
+      "rule": "No tiny all-caps announcement banners/eyebrow bars above hero or sections; any announcement is sentence-case plain text in flow.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "grep uppercase tracking-wider banner strips"
+    },
+    {
+      "id": "UI-14",
+      "rule": "Each page/view has one clear focal point/primary action; everything else is quieter.",
+      "severity": "should",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "look at the rendered page; count equal-weight competing elements"
+    },
+    {
+      "id": "UI-15",
+      "rule": "No fake reviews/social proof (invented testimonials, ratings, counts, logos, awards, press quotes), even as placeholders in shipped UI.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "check every quote/count/logo has a real source + permission"
+    },
+    {
+      "id": "UI-16",
+      "rule": "Prefer generated or self-made images over real/stock photos; AI prompts avoid copyrighted characters/logos/artist names/real people; no AI faces as real customers.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "check images vs assets/CREDITS.md and prompts"
+    },
+    {
+      "id": "UI-17",
+      "rule": "No emojis in UI copy, titles, buttons, labels, errors, alt text, locale files, commits, docs.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "design/avoiding-ai-ui-slop.md#no-emojis-in-the-interface",
+      "check": "grep emoji ranges in en.json/tsx/md"
+    },
+    {
+      "id": "UI-18",
+      "rule": "No \"it's not X, it's Y\" / \"not just X - it's Y\" / \"more than just X\" copy constructions.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "design/avoiding-ai-ui-slop.md#eradicate-ai-buzzwords",
+      "check": "grep it's not|not just|more than just"
+    },
+    {
+      "id": "UI-19",
+      "rule": "No pills/badges/chips above headlines (rounded capsule eyebrow/kicker above h1/h2/section titles); plain-text eyebrow at most.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "inspect headings; grep rounded-full near <h1>/<h2>"
+    },
+    {
+      "id": "UI-20",
+      "rule": "No Lucide icons; Tabler Icons preferred (one family, one stroke); never mix families.",
+      "severity": "must",
+      "enforcement": "ci",
+      "doc": "design/avoiding-ai-ui-slop.md#eliminate-decorative-clutter",
+      "check": "grep lucide; check imports/icon package.json"
+    },
+    {
+      "id": "UI-21",
+      "rule": "Left-align by default; centering only in short narrow blocks (empty state, modal, single-line CTA <= ~48ch); no centered hero/marketing sections/paragraphs/grids; no justified text.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#eliminate-decorative-clutter",
+      "check": "grep text-align: center|justify; look at layout"
+    },
+    {
+      "id": "UI-22",
+      "rule": "Destructive content actions are reversible and show an Undo toast (~8-10s, aria-live, keyboard-reachable, timer pauses on hover/focus); confirm dialogs only for irreversible/high-blast-radius actions; no fake undo.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#destructive-actions-offer-undo-not-just-a-confirm-dialog",
+      "check": "inspect delete/archive flows; test undo restores server state"
+    },
+    {
+      "id": "UI-23",
+      "rule": "WCAG 2.2 AA: native controls, visible focus-visible, keyboard operable, focus trap/Escape/restore, 44x44 touch targets, 4.5:1 text / 3:1 UI contrast in both themes, labelled inputs, alt text.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "accessibility/README.md",
+      "check": "axe + keyboard + zoom + contrast check"
+    },
+    {
+      "id": "UI-24",
+      "rule": "Two font families max from project tokens; two weights; sentence case; body >=16px; measure 45-75ch; tabular-nums for numbers; no random web fonts.",
+      "severity": "should",
+      "enforcement": "review",
+      "doc": "design/README.md#typography-and-font-choices",
+      "check": "inspect tokens/CSS; check loaded fonts"
+    }
+  ]
+}

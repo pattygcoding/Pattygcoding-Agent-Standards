@@ -1,0 +1,62 @@
+{
+  "category": "frontend",
+  "version": 1,
+  "entries": [
+    {
+      "id": "FE-01",
+      "rule": "Semantic HTML: button for actions, a href for navigation; no div onClick.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "accessibility/README.md",
+      "check": "axe + review"
+    },
+    {
+      "id": "FE-02",
+      "rule": "Dynamic viewport units (100dvh/svh), 16px min input font on mobile, safe-area insets, scroll-padding/margin, no hover-only actions.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#mobile-and-viewport-quirks",
+      "check": "mobile review at 320px"
+    },
+    {
+      "id": "FE-03",
+      "rule": "Reserve space for async content/images (skeletons, aspect ratios) to avoid CLS; images sized; fonts preloaded with swap + fallbacks.",
+      "severity": "should",
+      "enforcement": "review",
+      "doc": "design/README.md#performance-perception",
+      "check": "Lighthouse/CWV check"
+    },
+    {
+      "id": "FE-04",
+      "rule": "SEO: per-route title/description/canonical/hreflang/OG/Twitter/JSON-LD via SeoHead; prerendered public routes; sitemap + robots accurate; OG raster image.",
+      "severity": "should",
+      "enforcement": "test",
+      "doc": "frontend/seo.md",
+      "check": "build output + prerender table review"
+    },
+    {
+      "id": "FE-05",
+      "rule": "Date-only values never pass through timezone conversion; instants formatted with Intl.DateTimeFormat in user zone; numbers via Intl.NumberFormat.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "web/README.md",
+      "check": "formatting tests"
+    },
+    {
+      "id": "FE-06",
+      "rule": "Five states on every data view: ideal, empty, loading (skeleton), error (message+retry), partial/overflow.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "web/README.md",
+      "check": "component review/tests"
+    },
+    {
+      "id": "FE-07",
+      "rule": "Dynamic imports/fonts/images optimised; no huge bundles; WASM/LLM loaded lazily; performance budgets in CI where practical.",
+      "severity": "should",
+      "enforcement": "review",
+      "doc": "frontend/performance.md",
+      "check": "bundle size check"
+    }
+  ]
+}
