@@ -103,6 +103,18 @@ What legal pages a site or app should ship, what each must contain, and how to w
 
 - Legal entity name (Patty G Technologies LLC), business address (registered agent/mailbox if you don't want to publish a home address; must be real and monitored — same rule as `email/README.md`), support email, response expectations; link from the footer and legal pages.
 
+## Reviews, testimonials, and social proof
+
+**Never fabricate social proof.** This is both a product-quality rule and a legal exposure, and it applies to landing pages, pricing tables, app dashboards, emails, and docs.
+
+- **Banned outright:** invented testimonials (even "example" ones in shipped UI), AI-generated quotes presented as customers, fake star ratings or review counts, made-up "trusted by 2,000+ teams" / user / download / project numbers, customer logos you don't actually have as customers, fake awards/badges/press quotes, fake case studies or before/after results, placeholder names ("John Doe", "Acme Corp") left in a live page, `aggregateRating`/review schema in structured data that isn't from real reviews.
+- **Legal basis (US):** the FTC's **Rule on the Use of Consumer Reviews and Testimonials** (16 CFR Part 465, effective October 2024) bans fake or AI-written reviews and testimonials, review hijacking, buying reviews, company insiders writing reviews without disclosure, and misrepresenting review status; the FTC Act §5 also covers deceptive claims more broadly. Other jurisdictions (UK DMCC/CPRs, EU UCPD/Omnibus Directive) have similar prohibitions and require verification of reviews. Don't invent facts, and don't claim "verified reviews" unless you actually verify them.
+- **What is allowed:** real quotes from real named customers/users with their permission (written or email is fine; keep the record), attributed as they agreed (name, role/company; initials/anonymous only if that's what they consented to); real aggregate numbers you can compute and date ("18,204 takeoffs imported since Jan 2026" — keep the query/report); real logos of real customers where you have permission to use their mark; real third-party ratings shown with source and date.
+- **If there are no reviews yet:** no reviews section. Don't fill the space with generic praise, invented badges, or "coming soon" fake quotes. Real scarcity/unlaunched status is fine.
+- **Demo/preview builds:** mock testimonials are allowed only behind an explicit non-production flag/env (like mock billing) and must never render on the public site or in emails; ideally delete them once the component is built.
+- **Reviews feature in the product:** if users can leave reviews, don't suppress negative reviews, don't edit meaning, disclose incentives, don't post as the business, and keep a moderation/abuse path (`privacy/README.md`, `security/README.md`). Don't add review rich-snippet schema until you have genuine reviews and a policy for them (`frontend/seo.md`).
+- **Substantiation:** any performance/stat claim ("saves 4 hours per bid", "99.9% uptime", "SOC 2") needs a real, current basis; marketing copy answers to the same bar (`writing/README.md`).
+
 ## Wiring it into the app
 
 - **Routes & canonical URLs:** use one canonical route per document (`/privacy`, `/terms`, `/refund`, `/acceptable-use`, `/disclaimer`, `/accessibility`, `/cookies`). Alias routes (`/privacy-policy`, `/terms-of-service`, `/refund-policy`, `/legal-disclaimer`) are fine for discovery/compat — either **301** them to the canonical or give each its own canonical tag pointing at the canonical URL. Don't leave duplicates indexable with no canonical. Takeoff Engine prerenders both sets today; the standard is canonical-to-primary (or redirects).
@@ -127,6 +139,9 @@ Recommended gaps to consider for Takeoff and other paid apps:
 - **Security/disclosure contact** page (nice-to-have).
 
 ## Anti-patterns
+
+- Fake or placeholder testimonials/reviews/logos/counts ("trusted by 10,000", "★★★★★ from real users") — banned in shipped UI and emails; remove the section instead.
+- "SOC 2 compliant", "GDPR compliant", "bank-level encryption" without the report/implementation behind it.
 
 - No legal pages until "after launch".
 - A Privacy Policy that lists fewer data types/processors than the app actually uses (contradicts the PII inventory).

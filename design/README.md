@@ -70,6 +70,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 
 - **Prefer Tabler icons; no Lucide.** **Tabler Icons** (`@tabler/icons-react`) is the house standard for every icon, including replacements for existing Lucide ones. `lucide-react`/`lucide` and Lucide-derived sets are banned. If a repo already uses another non-Lucide family consistently, keep it or migrate fully to Tabler (brand marks from `react-icons/fa` are fine) — never mix families. One family per project, one stroke weight. Decorative icons `aria-hidden="true"`; icon-only buttons get accessible names.
 - **No sparkle icons** (✨, sparkles/magic-wand glyphs or SVGs) — not even on AI-generation controls; use a plain verb label and a normal icon from the family if needed.
+- **No fake reviews or social proof** — no invented testimonials, ratings, review counts, customer logos, "trusted by N" numbers, awards, or press quotes, even as placeholders/demo content in shipped UI. Real, permissioned, traceable quotes and numbers only; otherwise omit the section (`../legal/README.md#reviews-testimonials-and-social-proof`).
 - **No emojis anywhere in the interface** — copy, headings, buttons, labels, toasts, errors, alt text, empty states, docs, commit messages. Use the icon set, not pictographs. (See [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md#no-emojis-in-the-interface).)
 - Use SVG for logos/icons where possible; `alt` text is meaningful or empty for decorative images. Compress photos; use modern formats; set dimensions to avoid layout shift.
 - Consistent icon size and stroke relative to text.
@@ -97,6 +98,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 - [ ] No blue/purple/violet/cyan AI gradients, gradient text, glassmorphism/Liquid Glass, glow effects, **drop shadows, bento grids, pills above headlines, coloured left stripes, terminal-window mockups, or basic pastel palettes**.
 - [ ] Layout is left-aligned by default; no centered hero/sections/grids/paragraphs (centering only in short narrow empty-state/modal blocks).
 - [ ] No emojis, **sparkle icons, checkmark bullets, or Lucide icons** in copy, headings, buttons, labels, errors, alt text, docs, or components — **Tabler icons preferred**, one family only.
+- [ ] No fake reviews/testimonials/ratings/logos/customer counts; every piece of social proof is real, permissioned, traceable, and current.
 - [ ] Fonts come from the project's font tokens (max two families, two weights); **no Inter, Geist, or Space Grotesk**; no random web font added.
 - [ ] Every loading area uses a **skeleton loader** matching the final layout — no spinners over data views, no "Loading…" text.
 - [ ] Copy has no "it's not X, it's Y" / "not just X" constructions.
