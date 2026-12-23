@@ -45,7 +45,7 @@ For HTTP/JSON APIs (NestJS, Express, Spring Boot, Firebase functions) and anythi
 ## CORS, caching, transport
 
 - CORS: explicit origin allow-list, explicit methods/headers, `credentials` only when needed. Never reflect arbitrary origins.
-- `Cache-Control` set deliberately per endpoint; personalized data is `private, no-store`.
+- `Cache-Control` set deliberately per endpoint; personalized data is `private, no-store`. Endpoint cache table, ETag/304, CDN edge rules, server-side cache invalidation and stampede guards: [`../frontend/delivery.md`](../frontend/delivery.md) §6; scaling/caching/compression: [`../ops/scaling.md`](../ops/scaling.md).
 - Gzip/Brotli responses; cap response sizes.
 - HTTPS only; reject mixed content.
 

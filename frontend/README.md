@@ -2,7 +2,7 @@
 
 Conventions for the React + TypeScript single-page apps (Vite, React Router) in this account.
 
-> Budgets, bundle/runtime limits, WASM and memory checks: [`performance.md`](performance.md). Metadata, OG cards, sitemap, prerender checks: [`seo.md`](seo.md).
+> Budgets, bundle/runtime limits, WASM and memory checks: [`performance.md`](performance.md). Lazy loading, chunk splitting, image compression, minification, CDN, and API response caching: [`delivery.md`](delivery.md). Backend scaling (load balancer, server-side caching, pooling, indexes, N+1, pagination): [`../ops/scaling.md`](../ops/scaling.md). Metadata, OG cards, sitemap, prerender checks: [`seo.md`](seo.md).
 
 ## Components and structure
 

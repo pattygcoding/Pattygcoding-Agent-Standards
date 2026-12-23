@@ -99,7 +99,7 @@ For native iOS (and iPadOS / Mac Catalyst if the project targets them). Cross-pl
 
 - Missing privacy manifest / inaccurate App Privacy answers (rejection).
 - Account deletion flow absent for account-creating apps.
-- Sign in with Apple required if other third-party social logins are offered (Guideline 4.8).
+- Sign in with Apple required if other third-party social logins are offered (Guideline 4.8); full login/signup checklist: [`../security/login-and-signup.md`](../security/login-and-signup.md).
 - Using external payment links/web checkout for digital subscriptions (3.1.1) except allowed exceptions.
 - Vague usage strings, requesting permissions not tied to visible features.
 - Placeholder content/fake features/demo-login required ("Sign-in required" without demo account in review notes → provide a test account).
