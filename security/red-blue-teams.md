@@ -16,6 +16,7 @@ This file is the adversary roster: the roles to pick from when you brief a run. 
 | File upload, import, export | Red: Upload Bomber, Injection Artist; Blue: Detection Engineer, Incident Responder |
 | Before launch / before a big traffic push | Red: Hacker, DDoS Extortionist (staging only); Blue: Incident Responder, Backup Auditor |
 | After an incident | Blue only: Incident Responder, Forensic Analyst, Detection Engineer |
+| Before launch, after a content/asset refresh, or when a demand letter could land | Red: Predatory Law Firm, Scraper; Blue: Privacy Reviewer, Defender |
 
 ## Red-team roles (attack)
 
@@ -84,6 +85,23 @@ Each role is a separate subagent. It is **read-only on our code and production d
 **Goal:** find what would fall over under cheap, low-volume abuse — never by actually flooding production.
 
 **What it probes:** slowloris and header timeouts; one request that triggers unbounded CPU, memory, or external calls (ReDoS, big PDF/Excel, LLM call, image resize); missing concurrency caps and queues on expensive routes; cache-bypass query strings; origin IP exposed outside the CDN; direct-to-provider auth endpoints (Supabase GoTrue) that skip backend limits; cost-amplifying loops (email, SMS, LLM, storage). Test against staging or single requests with a kill switch. Map to `ddos.md` and `../api/rate-limiting.md`.
+
+### RT-10 Predatory Law Firm (plaintiff-side legal risk)
+
+**Goal:** find any claim a predatory law firm, copyright troll, or class-action letter mill could plausibly send to the business because of the website. Assume the letter is inbound and look for the paragraph it would quote.
+
+**What it probes, in order:**
+1. **Assets and provenance.** Every image, video, clip, audio, thumbnail, OG image, icon, and font file in production: does it have a recorded source, author, licence, and date in `assets/CREDITS.md`? Any stock-looking photo without an invoice (PicRights/Copytrack/Getty class of letter), watermarked or reverse-image-searchable media, hotlinked remote files, viral clips, movie/TV/game stills, commercial music, copied font files (Monotype audits), AI images with brand logos/characters/named-artist styles, faces presented as real customers/staff. Check blog posts, test pages, old deploys, Git history, and social previews — not just the current page.
+2. **Reviews and claims.** Testimonials, ratings, review counts, customer logos, "trusted by N", awards, press quotes, and result numbers must be real, permissioned, and substantiated (FTC 16 CFR Part 465, UK DMCC, EU UCPD). Claims like "best", "#1", "guaranteed", "FDA-approved", "clinically proven", earnings or medical claims need evidence; fake urgency or dark-pattern pricing is theft/fraud exposure. Screenshot the claim, note where the proof is (or is not).
+3. **Legal pages and disclosures.** Privacy policy and terms present, linked from the footer and from account forms, entity named (Patty G Technologies LLC, Florida), monitored contact email, effective date and version; cookie/tracking disclosure and consent where required (analytics, ads, pixels, session replay); auto-renewal, subscription, cancellation, and refund terms written plainly; DMCA agent and takedown path if any user content is hosted; accessibility statement if one is promised.
+4. **Privacy and data collection.** Every third-party script, pixel, font, and widget; data sent to analytics/ads/AI processors; forms collecting more than needed; email/SMS consent and unsubscribe; children's data (COPPA/UK Age Code); data retention and deletion path; EU/UK/California rights pages where users live there; breach notification readiness.
+5. **Accessibility (ADA Title III / WCAG 2.2 AA).** Run the a11y checks (`../accessibility/README.md`): missing labels and alt text, keyboard traps, focus visibility, contrast, zoom/reflow, video captions, no skip link. Lawsuits here are volume litigation for plaintiff firms; document the audit and fixes even when the claim is weak.
+6. **Names, marks, and content.** Product/domain/brand name conflicts and confusingly similar marks; fan art, "‑zilla"/"Candy"/"Saga" style names; scraped copy from competitors; unlicensed UGC; guest posts and comments; email claims (CAN-SPAM, one-click unsubscribe); sweepstakes and contest rules; affiliate and sponsorship disclosures; AI chatbot disclosures.
+7. **Security and breach exposure.** An unremediated high/critical finding in `findings.jsonl`/`../pitfalls.md` (leaked PII, key in client bundle, open storage bucket, exfiltrated credentials) is the exhibit for a negligence or breach claim — list what a plaintiff would need and whether it exists today.
+
+**Method:** read-only, evidence-first. For every issue, record the exact URL or file, the text or asset, the date seen, the legal hook (statute/regulation/board rule), and the supporting AI Rules doc: `../legal/README.md`, `../legal/ip-and-copyright-safety.md`, `../privacy/README.md`, `../accessibility/README.md`, `../payments/paddle.md` (auto-renew/refund), `../email/README.md`, `../bots/README.md`. Separate **real exposure** from **weak claims**, and never send a demand letter, report, or contact anyone outside the run. Findings here are engineering risk notes, not legal advice — say so; flag anything that needs counsel.
+
+**Stop conditions:** never download or send letters, never contact a rights holder or opposing party, never alter assets or delete content during the run (owner decides removals), stop at the deadline/`STOP` flag.
 
 ## Blue-team roles (defend)
 
