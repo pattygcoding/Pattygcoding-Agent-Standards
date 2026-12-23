@@ -2,6 +2,8 @@
 
 Recurring front-end/back-end seams where web apps break in practice. Each is a known failure class with a rule and a test. Cross-referenced: `frontend/`, `security/`, `email/`, `database/`, `git-and-ci/`.
 
+Domain/DNS/TLS/email-authentication layer (registrar lock, DNS change hygiene, dangling CNAMEs, SPF/DKIM/DMARC, CAA, HSTS, cert renewal, cache deploy checks): [`domains-and-dns.md`](domains-and-dns.md).
+
 **Enforcement:** `test` / `review` / `ci`.
 
 ## 1. Concurrency, double submits, and race conditions
