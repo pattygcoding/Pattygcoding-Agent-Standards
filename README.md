@@ -27,7 +27,8 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 
 | If your task is… | Read first |
 | --- | --- |
-| Any UI, page, component, style | `design/README.md`, `design/avoiding-ai-ui-slop.md`, `design/tokens.md`, `accessibility/README.md`, `frontend/README.md` |
+| Any UI, page, component, style | `design/README.md`, `design/avoiding-ai-ui-slop.md`, `design/tokens.md`, `design/ux-principles.md`, `accessibility/README.md`, `frontend/README.md` |
+| Micro-interactions, button feedback, open/close motion, touch targets, decision load, perceived speed | `design/ux-principles.md`, `frontend/performance.md`, `accessibility/README.md` |
 | Landing page / hero / demo video / front-page "signature moment" (scroll effects, before/after) | `design/landing-effects.md`, `design/avoiding-ai-ui-slop.md`, `frontend/performance.md`, `accessibility/README.md` |
 | Adding/changing user-facing copy or a locale | `i18n/README.md` |
 | New endpoint, API change, validation, rate limits | `api/README.md`, `api/rate-limiting.md`, `api/versioning.md`, `security/README.md` |
@@ -164,6 +165,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 - [`ops/scaling.md`](ops/scaling.md) — scaling and backend speed: load balancer + stateless app, DB indexes, killing N+1s, connection pooling, server-side caching of expensive queries, pagination, compressing API payloads, plus a coverage table for the classic optimisation list.
 - [`frontend/seo.md`](frontend/seo.md) — SPA prerender pattern (Takeoff Engine: `SeoHead` + `scripts/prerender-public.mjs` → static per-route HTML, head dedupe), OG/Twitter cards with raster `og-preview.png`, JSON-LD, robots/sitemap with `hreflang`, 404 SPA fallback, CI checks.
 - [`design/tokens.md`](design/tokens.md) — token layers/naming, light/dark contrast pairs, z-index scale, component contracts, overflow/copy limits, keyboard traps.
+- [`design/ux-principles.md`](design/ux-principles.md) — UX/interaction rules: pulse to confirm (≤ ~160 ms local feedback), expand the same element (spatial continuity, focus return), crossfade icons with blur (accessible name update), rubber-band past the edge (with spring back, reduced motion), pause with gradual deceleration, stage the focus (one high-contrast primary action), Fitts's law (44 px targets, destructive actions separated), Hick's law (5–7 choices, defaults, progressive disclosure), Doherty threshold (≤ 100 ms ack, ≤ 400 ms response, skeletons/optimistic UI, debounced search), motion with purpose (120–300 ms, transform/opacity only, reduced motion), plus checklist.
 - [`email/README.md`](email/README.md) — Email compliance: the US CAN-SPAM physical postal address requirement for promotional email, ad labelling, one-click unsubscribe, suppression lists, and EU/UK/CA rules.
 - [`ai/agent-loops.md`](ai/agent-loops.md) — autonomous loop caps and stop conditions, frozen fixtures, diffed failure buckets, one hypothesis per attempt.
 - [`ai/llm-features.md`](ai/llm-features.md) — prompts as code, eval fixtures, confidence gating/human review, deterministic math/signs, prompt injection, cost guards.
