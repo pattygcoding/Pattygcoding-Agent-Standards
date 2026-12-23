@@ -40,7 +40,7 @@
       "severity": "must",
       "enforcement": "ci",
       "doc": "design/avoiding-ai-ui-slop.md#eliminate-decorative-clutter",
-      "check": "grep \u2728|sparkle|IconSparkles|Sparkles"
+      "check": "grep ✨|sparkle|IconSparkles|Sparkles"
     },
     {
       "id": "UI-06",
@@ -80,7 +80,7 @@
       "severity": "must",
       "enforcement": "review",
       "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
-      "check": "look at feature/pricing lists; grep \u2713|IconCheck in list markup"
+      "check": "look at feature/pricing lists; grep ✓|IconCheck in list markup"
     },
     {
       "id": "UI-11",
@@ -148,11 +148,11 @@
     },
     {
       "id": "UI-19",
-      "rule": "No pills/badges/chips above headlines (rounded capsule eyebrow/kicker above h1/h2/section titles); plain-text eyebrow at most.",
+      "rule": "No pills/badges/chips, kicker/eyebrow lines, or decorative short rules above headlines; headings start with the heading.",
       "severity": "must",
       "enforcement": "review",
       "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
-      "check": "inspect headings; grep rounded-full near <h1>/<h2>"
+      "check": "inspect headings; grep rounded-full, kicker, eyebrow, and short accent rule elements near <h1>/<h2>"
     },
     {
       "id": "UI-20",
@@ -273,6 +273,14 @@
       "enforcement": "review",
       "doc": "design/landing-effects.md",
       "check": "view page top, check <video> attrs/poster/pause/captions, reduced-motion test, LCP budget"
+    },
+    {
+      "id": "UI-35",
+      "rule": "No decorative short horizontal rule/dash or kicker/eyebrow line above a heading (e.g. a short accent bar followed by monospace slogan text above a hero or section title). Delete both line and kicker; the heading starts the section.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "inspect hero/section headers; grep kicker|eyebrow and short w-6/w-7 accent spans above headings"
     }
   ]
 }
