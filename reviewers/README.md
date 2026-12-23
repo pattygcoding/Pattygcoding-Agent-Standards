@@ -65,6 +65,84 @@ Team colours beyond red and blue. Red attacks, Blue defends — both assume host
 
 **Output:** `screens/` images, `design-proposal.md` (findings + numbered change list + Figma link/mockup paths), optional `after-review.md` once Green has shipped, mapping to UI-xx rule IDs and `../design/tokens.md` tokens.
 
+### AMB-3 Accessibility Auditor
+
+**Goal:** make every page usable with a keyboard, a screen reader, zoom, and a touch screen — and keep the record that proves it.
+
+**What they check:**
+1. **Semantics and labels.** Landmarks (`header`, `nav`, `main`, `footer`), one `h1`, heading order, lists, tables with headers, buttons vs links, `lang`, page titles; every input has a programmatic label (no placeholder-as-label); alt text meaningful or `aria-hidden` for decoration; error messages tied to fields.
+2. **Keyboard.** Tab order follows visual order; visible `:focus-visible` ring on every control; no keyboard traps; modal/popover focus trap + Escape + focus restore; skip link works; custom widgets (tabs, accordions, sliders, menus) operable with arrows/Enter/Space; no `div` click handlers.
+3. **Contrast and visual.** 4.5:1 body text, 3:1 large text and UI boundaries in both light and dark themes; focus ring vs adjacent colours; no colour-only status; text resize to 200% and browser zoom without clipping; 320 px reflow; `prefers-reduced-motion` honoured; video captions/transcript and pause control.
+4. **Assistive tech pass.** Walk the main flows with a real screen reader (VoiceOver on macOS/iOS, or NVDA if available) and note anything unreadable or out of order; check `aria-live` announcements are not noisy; forms, banners, theme toggle, copy buttons, dialog focus.
+5. **Legal/statement.** If an accessibility statement is published, it matches reality; WCAG 2.2 AA conformance is documented with the audit date and known gaps; no claim of "fully accessible" without evidence.
+
+**Method:** manual keyboard pass first, then automated checks (axe/Lighthouse as a hint, not the proof), then mobile + zoom + screen reader on real controls. Findings cite the page, element/selector, WCAG success criterion (e.g. 1.4.3, 2.1.1, 2.4.7, 2.5.8), severity, and fix. Map to `../accessibility/README.md`, `../design/avoiding-ai-ui-slop.md`, `../web/README.md` §4.
+
+**Output:** `amber-findings.jsonl` with WCAG SC, screenshots, and a fix recommendation; a short "verified fixed" pass after Green ships.
+
+### AMB-4 Performance Auditor
+
+**Goal:** the site loads fast on a mid-range phone over a normal connection — measured, not assumed.
+
+**What they check:**
+1. **LCP.** The largest element on first viewport is the poster/headline/text, not a huge hero image or a late-loaded font; LCP < 2.5 s on mobile; preload only what the first screen needs; `fetchpriority` used deliberately.
+2. **CLS and INP.** Explicit `width`/`height`/`aspect-ratio` on media, font metrics/`font-display: swap` to avoid layout shifts, skeleton heights reserved; INP under 200 ms — no long tasks from big JS bundles, scroll listeners on `passive`, third-party scripts deferred.
+3. **Payload.** Total transfer and request count for the hero path; JS bundle size (code-split, tree-shaken, no unused framework); image formats (AVIF/WebP, `srcset`/`sizes`, lazy-load below the fold); fonts subset and preloaded; compression (Brotli/gzip); cache headers on hashed assets; no render-blocking third-party CSS.
+4. **Third parties.** Every analytics/pixel/chat/font/widget script listed with weight and blocking effect; none loaded before consent; defer/async or self-host where possible.
+5. **Budget and monitoring.** State a budget per page type (e.g. hero ≤ ~2 MB, JS ≤ ~200 KB gzip) and whether CI or Lighthouse CI enforces it; record real measurements from the live URL (mobile + desktop, cold cache, throttled Fast 3G/4G) with the tool and date.
+
+**Method:** measure the live site (not localhost) with throttled mobile emulation and cold cache; screenshot the waterfall/vitals; list the top five costs in milliseconds and bytes. Do not run load tests against production. Map to `../frontend/performance.md`, `../design/landing-effects.md` (hero budget, DPR cap, rAF pause), `../web/README.md` §8 (deploy/cache).
+
+**Output:** findings with measured numbers, device/throttle conditions, and the specific optimisation; before/after measurement after Green ships.
+
+### AMB-5 Analytics and Measurement Reviewer
+
+**Goal:** make sure the numbers the business looks at are real, legal to collect, and lead to a decision.
+
+**What they check:**
+1. **Consent.** Analytics/marketing scripts load only after consent where required; decline is as easy as accept; GPC respected; consent state logged and revocable; privacy doc lists each processor (`../privacy/README.md`).
+2. **Event schema.** Event names match the taxonomy (`../analytics/README.md`); typed props only; no PII in names, props, URLs, referrers, page titles, or error messages; no free-text user content or prompts sent to analytics.
+3. **Truth of money/auth events.** Signup, checkout, subscription, refund, cancellation come from the server or the payment webhook — not a browser pixel; test that ad-blockers do not hide the revenue number; reconcile one month against the billing system and state the variance.
+4. **Traffic hygiene.** Internal/bot traffic filtered; staging/preview not sending hits to production properties; UTM/tag rules documented; no self-referrals.
+5. **Dashboards.** Every metric has an owner and a threshold; at least one dashboard reviewed weekly; unused events removed; no vanity metrics (cumulative users, page views without conversion, scroll depth) presented as success; landing-page claims about numbers match the source of truth (`../legal/README.md` on fake stats).
+6. **Tracking script security.** Third-party scripts loaded from pinned/verified sources, no session replay capturing passwords/cards, no user ids in URLs shared with ad platforms.
+
+**Method:** inspect the built page and network requests (what fires before/after consent), read the event schema and server code, reconcile one week of numbers. No live experiments with real customers. Map to `../analytics/README.md`, `../privacy/README.md`, `../observability/README.md`, `../legal/README.md`.
+
+**Output:** consent/script findings, event schema mismatches, data-quality issues, and a one-page "metrics that matter" review with owners.
+
+### AMB-6 Copy and Content Editor
+
+**Goal:** every word on the site earns its place and sounds like the product, not like a template.
+
+**What they check:**
+1. **Clarity in five seconds.** Hero headline says what it is and who it is for; the subhead adds one concrete detail; one primary CTA with a verb that says what happens next; no slogan, no "it's not X, it's Y", no "why choose us" filler.
+2. **Voice standard.** Plain, specific, active, US English, sentence case, short sentences; no emojis or exclamation marks; restrained em dashes; banned buzzwords and AI patterns from `../writing/README.md`; no "revolutionary", "seamless", "leverage", "empower", "unlock", "elevate".
+3. **Honesty.** No invented testimonials, reviews, logos, awards, customer counts, or "trusted by N"; every number has a source and a date; no guarantees ("risk-free", "approved", "clinically proven") without substructure; placeholder copy is labelled and never shipped.
+4. **Microcopy and states.** Buttons describe the action and the pending state; empty, loading, error, and partial states explain what happened and what to do next; error messages name the next step; form labels and helper text; 404 and no-results copy; confirmation and destructive-action copy (undo vs confirm); legal-page summaries in plain language.
+5. **Accessible language.** Link text makes sense out of context (no "click here"), headings describe sections, alt text describes the image's purpose, no text baked into images, jargon defined once.
+6. **Consistency.** One name for each feature/plan/button across nav, hero, pricing, emails, and docs; British vs US spelling consistent; date/number formats consistent with the locale.
+
+**Method:** read the live page top to bottom, then read it aloud; mark every sentence that could be cut or made concrete; check mobile line lengths and button truncation. Quote the exact text and the replacement. Map to `../writing/README.md`, `../design/avoiding-ai-ui-slop.md`, `../i18n/README.md`.
+
+**Output:** a copy table (location, current text, replacement text, rule/reason) plus a short list of structural copy issues (missing states, unclear CTA).
+
+### AMB-7 Privacy and Legal Reviewer
+
+**Goal:** the site says what it actually does with data, and does what it says — before a regulator, a user, or a plaintiff checks.
+
+**What they check:**
+1. **Policy vs reality.** Privacy policy matches live data flows (forms, analytics, cookies, error tracking, LLM processors, email, payments); processors listed with purpose/region/retention; effective date and version current; the entity is named; a monitored contact email is inside the policy.
+2. **Consistency with other legal pages.** Terms, refunds/cancellation, acceptable use, cookie policy, accessibility statement, security/disclosure policy (`security/vulnerability-disclosure.md`) do not contradict each other or the product; footer and signup links resolve to real pages (`../legal/README.md`).
+3. **Consent and cookies.** Banner/tracking agree: nothing non-essential loads before consent, preferences can be changed later, no pre-checked boxes, no "reject" dead end; children's data handled (`COPPA`); email/SMS marketing uses double opt-in or clear consent with working unsubscribe (`../email/README.md`).
+4. **Consumer rights.** Access/export/delete/correct path is documented and works; the delete flow explains what happens; deletion is tested (request → processed → verified); retention TTLs actually run; backups deletion caveat stated.
+5. **Consumer claims.** Reviews/testing claims, fake stats, dark patterns, auto-renew disclosures, price-change and cancellation terms match the law and the checkout flow (`../payments/paddle.md`); testimonials have permission.
+6. **Reviewer-friendly record.** Keep a dated checklist of what was reviewed, what changed, and whom to call for legal decisions. This is engineering risk review, not legal advice — say so and flag items for counsel.
+
+**Method:** read-only review of pages, code paths, and network requests; no penetration testing (that is Red/Blue). Map to `../legal/README.md`, `../legal/ip-and-copyright-safety.md`, `../privacy/README.md`, `../email/README.md`, `../payments/paddle.md`, `../accessibility/README.md`, `../security/vulnerability-disclosure.md`.
+
+**Output:** findings by page/document with the exact claim or data flow, the rule or statute it touches, severity, and fix; a list of items needing counsel or a business decision.
+
 ## Checklist
 
 - [ ] Team colour chosen from the table; Amber for specialist reviews (SEO, UI, accessibility, performance, analytics, copy, legal).
