@@ -8,7 +8,7 @@
       "docs": ["design/README.md", "design/avoiding-ai-ui-slop.md", "writing/README.md", "i18n/README.md", "frontend/seo.md"],
       "must": [
         {"rule": "UI-01", "check": "No bento grid / mixed-size tile mosaic in markup or CSS."},
-        {"rule": "UI-02", "check": "Fonts are the project tokens; no Inter/Geist/Space Grotesk/IBM Plex Mono imported, linked, or listed in font-family. IBM Plex Sans is allowed as the UI sans, but not IBM Plex Mono."},
+        {"rule": "UI-02", "check": "Fonts are the project tokens; no Inter/Geist/Space Grotesk/IBM Plex Mono/JetBrains Mono imported, linked, or listed in font-family. IBM Plex Sans is allowed as the UI sans, but not IBM Plex Mono."},
         {"rule": "UI-04", "check": "No box-shadow/Tailwind shadow-* drop shadows on cards/buttons/modals; focus-visible ring still present."},
         {"rule": "UI-05", "check": "No sparkle icon/glyph anywhere."},
         {"rule": "UI-06", "check": "No basic pastel palette; neutral surfaces + one contrast-checked accent."},
