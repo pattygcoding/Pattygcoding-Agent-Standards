@@ -2,7 +2,7 @@
 
 Visual and interaction standards for websites and apps in this account. The goal is interfaces that look deliberate, feel fast, and work for everyone.
 
-> See also: [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md) — the specific tells of AI-generated UI and its **hard bans** (no bento grids, drop shadows, Liquid Glass, sparkles, pastel palettes, coloured left stripes, terminal-window mockups, checkmark bullets, emojis, Lucide icons, spinners-for-loading, Inter/Geist/Space Grotesk, "it's not X, it's Y" copy) plus five states and how to prompt against them. [`tokens.md`](tokens.md) — token layers/naming, contrast pairs, z-index scale, component contracts, keyboard traps. [`ux-principles.md`](ux-principles.md) — ten interaction/UX rules: pulse to confirm, expand the same element, crossfade icons with blur, rubber band past the edge, pause gracefully, stage the focus, Fitts's law, Hick's law, Doherty threshold (~400 ms), motion with purpose. [`landing-effects.md`](landing-effects.md) — front-page signature effects to consider (exploded-video scroll assembly, drag before/after hero, liquid distortion transition) with reduced-motion fallbacks, keyboard/aria, no scroll-jacking, performance budgets and tests.
+> See also: [`avoiding-ai-ui-slop.md`](avoiding-ai-ui-slop.md) — the specific tells of AI-generated UI and its **hard bans** (no bento grids, drop shadows, Liquid Glass, sparkles, pastel palettes, coloured left stripes, terminal-window mockups, checkmark bullets, emojis, Lucide icons, spinners-for-loading, Inter/Geist/Space Grotesk/IBM Plex Mono, "it's not X, it's Y" copy) plus five states and how to prompt against them. [`tokens.md`](tokens.md) — token layers/naming, contrast pairs, z-index scale, component contracts, keyboard traps. [`ux-principles.md`](ux-principles.md) — ten interaction/UX rules: pulse to confirm, expand the same element, crossfade icons with blur, rubber band past the edge, pause gracefully, stage the focus, Fitts's law, Hick's law, Doherty threshold (~400 ms), motion with purpose. [`landing-effects.md`](landing-effects.md) — front-page signature effects to consider (exploded-video scroll assembly, drag before/after hero, liquid distortion transition) with reduced-motion fallbacks, keyboard/aria, no scroll-jacking, performance budgets and tests.
 
 ## Layout and hierarchy
 
@@ -44,8 +44,8 @@ Visual and interaction standards for websites and apps in this account. The goal
 
 - **Two families max:** one UI/body sans, optionally a matching display cut, and one monospace for code, labels/eyebrows, and tabular data.
 - **Use the project's font tokens.** Never introduce a random Google Font in a component; adding a family is a design-system change and needs a reason.
-- **Banned fonts: Inter, Geist (Sans/Mono), Space Grotesk** — never add, link, or leave them in `font-family` stacks. pattygcoding.com sites use **IBM Plex Sans** + **IBM Plex Mono**; replace any banned family with IBM Plex.
-- Acceptable sans: IBM Plex Sans (default), Public Sans, Source Sans 3, Manrope, Satoshi (if licensed), or the platform UI stack. Acceptable mono: IBM Plex Mono (default), JetBrains Mono, or `ui-monospace`. Avoid script/handwriting, decorative serifs in body copy, condensed fonts for long text.
+- **Banned fonts: Inter, Geist (Sans/Mono), Space Grotesk, IBM Plex Mono** — never add, link, or leave them in `font-family` stacks. pattygcoding.com sites use **IBM Plex Sans** for UI; never IBM Plex Mono for labels, code, or metadata. Replace banned families with an allowed family.
+- Acceptable sans: IBM Plex Sans (default), Public Sans, Source Sans 3, Manrope, Satoshi (if licensed), or the platform UI stack. Acceptable mono: JetBrains Mono, Azeret Mono, Martian Mono, Fragment Mono, Spline Sans Mono, or `ui-monospace`. IBM Plex Mono is banned. Avoid script/handwriting, decorative serifs in body copy, condensed fonts for long text.
 - **Two weights** (400 body, 500/600 emphasis). No weight 300 for body, no faux bold/italic, uppercase only for short labels with letter-spacing.
 - **Type scale:** 4–6 token sizes, body ≥ 16px, line-height 1.5–1.7 body / 1.15–1.35 headings.
 - **Measure:** long copy capped at 45–75 characters (65ch). **Tabular numbers** for prices, metrics, timestamps, and tables.
@@ -114,7 +114,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 - [ ] Landing page leads with a real demo video at/near the top (short, muted, poster, pause control, reduced-motion safe), not a decorative scroll effect.
 - [ ] No fake reviews/testimonials/ratings/logos/customer counts; every piece of social proof is real, permissioned, traceable, and current.
 - [ ] Images are generated/self-made where possible (AI with commercial licence or hand-built SVG/charts); real photos only when properly licensed/CC0 and recorded in credits; no AI faces presented as real customers/staff.
-- [ ] Fonts come from the project's font tokens (max two families, two weights); **no Inter, Geist, or Space Grotesk**; no random web font added.
+- [ ] Fonts come from the project's font tokens (max two families, two weights); **no Inter, Geist, Space Grotesk, or IBM Plex Mono**; no random web font added.
 - [ ] Every loading area uses a **skeleton loader** matching the final layout — no spinners over data views, no "Loading…" text.
 - [ ] Copy has no "it's not X, it's Y" / "not just X" constructions.
 - [ ] Responsive at 320/768/1024/1440; no overflow; touch targets ≥ 44px.
