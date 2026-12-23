@@ -12,11 +12,11 @@
     },
     {
       "id": "UI-02",
-      "rule": "No Inter, Geist (Sans or Mono), or Space Grotesk fonts.",
+      "rule": "No Inter, Geist (Sans or Mono), Space Grotesk, or IBM Plex Mono fonts.",
       "severity": "must",
       "enforcement": "ci",
       "doc": "design/avoiding-ai-ui-slop.md#typography-and-font-choices",
-      "check": "grep font-family/fontsource/Google Fonts for Inter|Geist|Space Grotesk"
+      "check": "grep font-family/fontsource/Google Fonts for Inter|Geist|Space Grotesk|IBM Plex Mono"
     },
     {
       "id": "UI-03",
