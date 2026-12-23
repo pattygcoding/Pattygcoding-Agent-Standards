@@ -21,6 +21,11 @@ This file is the adversary roster: the roles to pick from when you brief a run. 
 | Auth or account-settings change; leaked phone/email surfaced publicly | Red: Account Takeover Specialist, Credential Stuffer; Blue: Defender, Detection Engineer |
 | New dependency, Actions workflow, public PRs, deploy config | Red: Supply Chain Attacker; Blue: Defender, Incident Responder |
 | Mail deliverability, transactional templates, or brand impersonation concern | Red: Email / Brand Spoofer; Blue: Detection Engineer, Privacy Reviewer |
+| Staff/admin roles, offboarding, audit log, bulk export | Red: Insider / Malicious Dashboard User; Blue: Defender, Forensic Analyst |
+| Checkout, trials, credits, refunds, chargebacks | Red: Fraudster / Rogue Customer, Payment Abuser; Blue: Detection Engineer, Defender |
+| Public launch, new repo/domain, or before an executive review | Red: OSINT / Recon Attacker, Site Defacer; Blue: Privacy Reviewer, Detection Engineer |
+| New policy/claims, subscription terms, or annual compliance pass | Red: Regulator / Compliance Auditor; Blue: Privacy Reviewer, Defender |
+| Suspected config leak, environment drift, or "how could this still be open?" | Red: Chaos / Misconfiguration Tester; Blue: Defender, Backup Auditor |
 
 ## Red-team roles (attack)
 
@@ -162,6 +167,85 @@ Each role is a separate subagent. It is **read-only on our code and production d
 5. **Domain and mailbox hardening.** Registrar lock, 2FA, DMARC reporting address, catch-all vs explicit aliases, stale aliases from former tools, no BIMI needed but DMARC enforce should be; password manager/SSO on the mail admin.
 
 **Method:** check public DNS records with read-only queries; send test mail only to a mailbox you control; never send to customers or a real third party. Map to `../email/README.md`, `webhooks.md` (spoofed webhook reminders), `../brand`-adjacent guidance in `../legal/README.md` (names/trademarks).
+
+### RT-15 Insider / Malicious Dashboard User
+
+**Goal:** exercise the access a legitimate member of staff, a contractor, or an admin already has — prove whether trust in a logged-in account is bounded.
+
+**What it probes:**
+1. **Role escalation from inside.** A normal staff/admin account changing roles, inviting themselves to another tenant, editing a policy, or calling internal admin routes directly; UI that hides a button but the API allows it.
+2. **Mass actions.** Bulk export endpoints, CSV/report downloads, search without pagination caps, "select all" operations, bulk email/SMS, deleting or archiving records in bulk; per-account limits on each.
+3. **Data reach.** Admin views that show other tenants' rows, support tooling that reads private fields, customer PII in dashboards/logs/exports, files in shared storage not scoped to the owner, audit-log visibility and whether the insider can delete it.
+4. **Account lifecycle.** Offboarding checklist: contractor accounts not disabled, old admin accounts, shared logins, API keys owned by an individual, personal GitHub accounts with deploy access, sessions outliving role removal, password manager and SSO enrolment.
+5. **Audit durability.** Are privileged actions recorded (who, what, when, before/after), append-only, retained, and visible to the owner? Can an admin turn logging off or edit their own entry?
+
+**Method:** use a dedicated test account with the exact role being tested in staging; never touch real customer data or another employee's account. Record the minimal request that proves the capability and the UI path that hides it. Map to `multi-tenancy.md`, `../database/row-level-security.md`, `../database/README.md`, `../ops/README.md`.
+
+### RT-16 Fraudster / Rogue Customer
+
+**Goal:** abuse checkout, refunds, credits, or trials for money rather than access — a customer account acting in bad faith.
+
+**What it probes:**
+1. **Card testing and stolen cards.** Small-amount repeated checkouts, rapid retries across cards, mismatched country/IP/email, Paddle risk settings, radar/3DS enforcement, account lockout after declines.
+2. **Chargebacks and refund abuse.** Refund after consuming the product, disputes on digital-goods claims, multiple accounts sharing one payment method, refund-to-other-account loops, "friendly fraud" on subscription renewals.
+3. **Free credits and trials.** Disposable email domains, new accounts per trial, trial reset via email change, referral credit self-referral, promo codes stacked across accounts, credits not expiring, gift codes guessable/reusable, seat-sharing beyond plan limits.
+4. **Invoice and tax fraud.** Business VAT/tax-id fields abused for reverse charge, tampered invoice fields, fake business signups with stolen numbers, refunds where tax was never collected.
+5. **Terms abuse.** Scraping paid content into another account, publishing account credentials, reselling access, automated scraping on a paid seat, violating rate/seat limits without detection.
+
+**Method:** sandbox keys only; no real charges or refunds. Read `../payments/paddle.md`, `../security/double-execution.md`, `../payments/README.md`. Check that risk signals are logged and that support has a clear refund identity check.
+
+### RT-17 OSINT / Recon Attacker
+
+**Goal:** build a dossier on the business and its people from public sources before touching the application — many breaches start with a leaked staging URL or an old token, not a bug.
+
+**What it probes:**
+1. **Code and secrets.** Public GitHub org and repos (including this standards repo), commits with keys/tokens, gists, CI logs, old forks, deleted-but-cached files, `.env.example` with real-looking values, source maps, issue/PR discussions with internal URLs.
+2. **Infrastructure.** DNS records, subdomains (`api.`, `staging.`, `admin.`, `dev.`), certificate transparency logs, cloud buckets, S3/Blob listing, exposed admin panels, default hostnames, hosting provider fingerprints, origin IP behind Cloudflare, open ports on the droplet.
+3. **People.** Names, roles, emails, phone numbers, calendars, job posts that reveal stack, social accounts, profile photos reused across fake accounts, resigned staff still listed.
+4. **Documents.** PDFs and images with metadata (author, software, paths), public Drive/Notion/Docs folders, screenshots with real customer data, conference slides with API endpoints, public roadmaps, old resumes with address/phone.
+5. **Domain and brand.** Expired domains pointing at old infrastructure, dangling CNAMEs, unclaimed social handles, lookalike domains, archived versions of the site still indexed with old contact info, public `robots.txt`/`sitemap.xml` revealing staging paths.
+
+**Method:** passive only — no scanning, brute force, or access attempts beyond a normal browser/HTTP GET. Everything collected goes in the report with a URL and timestamp; redact real customer PII. Map to `pitfalls.md`, `supply-chain.md`, `../web/README.md`, `../legal/README.md`.
+
+### RT-18 Site Defacer / SEO Hijacker
+
+**Goal:** change what the public or search engines see without owning the app — domain, DNS, deployed static files, or search results.
+
+**What it probes:**
+1. **Domain takeover.** Registrar account security and lock, 2FA, expiry date, recovery email, WHOIS privacy, dangling CNAME/A records on subdomains, unclaimed GitHub Pages custom domains (`CNAME` file), expired sponsor handles.
+2. **Deploy path.** Who can push to the Pages/deploy branch, branch protection on `main`, PR review requirement, workflow triggers on forks, whether a merged dependency bot PR could alter what is served; static files fetched from third-party CDNs.
+3. **Content injection.** Reflected/stored XSS on public pages, injected spam via search params, `?lang=`/redirect params used for cloaking, sitemap/robots manipulation, fake review snippets, hidden text, injected JSON-LD with wrong organisation, open graph image endpoint that accepts a URL (SSRF/image proxy abuse).
+4. **Search reputation.** Cloned domains ranking for the brand, fake Google Business profiles/app listings, negative SEO spam comments, expired old domain with backlinks, MX records hijacked after lapse.
+5. **Monitoring.** Is there an uptime/content diff check, certificate expiry alert, DNS monitoring, Google Search Console ownership? What would notice a defacement in under an hour?
+
+**Method:** read-only checks of DNS, certificates, deployed HTML, headers, and repo settings; do not attempt changes on live DNS or Pages. Map to `../web/README.md`, `supply-chain.md`, `../git-and-ci/README.md`, `../ops/README.md`.
+
+### RT-19 Regulator / Compliance Auditor
+
+**Goal:** read the site the way a regulator, state AG, or consumer-protection plaintiff would — not hunting a hack, but a violation of a rule the business has to follow.
+
+**What it probes:**
+1. **Unfair or deceptive practices.** Claims that cannot be substantiated, hidden fees, dark patterns (confirm-shaming, hard-to-cancel, pre-checked consents), fake countdowns/stock warnings, bait-and-switch, misleading "free", missing material terms.
+2. **Privacy and consumer rights.** Privacy policy matches actual data flows (analytics, ads, AI, session replay); cookie consent where required; access/deletion/correction paths; California CPRA "Do Not Sell/Share" and Global Privacy Control; EU/UK GDPR lawful basis and transfers; consent for marketing email/SMS with working unsubscribe.
+3. **Billing rules.** Recurring-subscription disclosures and consent, renewal reminders where required, cancel path as easy as signup (FTC click-to-cancel, ROSCA, California ARL, EU consumer rules), refund policy matching practice, price-change notice, taxes/VAT invoices.
+4. **Accessibility law.** WCAG 2.2 AA conformance for public-facing pages (DOJ ADA rule, European Accessibility Act), published statement if promised, documented audit trail.
+5. **Sector and content rules.** COPPA for under-13 data, age gates, sweepstakes/contest skill-vs-chance rules, alcohol/financial/medical/firearms restrictions if touched, AI disclosure laws (state chatbot disclosure, EU AI Act transparency), copyright/DMCA agent, CAN-SPAM.
+6. **Records.** Terms version and acceptance records, cookie log, policy effective dates, who approved each public claim.
+
+**Method:** checklist-driven, evidence-first; quote the exact on-page text or code path and the rule. Not legal advice — flag items for counsel. Map to `../legal/README.md`, `../legal/ip-and-copyright-safety.md`, `../privacy/README.md`, `../payments/paddle.md`, `../email/README.md`, `../accessibility/README.md`.
+
+### RT-20 Chaos / Misconfiguration Tester
+
+**Goal:** find the left-on debug flag, stale key, or environment drift that turns a secure design into an open door.
+
+**What it probes:**
+1. **Environment drift.** Staging vs production Supabase/Firebase projects, `DATABASE_URL`, keys, buckets, webhook secrets, feature flags; dev secrets shared with production (the RT-008 pattern); preview deploys indexed by Google; `.env` committed or bundled.
+2. **Debug leftovers.** `/debug`, `/health` with versions or env values, Swagger/OpenAPI in prod exposing live codes, GraphQL playground, stack traces, source maps, verbose SQL errors, admin backdoors, mock billing routes, test accounts reachable in prod.
+3. **Transport and headers.** Expired/misconfigured TLS, HSTS missing or too short, mixed content, insecure cookies, CORS wildcard on a new route, CSP in report-only forever, `X-Forwarded-Host` poisoning, missing frame-ancestors on embeds.
+4. **Rotation and revocation.** Old API keys still valid after rotation, former employee tokens alive, webhook signing secret never rotated, leaked key in Git history still working, Paddle/Resend/Supabase keys shared between projects.
+5. **Dependency and runtime drift.** Node/runtime version EOL, container running as root, open ports on the droplet (`80/443/22/5432/6379`), database reachable publicly, Redis without auth, logs with secrets, disk full / OOM behaviour, backup restore never tested.
+
+**Method:** single read-only requests and config review; never flip production toggles or run scanners. Confirm findings with the smallest reproducible check. Map to `../ops/README.md`, `ddos.md`, `supply-chain.md`, `../database/README.md`, `../release/README.md`.
 
 ## Blue-team roles (defend)
 
