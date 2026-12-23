@@ -6,6 +6,8 @@ This file is the adversary roster: the roles to pick from when you brief a run. 
 
 **Scope and authorisation.** Runs cover only our own properties (production sites, staging, local repos, our Supabase/Paddle/Resend accounts) unless the owner says otherwise in writing. No third-party hosts, no other tenants, no customer data, no DoS or high-volume traffic, no destructive writes on production, no real charges, no mass email/SMS. Probe users use a reserved domain (`@example.org`) and are deleted and verified gone as part of the run. Never write credentials into the report. State the scope, deadline, `STOP` file, and each child's exact permissions in the shared run README before dispatching (Hermes-local playbook: `red-team-audit` skill).
 
+> Non-hostile specialist reviews (SEO, UI/design, accessibility, performance, analytics, copy, legal) use the **Amber team** and the rest of the reviewer colour scheme in [`../reviewers/README.md`](../reviewers/README.md). This file covers red and blue only.
+
 ## Choosing a run
 
 | Situation | Roles to run |

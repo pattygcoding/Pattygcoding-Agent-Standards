@@ -39,6 +39,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | Size limits (uploads, bodies, archives, images, quotes) / rendering raw HTML | `security/file-uploads.md`, `security/xss.md` |
 | DDoS / abuse / traffic spike resistance, staying up under flood, cost attacks | `security/ddos.md`, `api/rate-limiting.md`, `ops/README.md` |
 | Red-team / blue-team subagent runs, picking attacker/defender roles, security exercise scope | `security/red-blue-teams.md`, `security/README.md` |
+| SEO review, UX/UI design review, non-hostile specialist review runs | `reviewers/README.md`, `frontend/seo.md`, `design/README.md`, `writing/README.md` |
 | LLM prompt injection / AI cost abuse / model tool misuse test | `security/red-blue-teams.md` (RT-11), `ai/llm-features.md`, `ai/pitfalls.md`, `security/ddos.md` |
 | Account takeover paths: reset poisoning, email/phone change, OTP, OAuth, sessions | `security/red-blue-teams.md` (RT-12), `security/pitfalls.md`, `security/crypto.md`, `security/csrf.md` |
 | Dependency/build/CI supply-chain review, public PR risk | `security/red-blue-teams.md` (RT-13), `security/supply-chain.md`, `git-and-ci/README.md` |
@@ -94,6 +95,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | [`i18n/`](i18n/README.md) | The English locale file (`en.json` or `en_us.json`, per repo) as the source of truth, placeholders, key naming, locale hygiene |
 | [`testing/`](testing/README.md) | What to test, how to test it, E2E/visual regression, CI gates |
 | [`database/`](database/README.md) | Schema changes, migrations, query safety, money and time data, performance and locking |
+| [`reviewers/`](reviewers/README.md) | Non-adversarial reviewer teams: Amber specialist reviewers (SEO expert, UI/Figma designer who only screenshots + recommends mockups), team colours (amber/green/purple/white/gold/gray/orange), reviewer run rules |
 | [`web/`](web/README.md) | Classic website weak spots: double-submits, timezones, non-happy states, mobile quirks, auth edges, history/deep links, email deliverability, cache invalidation; plus [`domains-and-dns.md`](web/domains-and-dns.md) (registrar, DNS, TLS, SPF/DKIM/DMARC, CAA, monitoring) |
 | [`git-and-ci/`](git-and-ci/README.md) | Commits, branches, PRs, CI workflows, red-CI discipline, repo hardening, deploys |
 | [`release/`](release/README.md) | Versioning, changelogs, tags/GitHub Releases, release checklist, staged rollouts, deprecation/sunsetting |
@@ -226,3 +228,5 @@ A rule may be waived when the cost clearly outweighs the risk (a throwaway spike
 - [`web/domains-and-dns.md`](web/domains-and-dns.md) — registrar lock/auto-renew, DNS change hygiene, dangling CNAME/subdomain takeover, CAA/DNSSEC, TLS/HSTS/cert renewal, SPF/DKIM/DMARC, cache and deploy verification, monitoring checklist.
 - [`analytics/README.md`](analytics/README.md) — measurement and events: event taxonomy, no PII in analytics, consent gating, server-side money/auth events, dashboards with owners, no vanity or fake metrics.
 - [`ai/costs-and-routing.md`](ai/costs-and-routing.md) — AI cost and model routing: cheapest capable model with live-verified pricing, per-request/per-user/global caps and kill switch, cost logging, caching/batching, deterministic fallbacks, failover, monthly review.
+
+- [`reviewers/README.md`](reviewers/README.md) — reviewer teams beyond red/blue: team colours (Amber specialist review, Green remediation, Purple joint, White referee, Gold owner, Gray external, Orange education), Amber roles AMB-1 SEO Expert and AMB-2 UI/Figma Designer (screenshots + recommended mockups, never edits code), run rules and checklist.
