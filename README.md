@@ -31,7 +31,8 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | Landing page / hero / demo video / front-page "signature moment" (scroll effects, before/after) | `design/landing-effects.md`, `design/avoiding-ai-ui-slop.md`, `frontend/performance.md`, `accessibility/README.md` |
 | Adding/changing user-facing copy or a locale | `i18n/README.md` |
 | New endpoint, API change, validation, rate limits | `api/README.md`, `api/rate-limiting.md`, `api/versioning.md`, `security/README.md` |
-| Auth, sessions, login, permissions, multi-user data | `security/README.md`, `security/pitfalls.md`, `security/multi-tenancy.md`, `security/csrf.md` |
+| Auth, sessions, login, permissions, multi-user data | `security/README.md`, `security/pitfalls.md`, `security/login-and-signup.md`, `security/multi-tenancy.md`, `security/csrf.md` |
+| Signup bot abuse, Google vs Apple sign-in, password reset limits, keys in client app, delete-account flow | `security/login-and-signup.md`, `api/rate-limiting.md`, `privacy/README.md`, `mobile/ios.md` |
 | Auth/security bug or hardening pass | `security/pitfalls.md`, `security/xss.md`, `security/injection.md`, `security/double-execution.md` |
 | Running an external program/CLI/script with any user or LLM input | `security/shell-execution.md`, `security/injection.md` |
 | Passwords, tokens, hashing, encryption, randomness, JWT | `security/crypto.md` |
@@ -66,7 +67,9 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | Background job, queue, cache, cron | `jobs/README.md`, `observability/README.md` |
 | Email sending, newsletters, email footers | `email/README.md`, `web/README.md` §7 |
 | SEO, OG cards, sitemap, prerender | `frontend/seo.md` |
-| Performance, bundle size, WASM/worker limits | `frontend/performance.md` |
+| Performance, bundle size, WASM/worker limits | `frontend/performance.md`, `frontend/delivery.md` |
+| Lazy loading, code-splitting chunks, image compression, minifying JS/CSS, CDN, caching API responses | `frontend/delivery.md`, `frontend/performance.md`, `web/README.md` §8 |
+| Slow backend: load balancer, DB indexes, N+1, connection pooling, server-side cache, pagination, compress API payloads | `ops/scaling.md`, `database/performance.md`, `api/README.md` |
 | Tests, E2E, visual regression, CI gates | `testing/README.md`, `testing/browser-e2e.md` |
 | Commits, PRs, CI, deploy, rollback, repo settings | `git-and-ci/README.md`, `release/README.md`, `ops/README.md` |
 | Logging, metrics, alerts, error tracking | `observability/README.md` |
@@ -157,6 +160,8 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 - [`database/performance.md`](database/performance.md) — index-backed queries, statement/lock timeouts, zero-downtime expand/contract migrations, replica lag.
 - [`testing/browser-e2e.md`](testing/browser-e2e.md) — E2E/visual regression: when to add, deterministic seeds, axe checks, CI policy, flake quarantine.
 - [`frontend/performance.md`](frontend/performance.md) — Core Web Vitals and bundle budgets, virtualisation thresholds, WASM/worker limits, memory-leak checks.
+- [`frontend/delivery.md`](frontend/delivery.md) — payload delivery: lazy loading, chunk splitting, image compression, minify JS/CSS, CDN, API response caching.
+- [`ops/scaling.md`](ops/scaling.md) — scaling and backend speed: load balancer + stateless app, DB indexes, killing N+1s, connection pooling, server-side caching of expensive queries, pagination, compressing API payloads, plus a coverage table for the classic optimisation list.
 - [`frontend/seo.md`](frontend/seo.md) — SPA prerender pattern (Takeoff Engine: `SeoHead` + `scripts/prerender-public.mjs` → static per-route HTML, head dedupe), OG/Twitter cards with raster `og-preview.png`, JSON-LD, robots/sitemap with `hreflang`, 404 SPA fallback, CI checks.
 - [`design/tokens.md`](design/tokens.md) — token layers/naming, light/dark contrast pairs, z-index scale, component contracts, overflow/copy limits, keyboard traps.
 - [`email/README.md`](email/README.md) — Email compliance: the US CAN-SPAM physical postal address requirement for promotional email, ad labelling, one-click unsubscribe, suppression lists, and EU/UK/CA rules.
@@ -230,3 +235,5 @@ A rule may be waived when the cost clearly outweighs the risk (a throwaway spike
 - [`ai/costs-and-routing.md`](ai/costs-and-routing.md) — AI cost and model routing: cheapest capable model with live-verified pricing, per-request/per-user/global caps and kill switch, cost logging, caching/batching, deterministic fallbacks, failover, monthly review.
 
 - [`reviewers/README.md`](reviewers/README.md) — reviewer teams beyond red/blue: team colours (Amber specialist review, Green remediation, Purple joint, White referee, Gold owner, Gray external, Orange education), Amber roles AMB-1 SEO Expert, AMB-2 UI/Figma Designer (screenshots + recommended mockups, never edits code), AMB-3 Accessibility Auditor, AMB-4 Performance Auditor, AMB-5 Analytics and Measurement Reviewer, AMB-6 Copy and Content Editor, AMB-7 Privacy and Legal Reviewer; run rules and checklist.
+
+- [`security/login-and-signup.md`](security/login-and-signup.md) — five signup/login failures that cause app rejections or takeovers: bot signups (verification, adaptive CAPTCHA/Turnstile, signup limits, disposable-email blocking), Google-but-no-Apple (Guideline 4.8 parity, Apple token verification, relay emails, account linking), unlimited password reset (per-email/IP/global limits, single-use short tokens, session revocation), secret keys in client/mobile bundles (only public keys, release scans, rotate first), no in-app account deletion (real workflow, cascading cleanup, subscription cancel, store review notes).
