@@ -95,17 +95,17 @@ while IFS= read -r f; do
   esac
 done <<< "$FILES"
 
-# 8) UI hard bans (design/avoiding-ai-ui-slop.md §0): Lucide icons, Inter/Geist/Space Grotesk/IBM Plex Mono, sparkle glyphs
+# 8) UI hard bans (design/avoiding-ai-ui-slop.md §0): Lucide icons, Inter/Geist/Space Grotesk/IBM Plex Mono/JetBrains Mono, sparkle glyphs
 while IFS= read -r f; do
   case "$f" in
     *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs|*.vue|*.svelte|*.css|*.scss|*.html|*.json)
-      if grep -nE "from ['\"]lucide-react|from ['\"]lucide['\"]|require\(['\"]lucide-react|@fontsource/(inter|geist|space-grotesk|ibm-plex-mono)|fonts\.googleapis\.com/[^\"' ]*(Inter|Geist|Space\+Grotesk|IBM\+Plex\+Mono)|@fontsource-variable/(inter|geist|space-grotesk|ibm-plex-mono)" "$f" >/dev/null 2>&1; then
-        note "banned UI dependency/font in $f (no Lucide icons; no Inter/Geist/Space Grotesk/IBM Plex Mono — design/avoiding-ai-ui-slop.md §0)"
-        grep -nE "from ['\"]lucide-react|from ['\"]lucide['\"]|require\(['\"]lucide-react|@fontsource/(inter|geist|space-grotesk|ibm-plex-mono)|fonts\.googleapis\.com/[^\"' ]*(Inter|Geist|Space\+Grotesk|IBM\+Plex\+Mono)|@fontsource-variable/(inter|geist|space-grotesk|ibm-plex-mono)" "$f" | head -3 >&2
+      if grep -nE "from ['\"]lucide-react|from ['\"]lucide['\"]|require\(['\"]lucide-react|@fontsource/(inter|geist|space-grotesk|ibm-plex-mono|jetbrains-mono)|fonts\.googleapis\.com/[^\"' ]*(Inter|Geist|Space\+Grotesk|IBM\+Plex\+Mono|JetBrains\+Mono)|@fontsource-variable/(inter|geist|space-grotesk|ibm-plex-mono|jetbrains-mono)" "$f" >/dev/null 2>&1; then
+        note "banned UI dependency/font in $f (no Lucide icons; no Inter/Geist/Space Grotesk/IBM Plex Mono/JetBrains Mono — design/avoiding-ai-ui-slop.md §0)"
+        grep -nE "from ['\"]lucide-react|from ['\"]lucide['\"]|require\(['\"]lucide-react|@fontsource/(inter|geist|space-grotesk|ibm-plex-mono|jetbrains-mono)|fonts\.googleapis\.com/[^\"' ]*(Inter|Geist|Space\+Grotesk|IBM\+Plex\+Mono|JetBrains\+Mono)|@fontsource-variable/(inter|geist|space-grotesk|ibm-plex-mono|jetbrains-mono)" "$f" | head -3 >&2
       fi
-      if grep -nE "font-family[^;]*\b(Inter|Geist|Space Grotesk|IBM Plex Mono)\b|fontFamily[^,}]*['\"](Inter|Geist|Space Grotesk|IBM Plex Mono)" "$f" >/dev/null 2>&1; then
-        note "banned font (Inter/Geist/Space Grotesk/IBM Plex Mono) in $f — use the allowed project tokens"
-        grep -nE "font-family[^;]*\b(Inter|Geist|Space Grotesk|IBM Plex Mono)\b|fontFamily[^,}]*['\"](Inter|Geist|Space Grotesk|IBM Plex Mono)" "$f" | head -3 >&2
+      if grep -nE "font-family[^;]*\b(Inter|Geist|Space Grotesk|JetBrains Mono|IBM Plex Mono)\b|fontFamily[^,}]*['\"](Inter|Geist|Space Grotesk|JetBrains Mono|IBM Plex Mono)" "$f" >/dev/null 2>&1; then
+        note "banned font (Inter/Geist/Space Grotesk/IBM Plex Mono/JetBrains Mono) in $f — use the allowed project tokens"
+        grep -nE "font-family[^;]*\b(Inter|Geist|Space Grotesk|JetBrains Mono|IBM Plex Mono)\b|fontFamily[^,}]*['\"](Inter|Geist|Space Grotesk|JetBrains Mono|IBM Plex Mono)" "$f" | head -3 >&2
       fi
       if grep -n '✨' "$f" >/dev/null 2>&1; then
         note "sparkle glyph in $f (banned — design/avoiding-ai-ui-slop.md §0)"
