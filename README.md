@@ -49,6 +49,11 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | Domain/subdomain takeover, defacement, SEO hijack, DNS monitoring | `security/red-blue-teams.md` (RT-18), `web/README.md`, `git-and-ci/README.md` |
 | Regulator/AI disclosure/cookie/auto-renew compliance pass | `security/red-blue-teams.md` (RT-19), `legal/README.md`, `privacy/README.md`, `payments/paddle.md` |
 | Debug leftovers, environment drift, stale keys, open ports | `security/red-blue-teams.md` (RT-20), `ops/README.md`, `security/ddos.md`, `database/README.md` |
+| Analytics, events, conversion tracking, dashboards | `analytics/README.md`, `privacy/README.md`, `observability/README.md` |
+| Registrar, DNS, TLS, SPF/DKIM/DMARC, subdomain takeover, cert renewal | `web/domains-and-dns.md`, `email/README.md`, `security/accounts-and-access.md` |
+| Business accounts, 2FA/passkeys, GitHub org, key rotation, offboarding | `security/accounts-and-access.md`, `ops/README.md`, `security/pitfalls.md` |
+| Vulnerability disclosure, security.txt, safe harbour | `security/vulnerability-disclosure.md`, `legal/README.md` |
+| LLM spend, model choice, caps, fallbacks, provider failover | `ai/costs-and-routing.md`, `ai/llm-features.md`, `api/rate-limiting.md` |
 | Demand-letter / predatory-law-firm exposure check on the website (assets, FTC claims, privacy, accessibility) | `security/red-blue-teams.md` (RT-10), `legal/ip-and-copyright-safety.md`, `legal/README.md`, `privacy/README.md`, `accessibility/README.md` |
 | Images, fonts, videos, music, product names, copyright/DMCA risk | `legal/ip-and-copyright-safety.md`, `legal/README.md` |
 | Anything that charges money, grants credits, handles webhooks | `payments/README.md`, `payments/paddle.md`, `security/double-execution.md` |
@@ -89,7 +94,7 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 | [`i18n/`](i18n/README.md) | The English locale file (`en.json` or `en_us.json`, per repo) as the source of truth, placeholders, key naming, locale hygiene |
 | [`testing/`](testing/README.md) | What to test, how to test it, E2E/visual regression, CI gates |
 | [`database/`](database/README.md) | Schema changes, migrations, query safety, money and time data, performance and locking |
-| [`web/`](web/README.md) | Classic website weak spots: double-submits, timezones, non-happy states, mobile quirks, auth edges, history/deep links, email deliverability, cache invalidation |
+| [`web/`](web/README.md) | Classic website weak spots: double-submits, timezones, non-happy states, mobile quirks, auth edges, history/deep links, email deliverability, cache invalidation; plus [`domains-and-dns.md`](web/domains-and-dns.md) (registrar, DNS, TLS, SPF/DKIM/DMARC, CAA, monitoring) |
 | [`git-and-ci/`](git-and-ci/README.md) | Commits, branches, PRs, CI workflows, red-CI discipline, repo hardening, deploys |
 | [`release/`](release/README.md) | Versioning, changelogs, tags/GitHub Releases, release checklist, staged rollouts, deprecation/sunsetting |
 | [`docs/`](docs/README.md) | README rules, comments/docstrings, changelog format, architecture decision records (ADRs) |
@@ -101,7 +106,8 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 
 | Folder | What it covers |
 | --- | --- |
-| [`ai/`](ai/README.md) | Agent harness and LLM features: [agent loops and stop conditions](ai/agent-loops.md), [prompts/parsers/confidence gating](ai/llm-features.md), [common AI pitfalls](ai/pitfalls.md) |
+| [`ai/`](ai/README.md) | Agent harness and LLM features: [agent loops and stop conditions](ai/agent-loops.md), [prompts/parsers/confidence gating](ai/llm-features.md), [AI cost and model routing](ai/costs-and-routing.md), [common AI pitfalls](ai/pitfalls.md) |
+| [`analytics/`](analytics/README.md) | Measurement and events: event taxonomy, no PII in analytics/URLs, consent-gated tracking, server-side money/auth events, dashboards with owners, no vanity/fake metrics |
 | [`observability/`](observability/README.md) | Structured logs, correlation ids, PII redaction, metrics/SLOs, alerts, error budgets |
 | [`ops/`](ops/README.md) | Incident response, rollback vs forward-fix, feature-flag kill switches, postmortems, runbooks |
 
@@ -141,6 +147,8 @@ If a rule has no automated enforcement in a repo, say so in the PR instead of im
 - [`security/shell-execution.md`](security/shell-execution.md) — user input → shell: never build command strings; Node `execFile`/`spawn` argv arrays + no `shell:true`/`exec`, Python/Go equivalents, allowlisted commands/flags, leading-`-`/`--`/control-char guards, path confinement + realpath, minimal env/cwd/timeout/maxBuffer, LLM tool-call + CI `run:` equivalents, grep/SAST + hostile-payload tests, pitfalls, checklist.
 - [`security/ddos.md`](security/ddos.md) — DDoS and abuse resistance: threat model (volumetric, L7 floods, slowloris, cache-bypass, app-amplification, credential stuffing, scrapers, webhook spam, cost attacks), Cloudflare/CDN/WAF + origin hiding + firewall, server timeouts/body caps/bounded concurrency, per-route buckets and concurrency/cost guards (Express + NestJS specifics), monitoring/alerts, incident runbook (confirm → edge → protect origin → shed load → protect spend → review), load/abuse tests, checklist.
 - [`security/red-blue-teams.md`](security/red-blue-teams.md) — adversary roster for red-team/blue-team subagent runs: red roles (Hacker, Credential Stuffer, Payment Abuser, Webhook Spoofer, Tenant Hopper, Scraper, Injection Artist, Upload Bomber, DDoS Extortionist, Predatory Law Firm, AI/LLM Abuser, Account Takeover Specialist, Supply Chain Attacker, Email/Brand Spoofer, Insider/Malicious Dashboard User, Fraudster/Rogue Customer, OSINT/Recon Attacker, Site Defacer/SEO Hijacker, Regulator/Compliance Auditor, Chaos/Misconfiguration Tester) and blue roles (Defender, Detection Engineer, Incident Responder, Forensic Analyst, Privacy Reviewer, Backup Auditor), with goals, probes, evidence rules, stop conditions, run-picker table and brief checklist.
+- [`security/accounts-and-access.md`](security/accounts-and-access.md) — business account security: password manager, passkeys/TOTP, GitHub org hardening + branch protection, registrar/DNS/mail admins, secret inventory and rotation runbook, least-privilege staff roles, offboarding and quarterly access review.
+- [`security/vulnerability-disclosure.md`](security/vulnerability-disclosure.md) — `/.well-known/security.txt`, disclosure policy scope, safe harbour, reporter rules, response times, routing reports into the findings pipeline.
 - [`security/supply-chain.md`](security/supply-chain.md) — dependency/licence/CVE policy, lockfile integrity, pinned Actions, SBOM.
 - [`api/rate-limiting.md`](api/rate-limiting.md) — API rate limiting in depth: algorithms (token bucket, sliding window, concurrency), keying, 429 headers, per-stack implementations, LLM cost budgets, metrics, tests, checklist.
 - [`api/versioning.md`](api/versioning.md) — API contracts, backward compatibility, deprecation (`Sunset`/`Deprecation` headers), OpenAPI drift checks, error-envelope codes.
@@ -214,3 +222,7 @@ Before you finish:
 ## Exceptions
 
 A rule may be waived when the cost clearly outweighs the risk (a throwaway spike, a one-off script, a third-party constraint). When waiving one: state the reason in a code comment or PR note, keep the waiver as narrow as possible, and open a follow-up issue if it should be fixed later.
+
+- [`web/domains-and-dns.md`](web/domains-and-dns.md) — registrar lock/auto-renew, DNS change hygiene, dangling CNAME/subdomain takeover, CAA/DNSSEC, TLS/HSTS/cert renewal, SPF/DKIM/DMARC, cache and deploy verification, monitoring checklist.
+- [`analytics/README.md`](analytics/README.md) — measurement and events: event taxonomy, no PII in analytics, consent gating, server-side money/auth events, dashboards with owners, no vanity or fake metrics.
+- [`ai/costs-and-routing.md`](ai/costs-and-routing.md) — AI cost and model routing: cheapest capable model with live-verified pricing, per-request/per-user/global caps and kill switch, cost logging, caching/batching, deterministic fallbacks, failover, monthly review.
