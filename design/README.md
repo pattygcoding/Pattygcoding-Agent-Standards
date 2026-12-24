@@ -14,7 +14,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 
 ## Typography
 
-- Limit to 2 font families (a sans for UI/body, monospace for code/eyebrows/labels where the design uses it).
+- One UI sans for all readable text (headings, body, labels, tags, metadata); add monospace only for real code blocks or terminal output, never for small/eyebrow labels (UI-36).
 - Body text at least 16px, line-height ~1.5–1.7; measure (line length) 50–75 characters.
 - Sentence case; comfortable weights; don't use ALL CAPS for long text.
 - Avoid faux bold/italic and more than 2 weights per family.
@@ -42,7 +42,7 @@ Visual and interaction standards for websites and apps in this account. The goal
 
 ## Typography and font choices
 
-- **Two families max:** one UI/body sans, optionally a matching display cut, and one monospace for code, labels/eyebrows, and tabular data.
+- **One UI family, plus mono only for real code:** one UI/body sans (optionally a matching display cut) for headings, body, labels, metadata, tags, and tabular data; monospace only for actual code blocks/terminal output, never labels or eyebrows (UI-36).
 - **Use the project's font tokens.** Never introduce a random Google Font in a component; adding a family is a design-system change and needs a reason.
 - **Banned fonts: Inter, Geist (Sans/Mono), Space Grotesk, IBM Plex Mono, JetBrains Mono** — never add, link, or leave them in `font-family` stacks. pattygcoding.com sites use **IBM Plex Sans** for UI; never IBM Plex Mono for labels, code, or metadata. Replace banned families with an allowed family.
 - Acceptable sans: IBM Plex Sans (default), Public Sans, Source Sans 3, Manrope, Satoshi (if licensed), or the platform UI stack. Acceptable mono: Azeret Mono, Martian Mono, Fragment Mono, Spline Sans Mono, or `ui-monospace`. IBM Plex Mono is banned. Avoid script/handwriting, decorative serifs in body copy, condensed fonts for long text.
