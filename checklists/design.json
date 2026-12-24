@@ -281,6 +281,14 @@
       "enforcement": "review",
       "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
       "check": "inspect hero/section headers; grep kicker|eyebrow and short w-6/w-7 accent spans above headings"
+    },
+    {
+      "id": "UI-36",
+      "rule": "No monospace on UI text, labels, tags, metadata, or small type; mono only for real code blocks and terminal output.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "design/avoiding-ai-ui-slop.md#0-hard-bans-no-exceptions",
+      "check": "grep font-mono/monospace/--font-mono; any use outside pre/code/terminal output is a fail"
     }
   ]
 }
