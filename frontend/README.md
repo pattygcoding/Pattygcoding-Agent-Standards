@@ -25,6 +25,7 @@ Conventions for the React + TypeScript single-page apps (Vite, React Router) in 
 - Design all states: **loading = skeleton loader** matching the final layout's geometry (`role="status"` / `aria-busy`; no page/card spinners or "Loading…" text — see `design/avoiding-ai-ui-slop.md`), empty (explain and offer a next action), error (message + retry), partial, success.
 - Errors are shown to the user in plain language with a retry path; log details to the console only in development.
 - Forms: disable submit while pending, prevent double submit, show field errors next to fields and a summary on submit, preserve user input on failure.
+- Forms: never collect dates or counts as free text. Use an `input type="date"` with sensible `min`/`max` (dates before today blocked where applicable) and a `type="number"` with `min`/`step` (or a `select`) for quantities, so submissions parse consistently; still validate the same bounds on the server.
 - Boundary: an error boundary around route content so one broken page doesn't blank the app.
 - Never let a failed non-critical request block the page (background fetches fail quietly with a retry).
 
@@ -67,6 +68,7 @@ Conventions for the React + TypeScript single-page apps (Vite, React Router) in 
 - [ ] Typed props, no `any`, no unused imports/vars.
 - [ ] All strings from the locale file; placeholders match.
 - [ ] Loading/empty/error states implemented.
+- [ ] Dates use `type="date"` and counts use `type="number"`/`select`, not free text.
 - [ ] Light + dark theme verified; responsive at 320/768/1024/1440.
 - [ ] Keyboard reachable, focus visible, accessible names present.
 - [ ] Reduced-motion path present for animation.
