@@ -26,6 +26,7 @@ Conventions for the React + TypeScript single-page apps (Vite, React Router) in 
 - Errors are shown to the user in plain language with a retry path; log details to the console only in development.
 - Forms: disable submit while pending, prevent double submit, show field errors next to fields and a summary on submit, preserve user input on failure.
 - Forms: never collect dates or counts as free text. Use an `input type="date"` with sensible `min`/`max` (dates before today blocked where applicable) and a `type="number"` with `min`/`step` (or a `select`) for quantities, so submissions parse consistently; still validate the same bounds on the server.
+- Date fields always show a calendar icon on the right side of the field, the same on mobile and desktop. Strip the native iOS/WebKit appearance, left-align the value, set `min-width:0` on the field and its grid column so the native control cannot overflow the form, and overlay a calendar icon (an SVG inside the field, decorative `aria-hidden`) while keeping the whole right-hand 44px clickable.
 - Boundary: an error boundary around route content so one broken page doesn't blank the app.
 - Never let a failed non-critical request block the page (background fetches fail quietly with a retry).
 

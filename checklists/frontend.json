@@ -60,11 +60,11 @@
     },
     {
       "id": "FE-08",
-      "rule": "Dates and counts are never free-text fields: use input type=date with min/max and input type=number with min/step (or a select) for quantities, so submissions parse consistently; validate the same bounds server-side.",
+      "rule": "Dates and counts are never free-text fields: use input type=date with min/max and input type=number with min/step (or a select) for quantities; date fields show a calendar icon on the right on mobile and desktop, with native appearance reset and min-width:0 so they never overflow their column; validate the same bounds server-side.",
       "severity": "must",
       "enforcement": "review",
       "doc": "frontend/README.md#ui-states-and-resilience",
-      "check": "form review"
+      "check": "form review at 390px and 1440px"
     }
   ]
 }
