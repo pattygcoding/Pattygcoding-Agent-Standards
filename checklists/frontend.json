@@ -57,6 +57,14 @@
       "enforcement": "review",
       "doc": "frontend/performance.md",
       "check": "bundle size check"
+    },
+    {
+      "id": "FE-08",
+      "rule": "Dates and counts are never free-text fields: use input type=date with min/max and input type=number with min/step (or a select) for quantities, so submissions parse consistently; validate the same bounds server-side.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "frontend/README.md#ui-states-and-resilience",
+      "check": "form review"
     }
   ]
 }
