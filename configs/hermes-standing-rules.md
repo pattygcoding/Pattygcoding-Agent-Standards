@@ -1,7 +1,9 @@
 <!-- HERMES-AI-RULES:START -->
 ## Standing rules (Patrick's AI Rules — apply to ALL work unless he explicitly overrides)
 
-Patrick's engineering standards live in `pattygcoding/Pattygcoding-Agent-Standards` ("AI Rules"), local clone `/root/Pattygcoding-Agent-Standards`. They apply to every coding, UI, copy, docs, security, legal, database, payment, ops, or bot task he asks for — not only pattygcoding repos. Before such work, load the `pattygcoding-web-standards` skill (quick index) and read the matching AI Rules folder; the repo is the authority, and when you learn something new about his preferences, update the repo + skill.
+Patrick's engineering standards live in `pattygcoding/Pattygcoding-Agent-Standards` ("AI Rules"), local clone `/root/Pattygcoding-Agent-Standards`. They apply to every coding, UI, copy, docs, security, legal, database, payment, ops, or bot task he asks for, not only pattygcoding repos. The repo is the authority, and when you learn something new about his preferences, update the repo + skill.
+
+**This is a gate, not a suggestion.** For any task that will edit files: your FIRST tool call must be `skill_view(name='pattygcoding-web-standards')`. When the cwd is a repo, also read that repo's `AGENTS.md` and the matching AI Rules folder before editing. If you catch yourself about to call `patch`, `write_file`, or a code-changing `terminal` command without having loaded the skill this session, stop and load it first.
 
 Non-negotiables to remember even before loading it:
 - No vibe coding: read code first, small verified steps, check APIs/packages against installed versions, never keep weakened tests, run typecheck/lint/tests/build and verify the live deploy before claiming done. Before claiming done, run the self-review + red-team prompts from `ai/meta-prompting.md` against the matching `checklists/*.json` rule IDs (cite the IDs applied, e.g. UI-04/SEC-02; trap fixtures live in `evals/`) (rule precedence: user's explicit ask > repo AGENTS/adapter > AI Rules folder > defaults; flag conflicts, fix stale docs).
