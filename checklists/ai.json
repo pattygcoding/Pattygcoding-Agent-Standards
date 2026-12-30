@@ -65,6 +65,14 @@
       "enforcement": "review",
       "doc": "ai/meta-prompting.md",
       "check": "repo/skill diff"
+    },
+    {
+      "id": "AI-09",
+      "rule": "External API, AI provider, and multi-agent/tool runs respect rate limits: honour Retry-After/RateLimit-* and quota headers, pace/queue outbound calls with bounded concurrency and batch sizes, use exponential backoff with jitter plus a max attempt count (no retry storms or parallel bursts on 429), pause/stop on exhausted quota, cache deterministic calls.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "ai/costs-and-routing.md",
+      "check": "rate-limit/backoff tests + diff review"
     }
   ]
 }

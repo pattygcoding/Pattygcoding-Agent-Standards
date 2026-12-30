@@ -53,12 +53,22 @@ Every call path enforces, server-side:
 - Monthly review: total spend, cost by feature, top users, cap hits, fallback rate, model id/price check on the live catalogue, and one decision (keep, downsize model, raise cap, remove feature).
 - If the key fails: confirm the fallback worked, then fix the key without redeploying the whole app if possible.
 
+## Rate limits and throttling
+
+External APIs, AI providers, and multi-agent/tool-heavy runs all enforce rate limits. Pace outbound traffic instead of retrying into a wall:
+- **Honour response headers:** read `Retry-After`, `RateLimit-*`, and provider quota headers before sending the next request.
+- **Pace and queue outbound requests:** use bounded concurrency and bounded batch sizes, and respect provider per-minute and per-day limits.
+- **Back off with jitter:** on `429` or transient quota errors, use exponential backoff with jitter and a hard max attempt count. Never retry-storm or parallel-burst after a `429`.
+- **Stop on exhausted quota:** pause or stop when quota is exhausted instead of hammering the endpoint; surface a clear error or fall back.
+- **Cache deterministic calls:** avoid re-sending identical requests within a run or across retries.
+
 ## Checklist
 
 - [ ] Model id and live price confirmed and recorded; cheapest capable model chosen; deterministic paths preferred where possible.
 - [ ] Per-request `max_tokens`/input caps/timeouts in code; per-user daily caps; global daily/monthly cap; kill switch.
 - [ ] Cost + tokens + latency logged per call and attributable to user and route; spend anomaly alert.
 - [ ] Cache for deterministic calls; batch jobs for bulk work; context trimmed.
+- [ ] Rate limits respected: `Retry-After`/`RateLimit-*` headers honoured, bounded concurrency/batch sizes, exponential backoff with jitter and max attempts, stop on exhausted quota.
 - [ ] Deterministic fallback works when key/cap/provider/validation fails; `source` reported honestly and verified live.
 - [ ] Structured outputs schema-validated; no raw model output rendered as HTML or executed.
 - [ ] Prompt versioned, evals run in CI with a token budget, cost per successful outcome tracked.
