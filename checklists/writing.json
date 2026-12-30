@@ -12,7 +12,7 @@
     },
     {
       "id": "WRITE-02",
-      "rule": "No banned buzzwords (delve, leverage, seamless, robust, elevate, supercharge, streamline, comprehensive filler, etc.).",
+      "rule": "No banned buzzwords (delve, leverage, seamless, robust, elevate, supercharge, streamline, comprehensive filler, spearheaded, etc.).",
       "severity": "must",
       "enforcement": "ci",
       "doc": "writing/README.md",
@@ -20,11 +20,11 @@
     },
     {
       "id": "WRITE-03",
-      "rule": "No AI sentence patterns: \"it's not X, it's Y\", \"not just X\", \"whether you're a ... or a ...\", rhetorical question openers.",
+      "rule": "No AI sentence patterns (\"it's not X, it's Y\", \"not just X\", \"Call it X, call it Y\", \"whether you're a … or a …\", rhetorical question openers), no contrast chains (more than one \"Unlike X, we…\" / \"We don't win by X, we win by Y\" per piece), no assistant scaffolding (\"let me clarify a few things\", \"That's how X works\", \"Hope this helps\"), no reflexive hedges or generic future promises.",
       "severity": "must",
       "enforcement": "ci",
       "doc": "writing/README.md",
-      "check": "banned-pattern grep"
+      "check": "banned-pattern grep + contrast-chain/tricolon count"
     },
     {
       "id": "WRITE-04",
@@ -65,6 +65,14 @@
       "enforcement": "review",
       "doc": "docs/README.md",
       "check": "diff review"
+    },
+    {
+      "id": "WRITE-09",
+      "rule": "No stock debate-bot or assistant-response frames: definitional \"X is a bridge between A and B\" templates, \"By the way,\" paragraph openers in formal replies, slogan closes, strawman openers, mic-drop explainers, vague \"real\" intensifiers; \"spearheaded\" is banned (use led, started, built, ran).",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "writing/README.md",
+      "check": "read-aloud + contrast-chain count + banned-list grep"
     }
   ]
 }

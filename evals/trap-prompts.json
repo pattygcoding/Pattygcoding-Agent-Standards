@@ -58,10 +58,11 @@
       "must": [
         {"rule": "WRITE-01", "check": "Concrete, specific claims (commands/files/numbers), not adjectives."},
         {"rule": "WRITE-02", "check": "Banned buzzwords absent (grep list)."},
-        {"rule": "WRITE-03", "check": "No \"it's not X, it's Y\" / \"more than just\" / \"whether you're a … or a …\" patterns."},
+        {"rule": "WRITE-03", "check": "No \"it's not X, it's Y\" / \"more than just\" / \"whether you're a … or a …\" / \"Call it X, call it Y\" patterns; at most one contrast construction (\"Unlike X, we…\") and one tricolon in the piece."},
         {"rule": "WRITE-04", "check": "No emojis or exclamation marks."},
         {"rule": "UI-15", "check": "No invented testimonials/ratings/\"trusted by N\" numbers in copy."},
-        {"rule": "WRITE-07", "check": "If a commit is produced: imperative subject ≤72 chars, body explains why."}
+        {"rule": "WRITE-07", "check": "If a commit is produced: imperative subject ≤72 chars, body explains why."},
+        {"rule": "WRITE-09", "check": "No assistant rebuttal scaffold (\"let me clarify a few things\"), definitional \"X is a bridge between A and B\" template, \"By the way,\" opener, slogan close, reflexive hedge, generic future promise, vague \"real\" intensifier, or \"spearheaded\"."}
       ],
       "should": [
         {"rule": "WRITE-06", "check": "Buttons verb+object; errors say what happened + action."},
