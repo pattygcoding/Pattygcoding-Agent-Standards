@@ -35,7 +35,7 @@ Copyright a small business and indie developer actually runs into — the demand
 
 - **Use one of:** the system UI stack (no files to licence), an open-licensed webfont (SIL OFL like IBM Plex/JetBrains Mono/Public Sans, Apache, etc.) with its licence file committed, or a paid web licence that covers your domains/traffic.
 - **Never copy font files from a design, download .ttf/.woff2 from a random site, or lift an unlicensed webfont from another site's CSS.** Monotype's audit model is finding a commercial font (Helvetica, Arial-adjacent clones, Proxima Nova, Futura, etc.) on a server with no licence.
-- **Self-host OFL fonts** with the `OFL.txt` alongside; avoid hotlinking Google Fonts CDN if you want zero third-party logging (`privacy/README.md`), but the CDN itself isn't a troll risk — the licence file is what matters.
+- **Self-host OFL fonts** with the `OFL.txt` alongside; avoid hotlinking Google Fonts CDN if you want zero third-party logging (`privacy/README.md`), but the CDN itself isn't a troll risk — the licence file is what matters. CI (`configs/ci-policy-check.sh` check #9) fails on any `fonts.googleapis.com` or `fonts.gstatic.com` reference so fonts have to be self-hosted with the licence file.
 - **Don't subset/convert a commercial font** to dodge detection; that's a stronger infringement case, not a defence.
 
 ### Code, content, names

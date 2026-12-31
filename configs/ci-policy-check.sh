@@ -122,6 +122,10 @@ while IFS= read -r f; do
         note "hotlinked remote media in $f — self-host a licensed asset (legal/ip-and-copyright-safety.md)"
         grep -nEi "(<img[^>]+src=|src=)[\"']https?://[^\"']*\.(jpe?g|png|gif|webp|avif|svg|mp4|webm|mp3|wav|woff2?)[^\"']*[\"']|url\([\"']?https?://[^)\"']*\.(jpe?g|png|gif|webp|avif|svg|mp4|webm|woff2?|ttf)" "$f" | head -3 >&2
       fi
+      if grep -nEi "fonts\.googleapis\.com|fonts\.gstatic\.com" "$f" >/dev/null 2>&1; then
+        note "Google Fonts hotlink in $f - self-host the licensed font file (legal/ip-and-copyright-safety.md)"
+        grep -nEi "fonts\.googleapis\.com|fonts\.gstatic\.com" "$f" | head -3 >&2
+      fi
       ;;
   esac
 done <<< "$FILES"
