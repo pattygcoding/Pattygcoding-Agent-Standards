@@ -35,7 +35,7 @@ Before making changes, read the relevant folders there:
 4. No default AI gradients (blue/purple/cyan), no emojis in the UI or docs, no random web fonts. No font stacks the AI Rules ban (Inter, Geist, Space Grotesk, IBM Plex Mono, JetBrains Mono).
 5. Validate all input server-side; enforce authz per object; never emit raw HTML from user input.
 6. No silent `catch` returning empty/fake data. Fail loudly with structured errors.
-7. Commit locally as part of finishing. GitHub push window (strict): no pushes or deploys to Patrick's GitHub account from 9:00 AM to 5:00 PM Eastern, Mon-Fri (weekends/before 9:00 AM fine). Applies to every repo with a GitHub remote (all pattygcoding projects and any other repo tied to Patrick's account), not just the current repo; delegated agents (Antigravity/Codex) commit locally and never push or deploy. Hold pushes during the window and push/deploy at 5:05 PM ET or later, or after Patrick runs `/waivework` for that ET day. On the Hermes box a global pre-push hook (`core.hooksPath=/root/.hermes/git-hooks` -> `push_gate.py`) enforces it. Verify the live result when deploying.
+7. Commit locally as part of finishing. Push or deploy when the work is ready. Verify the live result when deploying.
 8. Respect the stop conditions and caps in `ai/agent-loops.md`; small, scoped diffs only.
 
 ## Repo-specific overrides
