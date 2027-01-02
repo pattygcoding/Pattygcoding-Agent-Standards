@@ -7,7 +7,7 @@ Hermes: load the `pattygcoding-web-standards` skill before any code/UI/copy chan
 Before making changes, read the relevant folders there:
 
 - Any UI change: `accessibility/README.md`, `design/README.md`, `design/avoiding-ai-ui-slop.md`, `frontend/README.md`
-- Security-sensitive change: `security/README.md`, `security/csrf.md`, `security/multi-tenancy.md`, `security/file-uploads.md`, `security/supply-chain.md`, `security/shell-execution.md`, `security/crypto.md`, `security/webhooks.md`
+- Security-sensitive change: `security/README.md`, `security/vibecoded-app-doors.md`, `security/csrf.md`, `security/multi-tenancy.md`, `security/file-uploads.md`, `security/supply-chain.md`, `security/shell-execution.md`, `security/crypto.md`, `security/webhooks.md`
 - API change: `api/README.md`, `api/rate-limiting.md`, `api/versioning.md`
 - Copy change: `i18n/README.md`
 - Data/schema change: `database/README.md`, `database/performance.md`, `database/row-level-security.md`

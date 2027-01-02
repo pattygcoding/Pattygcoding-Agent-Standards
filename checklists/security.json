@@ -185,6 +185,46 @@
       "enforcement": "test",
       "doc": "security/xss.md",
       "check": "grep raw-HTML sinks + payload corpus tests"
+    },
+    {
+      "id": "SEC-24",
+      "rule": "Production builds publish no source maps (*.map, sourceMappingURL) and no secret in client code: only public keys (publishable/pk_ keys, Firebase web config, Supabase anon key behind RLS) may ship in VITE_* / NEXT_PUBLIC_* / REACT_APP_* variables or inline bundles. Scan the whole git history in addition to the current tree, and rotate any key that was ever exposed.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/vibecoded-app-doors.md",
+      "check": "grep dist/gh-pages/assets for .map and secret patterns; git log -p secret scan"
+    },
+    {
+      "id": "SEC-25",
+      "rule": "Signup is rate-limited and email is verified before free credits, trial credits, or paid usage; password-reset links are single-use and expire within an hour; login, signup, and forgot-password never reveal whether an email exists (same message and timing, or a neutral check-your-email reply).",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/vibecoded-app-doors.md",
+      "check": "tests: reset token replay + expiry, enumeration message equality, unverified account grants 0 credits"
+    },
+    {
+      "id": "SEC-26",
+      "rule": "User uploads pass a short MIME allowlist and real content sniffing (images re-encoded), live in private-by-default buckets with unguessable object keys, and are served from a separate origin or as an attachment with X-Content-Type-Options: nosniff; HTML/SVG never render inline on the app origin.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/vibecoded-app-doors.md",
+      "check": "upload tests + storage policy/headers review"
+    },
+    {
+      "id": "SEC-27",
+      "rule": "Every route or query that accepts an object id (record, invoice, export, file link, download, edit, delete) loads it scoped to the authenticated owner/tenant and returns 403/404 otherwise; verified with two accounts across read, download, edit, and delete beyond page views.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "security/multi-tenancy.md",
+      "check": "cross-account tests (2 users) on read/download/edit/delete"
+    },
+    {
+      "id": "SEC-28",
+      "rule": "Before launch and after any large AI-written change, run the six-door audit (keys in frontend, open database, id guessing, client-trusted price/plan/role, open AI endpoint, signup/login/uploads) and fix the worst first; apps handling payments, health, or children's data get a human security review before launch.",
+      "severity": "must",
+      "enforcement": "review",
+      "doc": "security/vibecoded-app-doors.md",
+      "check": "audit notes / review sign-off before launch"
     }
   ]
 }

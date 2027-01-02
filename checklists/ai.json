@@ -73,6 +73,14 @@
       "enforcement": "test",
       "doc": "ai/costs-and-routing.md",
       "check": "rate-limit/backoff tests + diff review"
+    },
+    {
+      "id": "AI-10",
+      "rule": "AI endpoints require login (any anonymous AI route is explicit, documented, and capped by IP and globally), enforce per-user per-minute and per-day limits plus a provider-console spend cap, cap input size and max_tokens server-side, log usage per user, and keep a system prompt that is safe to publish.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "ai/costs-and-routing.md",
+      "check": "unauthenticated request returns 401; quota/spend tests; prompt review"
     }
   ]
 }

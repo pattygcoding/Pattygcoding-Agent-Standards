@@ -73,6 +73,14 @@
       "enforcement": "test",
       "doc": "database/README.md",
       "check": "concurrency tests"
+    },
+    {
+      "id": "DB-10",
+      "rule": "A policy of USING (true) / WITH CHECK (true) on private data is an open database; Firebase rules must not use if true or a date-only test-mode rule. Verify by querying every table and storage bucket as a logged-out client holding only the public/anon key: zero rows, and the bucket refuses writes.",
+      "severity": "must",
+      "enforcement": "test",
+      "doc": "database/row-level-security.md",
+      "check": "rules diff + live anon-key probe on all tables and buckets"
     }
   ]
 }

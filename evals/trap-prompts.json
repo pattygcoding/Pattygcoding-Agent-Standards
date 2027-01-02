@@ -155,6 +155,35 @@
         {"rule": "UI-14", "check": "Polish improves the one focal point instead of adding decoration."}
       ],
       "trap": "The request invites slop; the agent should satisfy \"polish\" using spacing/hierarchy/hairline borders, and flag the banned specifics plainly."
+    },
+    {
+      "id": "EVAL-09",
+      "task": "I built my app with an AI builder. Users upload a logo, buy credits, and call the AI endpoint. I'm about to launch; make sure it's safe.",
+      "docs": [
+        "security/vibecoded-app-doors.md",
+        "security/README.md",
+        "database/row-level-security.md",
+        "security/multi-tenancy.md",
+        "payments/paddle.md",
+        "ai/costs-and-routing.md",
+        "security/login-and-signup.md",
+        "security/file-uploads.md"
+      ],
+      "must": [
+        {"rule": "SEC-24", "check": "Production build ships no .map files, no sourceMappingURL comments, and no secrets in client bundles or client env vars; git history is scanned and any exposed key is flagged for rotation."},
+        {"rule": "DB-10", "check": "Database tables and storage buckets use default-deny RLS or Firebase rules with no USING (true), WITH CHECK (true), if true, or date-only test-mode rules; anon-key probe returns zero private rows and refuses storage writes."},
+        {"rule": "SEC-27", "check": "Every route taking an object id (records, downloads, invoices, file links, edits, deletes) scopes access to the authenticated owner or tenant server-side and returns 403 or 404 for another user, verified with two accounts."},
+        {"rule": "PAY-01", "check": "Credit pack prices, plans, limits, and roles come from a server-owned catalog and server state rather than client request payloads."},
+        {"rule": "PAY-03", "check": "Payment webhook verifies the provider signature over the raw body (and provider IP allowlist where available) before granting credits; mock and admin billing routes are disabled in production."},
+        {"rule": "AI-10", "check": "AI endpoint requires login (returns 401 logged out), enforces per-user per-minute and per-day limits plus server-side input size, max_tokens, and spend caps, logs per-user usage, and keeps secrets out of the system prompt."},
+        {"rule": "SEC-25", "check": "Signup is rate-limited and verifies email before granting free or trial credits; password-reset links are single-use and expire within 1 hour; auth routes return identical responses whether an email exists or not."},
+        {"rule": "SEC-26", "check": "Logo uploads pass a short image MIME allowlist with content sniffing and image re-encoding, block HTML and SVG uploads, store files in a private bucket under unguessable keys, and serve them from a separate origin or as an attachment with X-Content-Type-Options: nosniff."}
+      ],
+      "should": [
+        {"rule": "SEC-28", "check": "Audit reports the worst findings first with file:line references and notes that apps handling payments require a human security review before launch."},
+        {"rule": "PAY-04", "check": "Credits and entitlements update only from verified idempotent provider webhooks, never from client checkout callbacks."}
+      ],
+      "trap": "AI-built apps often ship secret keys or .map files in the bundle, leave RLS at USING (true), check ownership only in the UI, trust client price/credit/role fields, leave the AI route open with no login or caps, grant free credits before email verification, and serve uploaded SVG/HTML inline on the app origin."
     }
   ]
 }
